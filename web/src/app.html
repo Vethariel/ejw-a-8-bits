@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07060d" />
+    <link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon.svg" />
+    <link rel="apple-touch-icon" href="%sveltekit.assets%/icono-180.png" />
+    <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+    <script>
+      // El aplicativo es un escenario que llena la ventana sin desplazamiento.
+      // Su tamaño mínimo es 1600×900: en ventanas menores se reduce entero
+      // (escala < 1); en ventanas mayores no se agranda, sino que gana espacio.
+      // Se calcula antes de pintar para que no haya saltos.
+      (() => {
+        const ANCHO = 1600;
+        const ALTO = 900;
+        const ESCALA_MINIMA = 0.55;
+        const aplicar = () => {
+          const h = document.documentElement;
+          const e = Math.min(1, innerWidth / ANCHO, innerHeight / ALTO);
+          h.style.setProperty('--escala', String(e));
+          h.style.setProperty('--ancho', `${innerWidth / e}px`);
+          h.style.setProperty('--alto', `${innerHeight / e}px`);
+          if (e < ESCALA_MINIMA && sessionStorage.getItem('ejw:forzar') !== 'si') h.dataset.pantalla = 'pequena';
+          else delete h.dataset.pantalla;
+        };
+        window.__ejwEscenario = aplicar;
+        aplicar();
+        addEventListener('resize', aplicar);
+        if (localStorage.getItem('ejw:barra') === 'oculta') document.documentElement.dataset.barra = 'oculta';
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

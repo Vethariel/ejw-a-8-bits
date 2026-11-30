@@ -14,10 +14,12 @@ Syllabus-*.pdf
 *.synctex.gz
 *.toc
 
-# Aplicación web (Vite + TypeScript)
+# Aplicación web (SvelteKit + Vite)
 node_modules/
 dist/
 .vite/
+.svelte-kit/
+build/
 *.tsbuildinfo
 
 # Sistema y editores

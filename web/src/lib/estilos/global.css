@@ -1,0 +1,190 @@
+/*
+ * Estética 8-bit al servicio del contenido: la fuente pixel y los bordes
+ * duros van en títulos y elementos que enseñan; el texto corrido usa una
+ * fuente diseñada para leerse bien (Atkinson Hyperlegible).
+ */
+:root {
+  --fondo: #12101f;
+  --panel: #1d1a33;
+  --sombra: #07060d;
+  --rejilla: #3a3560;
+  --tenue: #8f8ab0;
+  --texto: #e8e6f5;
+  --acento-1: #3ee0d0;
+  --acento-2: #ff5ca8;
+  --acento-3: #ffd23f;
+  --acento-4: #7be35a;
+  --alerta: #ff8a3d;
+
+  --fuente-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Fuera del escenario (franjas laterales o superiores) va el color más oscuro. */
+  background: var(--sombra);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* El aplicativo es un escenario fijo escalado: nada se desplaza. */
+  overflow: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-pixel);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 1.1rem;
+}
+
+h2 {
+  font-size: 0.8rem;
+  margin: 0 0 0.9rem;
+  color: var(--acento-3);
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+a {
+  color: var(--acento-1);
+}
+
+a:hover {
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento-3);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--texto);
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+
+button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--sombra);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.principal {
+  background: var(--acento-1);
+  border-color: var(--acento-1);
+  color: var(--fondo);
+  font-weight: 700;
+}
+
+a.boton {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--texto);
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+
+a.boton.principal {
+  background: var(--acento-1);
+  border-color: var(--acento-1);
+  color: var(--fondo);
+  font-weight: 700;
+}
+
+a.boton.secundario {
+  border-color: var(--rejilla);
+}
+
+button.secundario {
+  border-color: var(--rejilla);
+}
+
+button.secundario:hover {
+  border-color: var(--texto);
+}
+
+button.icono {
+  padding: 0 0.5rem;
+  box-shadow: none;
+  border-color: var(--rejilla);
+}
+
+select,
+input[type='text'] {
+  font: inherit;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 2px solid var(--rejilla);
+  padding: 0.2rem 0.4rem;
+}
+
+input[type='range'] {
+  accent-color: var(--acento-1);
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+}
+
+/* Lo oculto se oculta aunque otra regla le dé display (p. ej. los pasos en rejilla). */
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
