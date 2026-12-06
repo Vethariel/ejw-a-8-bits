@@ -1,12 +1,12 @@
 # Narrativa
 
-*Borrador. Falta la revisión del equipo. Los nombres de la consola, del chip y del guía son provisionales.*
+*Borrador. Falta la revisión del equipo. El nombre de la consola es provisional.*
 
 La narrativa es el guion que une los módulos: da a cada concepto un **para qué** dentro de una historia, para que el recorrido se sienta como un juego y no como una lista de temas. No reemplaza a los objetivos de aprendizaje ([modulos.md](modulos.md)) ni a las reglas de diseño ([diseno.md](diseno.md)); está a su servicio.
 
 ## Premisa
 
-> Eres aprendiz en un pequeño taller que está terminando una consola de 8 bits. Todo está listo menos el chip de sonido. Con la ingeniera que diseñó los chips de las consolas anteriores, lo construyes pieza por pieza hasta que la consola toque la canción de su juego de lanzamiento: una canción que escribes tú.
+> Eres aprendiz en un pequeño taller que está terminando una consola de 8 bits. Todo está listo menos el chip de sonido. Con Stereo, el robot del taller que ayudó a diseñar los chips de las consolas anteriores, lo construyes pieza por pieza hasta que la consola toque la canción de su juego de lanzamiento: una canción que escribes tú.
 
 La idea central es que **el chip de sonido de una consola de 8 bits es el temario del curso**: osciladores, timbres, filtros, muestreo, cuantización y modulación delta están dentro de chips reales de la época (ver [Por qué el chip](#por-qué-el-chip)). Construir el chip es aprender el curso.
 
@@ -19,12 +19,12 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 
 ## Personajes
 
-- **La guía:** provisionalmente **la ingeniera Tona**, veterana que diseñó los chips de las consolas anteriores del taller. Habla en cuadros de diálogo. Enseña con preguntas: plantea el problema, pide una predicción y explica la causa después, nunca antes. Es la voz de las escenas guiadas.
+- **El guía:** **Stereo**, un robot pixelado del taller que ayudó a diseñar los chips de las consolas anteriores. Habla en cuadros de diálogo. El nombre tiene su chiste: muchas consolas de la época sonaban en mono, y Stereo sueña con tener dos canales. Enseña con preguntas: plantea el problema, pide una predicción y explica la causa después, nunca antes. Es la voz de las escenas guiadas.
 - **El aprendiz:** el estudiante. No tiene nombre ni diálogo propio; actúa a través de los experimentos y los retos.
 
 ## Arco
 
-1. **Llegada (módulo 0).** La consola está en el banco, muda. Tona enseña el taller, ajusta con el estudiante el volumen del parlante de pruebas y le muestra en el osciloscopio qué es un tono. Luego pregunta qué va a tocar el juego, y el estudiante escribe su canción en el editor de partituras o elige una sugerida. Al final le muestra el esquema vacío del chip y el recorrido que hará la canción: la consola no puede tocarla todavía.
+1. **Llegada (módulo 0).** La consola está en el banco, muda. Stereo enseña el taller, ajusta con el estudiante el volumen del parlante de pruebas y le muestra en el osciloscopio qué es un tono. Luego pregunta qué va a tocar el juego, y el estudiante escribe su canción en el editor de partituras o elige una sugerida. Al final le muestra el esquema vacío del chip y el recorrido que hará la canción: la consola no puede tocarla todavía.
 2. **Construcción (módulos 1 a 8).** Cada módulo resuelve un problema del taller y agrega un bloque al chip. La canción gana una capa al final de cada uno.
 3. **Lanzamiento.** La consola completa toca la canción de principio a fin: osciladores, timbres, filtros, el sonido grabado del juego y la canción cargada desde la cinta. El aprendiz puede ver el recorrido de la señal por todo el chip.
 4. **Taller libre.** Con el chip terminado, el estudiante vuelve al editor y oye su canción con todo lo que construyó: puede cambiar notas, timbres, filtros, f_s y bits. Es el «hacer algo propio» que promete el nombre.
@@ -37,9 +37,9 @@ Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
 
 | Momento | Qué pasa | Regla |
 |---|---|---|
-| 1. El pedido | Tona plantea el problema del taller en dos o tres líneas. Se oye el problema: silencio, un sonido sin carácter, un golpe borroso. | Gancho breve; todavía no es la música |
+| 1. El pedido | Stereo plantea el problema del taller en dos o tres líneas. Se oye el problema: silencio, un sonido sin carácter, un golpe borroso. | Gancho breve; todavía no es la música |
 | 2. Objetivos | Se muestran los objetivos de aprendizaje del módulo. | Pedagogía 8 |
-| 3. Recuerdo | Tona pregunta algo del módulo anterior; se responde sin mirar. | Pedagogía 3 |
+| 3. Recuerdo | Stereo pregunta algo del módulo anterior; se responde sin mirar. | Pedagogía 3 |
 | 4. El concepto | Escenas guiadas con la señal más simple: mostrar, predecir, actuar, explicar. | Pedagogía 7; modelo de escenas |
 | 5. La pieza | El estudiante ajusta el bloque del chip con lo aprendido; los retos evalúan los objetivos. | Pedagogía 1 |
 | 6. La canción | La canción suena con la nueva capa. Es la recompensa: oír y reconocer en música lo que se entendió. | Pedagogía 7; sin gamificación |
@@ -98,7 +98,7 @@ Melodías reconocibles, muchas de ellas memes, que sean de **dominio público**:
 
 1. **La historia sirve al concepto.** Si una línea de diálogo no plantea el problema, no pide una predicción ni explica una causa, sobra. Es la regla de nada decorativo en la zona de estudio, aplicada al texto.
 2. **Diálogos cortos:** una o dos líneas por cuadro, al ritmo de las escenas guiadas.
-3. **Tona nunca da la respuesta antes del reto.** Primero pregunta, después explica.
+3. **Stereo nunca da la respuesta antes del reto.** Primero pregunta, después explica.
 4. **La historia no bloquea el contenido.** Hay un orden recomendado, pero todos los módulos están abiertos desde el principio y la historia se puede saltar al repasar. No hay niveles que se desbloquean (Interfaz 2).
 5. **La recompensa es oír**, nunca puntos: cada módulo termina con la canción sonando mejor.
 6. **Ficción honesta:** la consola y los personajes son inventados, pero todo lo técnico es real. El chip se comporta como los de la época, y la física y las matemáticas son las del libro.
@@ -147,7 +147,7 @@ guion:
 
 ## Pendientes
 
-- [ ] Nombres definitivos de la consola, el chip y la guía, y el aspecto de la guía.
+- [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.
 - [ ] Elegir las muestras con licencia libre (por ejemplo, CC0) para quien no quiera usar el micrófono.
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
