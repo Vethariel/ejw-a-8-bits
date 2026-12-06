@@ -14,17 +14,17 @@ Proyecto final de *Teoría de la Información y Sistemas de Comunicación*, Inge
 
 ## Módulos
 
-Los módulos siguen una **narrativa acumulativa**: cada uno reutiliza las intuiciones del anterior, y una misma pieza musical los recorre todos como si fuera una cadena de comunicación.
+Los módulos siguen una **narrativa acumulativa**: cada uno reutiliza las intuiciones del anterior, y la canción que el estudiante escribe al empezar, o una partitura sugerida, los recorre todos como si fuera una cadena de comunicación.
 
 | Módulo | Experimento sonoro |
 |---|---|
 | Complejos y fasores | Un fasor giratorio cuya frecuencia es una nota; sumar fasores forma acordes |
 | Series de Fourier | Construir timbres armónico por armónico |
-| **Transformada y DFT** (módulo central) | Espectrograma en vivo de melodías, batería y micrófono |
+| **Transformada y DFT** (módulo central) | Espectrograma en vivo de la canción y del micrófono |
 | Sistemas LTI y filtros | Ecualizador y pasa bajas ideal y práctico |
 | Muestreo y aliasing | Bajar f_s y oír las notas "dobladas" |
 | PCM y cuantización | Bajar de 16 a 4 bits y oír el ruido de cuantización |
-| Modulación delta | Sobrecarga de pendiente en el ataque de un tambor |
+| Modulación delta | Sobrecarga de pendiente en un sonido con ataque fuerte |
 | Codificación de línea | Patrones rítmicos como trenes de pulsos NRZ, RZ y Manchester |
 
 Extensiones, si el tiempo alcanza: entropía y Huffman, capacidad de Shannon y códigos correctores.
@@ -56,7 +56,7 @@ Aplicativo web **estático, sin servidor**, publicado en GitHub Pages.
 **Escenario fijo.** El aplicativo ocupa toda la ventana y nunca se desplaza. Su tamaño mínimo lógico es 1600×900: en ventanas menores se reduce entero, y en ventanas mayores gana espacio en vez de agrandarse. La versión móvil no está disponible: en pantallas pequeñas se muestra un aviso.
 
 - El micrófono se procesará solo en el navegador: no se grabará ni se enviará nada.
-- Audio: sonido sintetizado y grabaciones con licencia libre (batería y canciones).
+- Audio: sonido sintetizado, la canción que escribe el estudiante, partituras sugeridas de dominio público y muestras con licencia libre.
 
 ## Documentación
 

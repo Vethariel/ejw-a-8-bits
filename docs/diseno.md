@@ -12,7 +12,7 @@ Reglas que cumplen todos los módulos. La evidencia de cada regla está en [`pro
 4. **Fragmentos cortos** (sec. 3). El sonido desaparece apenas se oye, así que los audios son cortos, repetibles y se pueden comparar A/B.
 5. **Fórmula junto a su efecto** (sec. 3). La ecuación, la gráfica y el sonido cambian en el mismo instante y en la misma zona de la pantalla.
 6. **Cuidar las concepciones erróneas** (sec. 3). Cada analogía musical se revisa contra los errores documentados. En [modulos.md](modulos.md) cada módulo lista sus riesgos.
-7. **Primero el concepto, después la música.** No se entra directamente con una pieza musical, porque una señal musical es compleja y tapa el fenómeno que se quiere enseñar. Cada módulo empieza por sus objetivos de aprendizaje y por el concepto con la señal más simple que lo muestra: un tono puro, un pulso, una cuadrada. La música llega al final, como aplicación: reconocer en sonido real lo que ya se entendió con la señal simple.
+7. **Primero el concepto, después la música.** No se entra directamente con una pieza musical, porque una señal musical es compleja y tapa el fenómeno que se quiere enseñar. Cada módulo empieza por sus objetivos de aprendizaje y por el concepto con la señal más simple que lo muestra: un tono puro, un pulso, una cuadrada. La música llega al final, como aplicación: reconocer en sonido real lo que ya se entendió con la señal simple. La canción del estudiante se escribe al empezar el recorrido, pero como partitura; en cada módulo se oye al final.
 8. **Objetivos declarados.** Cada módulo declara sus objetivos de aprendizaje al empezar, para que el estudiante sepa qué podrá hacer al terminar. Los objetivos están en [modulos.md](modulos.md).
 
 ## Modelo de lección: escenas guiadas

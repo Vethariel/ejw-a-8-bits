@@ -2,7 +2,7 @@
 
 *Borrador. Falta la revisión del equipo. Las secciones de Lathi están comprobadas contra el índice y el texto de la 5.ª edición; los retos y experimentos son propuestas.*
 
-Los módulos forman una **cadena**: cada uno hereda una intuición del anterior y deja otra para el siguiente. Una misma pieza musical, una melodía chiptune con un loop de batería, recorre todos los módulos.
+Los módulos forman una **cadena**: cada uno hereda una intuición del anterior y deja otra para el siguiente. La canción que escribe el estudiante al empezar, o la partitura sugerida que elige, recorre todos los módulos (ver [narrativa.md](narrativa.md#la-canción-del-estudiante)).
 
 ```
 fasores → series → transformada/DFT → filtros → muestreo → PCM → delta → codificación de línea
@@ -97,11 +97,11 @@ Cada módulo se especifica con los mismos campos:
   - X(ω) = ∫ x(t) e^{−jωt} dt
   - X_k = Σ_{n=0}^{N−1} x_n e^{−j2πkn/N}
   - Resolución: Δf = f_s / N
-- **Experimento:** espectrograma en vivo de la pieza, de la batería y del micrófono. Se cambia el tamaño de la ventana N para ver el compromiso entre resolución en tiempo y en frecuencia.
+- **Experimento:** espectrograma en vivo de la canción del estudiante y del micrófono. Se cambia el tamaño de la ventana N para ver el compromiso entre resolución en tiempo y en frecuencia.
 - **Retos:**
-  - *Predecir:* si duplicas N, ¿qué pasa con la nitidez de las notas y con la del golpe del tambor?
+  - *Predecir:* si duplicas N, ¿qué pasa con la nitidez de las notas y con la de un golpe de percusión?
   - *Observar:* canta una nota al micrófono. ¿Dónde aparecen sus armónicos?
-  - *Explicar:* ¿por qué un golpe de tambor ocupa una franja vertical ancha?
+  - *Explicar:* ¿por qué un golpe de percusión ocupa una franja vertical ancha?
 - **Concepciones erróneas:** confundir el bin de la DFT con una frecuencia exacta; una sinusoide que no cae en un bin se reparte entre varios (fuga espectral).
 - **Verificación:** la FFT coincide con la DFT directa; se cumple Parseval; una sinusoide en el bin k da un pico exactamente en k; la transformada de un pulso rectangular tiene la forma de una sinc (Lathi, sec. 3.2).
 
@@ -113,12 +113,12 @@ Cada módulo se especifica con los mismos campos:
   2. Interpretar las respuestas de magnitud y de fase de un filtro y encontrar su frecuencia de corte (−3 dB).
   3. Enunciar las condiciones de transmisión sin distorsión: magnitud constante y fase lineal (Lathi, sec. 3.4.2).
   4. Explicar por qué un filtro ideal no es realizable y comparar su efecto con el de un filtro práctico.
-  5. Predecir qué componentes de una señal, o qué instrumentos de una pieza, sobreviven a un filtro dado.
+  5. Predecir qué componentes de una señal, o qué voces de una canción, sobreviven a un filtro dado.
 - **Hereda:** espectro. **Deja:** filtrar es multiplicar el espectro.
 - **Fórmulas:**
   - y(t) = x(t) * h(t)
   - Y(ω) = H(ω) X(ω)
-- **Experimento:** ecualizador y filtro pasa bajas sobre la pieza. Se compara el filtro ideal (no causal) con uno práctico de primer o segundo orden.
+- **Experimento:** ecualizador y filtro pasa bajas sobre la canción. Se compara el filtro ideal (no causal) con uno práctico de primer o segundo orden.
 - **Retos:**
   - *Predecir:* si cortas en 500 Hz, ¿qué instrumento desaparece primero, el bombo o el hi-hat?
   - *Observar:* compara el corte ideal con el práctico. ¿Cuál deja pasar más agudos?
@@ -165,7 +165,7 @@ Cada módulo se especifica con los mismos campos:
 - **Retos:**
   - *Predecir:* ¿cuántos dB de SQNR pierdes al pasar de 8 a 4 bits?
   - *Observar:* escucha solo el error con 4 bits. ¿Suena a la melodía o a ruido?
-  - *Explicar:* ¿por qué una pieza a bajo volumen sufre más con la cuantización? (La SNR depende de ⟨m²⟩/m_p²).
+  - *Explicar:* ¿por qué un sonido a bajo volumen sufre más con la cuantización? (La SNR depende de ⟨m²⟩/m_p²).
 - **Concepciones erróneas:** confundir el ruido de cuantización con el aliasing. El primero se reparte por todo el espectro; el segundo aparece en frecuencias precisas.
 - **Verificación:** la SQNR medida de una sinusoide a escala completa coincide con 6,02n + 1,76 dB para n de 4 a 16.
 
@@ -177,12 +177,12 @@ Cada módulo se especifica con los mismos campos:
   2. Aplicar la condición de no sobrecarga (Lathi, ec. 5.49) para calcular el escalón mínimo E de un tono dado.
   3. Distinguir la sobrecarga de pendiente del ruido granular y explicar el compromiso al elegir E.
   4. Comparar la modulación delta con PCM en bits por muestra y en tasa de muestreo necesaria.
-  5. Reconocer de oído la sobrecarga de pendiente en el ataque de un tambor.
+  5. Reconocer de oído la sobrecarga de pendiente en un sonido con ataque fuerte, como un golpe o una consonante.
 - **Hereda:** PCM. **Deja:** con un solo bit por muestra, lo que importa es la pendiente.
 - **Fórmulas:**
   - No hay sobrecarga si |ṁ(t)| < E·f_s.
   - Para un tono m(t) = A cos ωt: ωA < E·f_s (Lathi, ec. 5.49).
-- **Experimento:** codificar el golpe de un tambor con modulación delta y variar el escalón E. Con E pequeño, el ataque se suaviza (sobrecarga de pendiente); con E grande, aparece ruido granular en el silencio.
+- **Experimento:** codificar con modulación delta un sonido con ataque fuerte (la voz del estudiante diciendo «pa», o una muestra de percusión) y variar el escalón E. Con E pequeño, el ataque se suaviza (sobrecarga de pendiente); con E grande, aparece ruido granular en el silencio.
 - **Retos:**
   - *Predecir:* ¿qué parte del golpe sufre primero si reduces E: el ataque o la cola?
   - *Observar:* busca el E que equilibra los dos ruidos.
@@ -198,10 +198,10 @@ Cada módulo se especifica con los mismos campos:
   2. Comparar los códigos con los criterios de Lathi (sec. 6.2): ancho de banda, eficiencia de potencia, detección de errores, componente DC, contenido de temporización y transparencia.
   3. Estimar el ancho de banda esencial de un código a partir de su DEP y de la tasa de bits R_b.
   4. Explicar por qué importa un nulo en DC cuando el canal usa acoplamiento AC o transformadores.
-  5. Relacionar lo que se oye de un patrón rítmico codificado con la forma de su DEP.
+  5. Relacionar lo que se oye de los datos codificados con la forma de su DEP.
 - **Hereda:** los bits de PCM. **Deja:** los bits también tienen espectro.
 - **Fórmulas:** DEP de cada código. Por ejemplo, la polar NRZ es ∝ sinc²(πfT_b), con su primer nulo en 1/T_b.
-- **Experimento:** un patrón rítmico de batería se convierte en bits y se transmite como un tren de pulsos NRZ, RZ, bipolar o Manchester, con la tasa de bits dentro del rango audible. Se oye y se ve cómo cambia el espectro según el código.
+- **Experimento:** la partitura de la canción del estudiante se convierte en bits y se transmite como un tren de pulsos NRZ, RZ, bipolar o Manchester, con la tasa de bits dentro del rango audible. Se oye y se ve cómo cambia el espectro según el código.
 - **Retos:**
   - *Predecir:* ¿qué código no tiene componente DC?
   - *Observar:* compara NRZ y Manchester con el mismo patrón. ¿Cuál suena más agudo?
@@ -213,7 +213,7 @@ Cada módulo se especifica con los mismos campos:
 
 ## Pendientes
 
-- [ ] Elegir la pieza musical del hilo conductor y decidir qué parte usa cada módulo.
+- [ ] Decidir qué parte de la canción del estudiante usa cada módulo.
 - [ ] Ubicar en Lathi y Hsu ejercicios resueltos concretos para la verificación de cada módulo.
 - [ ] Decidir si la señal propia del estudiante viaja por todos los módulos o solo por algunos.
 - [ ] Revisar con el equipo que cada objetivo tenga al menos un reto que lo evalúe, y que cada reto apunte a un objetivo.

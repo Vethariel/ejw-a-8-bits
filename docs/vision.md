@@ -24,7 +24,7 @@ Al terminar un módulo, el estudiante debe poder:
 
 - **Predecir** qué va a oír antes de mover un parámetro, y explicar por qué con la fórmula.
 - **Reconocer** el fenómeno de oído, por ejemplo saber que lo que suena es aliasing y no ruido de cuantización.
-- **Conectar** el módulo con el anterior. Una misma pieza musical recorre todos los módulos como si fuera una cadena de comunicación.
+- **Conectar** el módulo con el anterior. La canción que el estudiante escribe al empezar recorre todos los módulos como si fuera una cadena de comunicación.
 
 La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la complementa.
 
@@ -39,7 +39,7 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 ## Restricciones
 
 - **Sitio estático, sin servidor**, publicado en GitHub Pages. El progreso se guarda solo en el navegador.
-- **Audio:** sonido sintetizado y grabaciones con licencia libre (muestras de batería y canciones). No se graban muestras propias, porque no alcanza el tiempo. El micrófono se procesa en el navegador y no se graba ni se envía.
+- **Audio:** sonido sintetizado por el chip, la canción que escribe el estudiante, partituras sugeridas de dominio público y muestras con licencia libre. El equipo no graba muestras propias, porque no alcanza el tiempo. El micrófono se procesa en el navegador y no se graba ni se envía.
 - **Se oye el algoritmo probado:** el audio sale del mismo código del núcleo DSP que verifican las pruebas, no de una aproximación del navegador.
 - **Calendario:** el curso termina en 2026-II. La entrega final incluye el artículo y la sustentación.
 
@@ -61,6 +61,6 @@ Andrew Prieto es el **usuario cero**: la primera persona que recorre cada módul
 ## Pendientes
 
 - [ ] Completar «Lo que el prototipo actual no cumple».
-- [ ] Definir la pieza musical que sirve de hilo conductor (melodía y loop de batería): es la demo de [narrativa.md](narrativa.md).
+- [ ] Elegir las partituras sugeridas (ver [narrativa.md](narrativa.md#partituras-sugeridas)).
 - [ ] Decidir cómo se registra cada prueba del usuario cero: qué se le pide, qué se anota y dónde.
 - [ ] Confirmar si el profesor proyectando en clase es un caso de uso real; afecta tamaños y contraste.
