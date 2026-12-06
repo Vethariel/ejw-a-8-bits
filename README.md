@@ -18,6 +18,7 @@ Los módulos siguen una **narrativa acumulativa**: cada uno reutiliza las intuic
 
 | Módulo | Experimento sonoro |
 |---|---|
+| Introducción | El taller, el ajuste de volumen, la canción del estudiante y los fundamentos: señal, sinusoide, potencia y límites del oído |
 | Complejos y fasores | Un fasor giratorio cuya frecuencia es una nota; sumar fasores forma acordes |
 | Series de Fourier | Construir timbres armónico por armónico |
 | **Transformada y DFT** (módulo central) | Espectrograma en vivo de la canción y del micrófono |

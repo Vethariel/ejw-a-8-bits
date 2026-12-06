@@ -5,7 +5,7 @@
 Los módulos forman una **cadena**: cada uno hereda una intuición del anterior y deja otra para el siguiente. La canción que escribe el estudiante al empezar, o la partitura sugerida que elige, recorre todos los módulos (ver [narrativa.md](narrativa.md#la-canción-del-estudiante)).
 
 ```
-fasores → series → transformada/DFT → filtros → muestreo → PCM → delta → codificación de línea
+introducción → fasores → series → transformada/DFT → filtros → muestreo → PCM → delta → codificación de línea
 ```
 
 ## Plantilla
@@ -31,6 +31,40 @@ Cada módulo se especifica con los mismos campos:
 
 ---
 
+## 0. Introducción: el taller y los fundamentos
+
+Es la llegada al taller. Tiene dos partes: el **entorno**, que prepara al estudiante para usar la herramienta, y los **fundamentos**, que dan el vocabulario que todos los módulos suponen. Debe ser corto, para llegar pronto al módulo 1.
+
+- **Lathi:** sec. 1.1 (sistemas de comunicación), 1.2 (canal, distorsión y ruido), 1.3 (fuentes analógicas y digitales), 2.1 (tamaño de una señal: energía, potencia y valor RMS, ecs. 2.1 a 2.3), 2.2 (clasificación de señales) y 2.3 (desplazamiento, escalamiento e inversión en el tiempo).
+- **Entorno.** No son objetivos de aprendizaje, pero el estudiante debe salir sabiendo hacerlo:
+  - **Ajustar el volumen** con un tono de referencia, antes de oír cualquier experimento. Se recomiendan audífonos.
+  - **Moverse por el taller:** menú, módulos, pasos y atajos de teclado.
+  - **Usar una escena guiada:** pausar e identificar, repetir y volver a una marca.
+  - **Escribir su canción** en el editor de partituras, o elegir una sugerida.
+  - **Saber qué pasa con sus datos:** el progreso y la canción se guardan solo en su navegador; el micrófono se procesa ahí y no se guarda ni se envía.
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Identificar los bloques de un sistema de comunicación (fuente, transmisor, canal, receptor y destino) y ubicar en ellos el recorrido que hará su canción por la consola.
+  2. Describir una sinusoide por su amplitud, frecuencia y fase, y relacionar la frecuencia con la altura que se oye y la amplitud con el volumen.
+  3. Calcular la energía o la potencia y el valor RMS de una señal simple (Lathi, sec. 2.1), y expresar una razón de potencias en decibelios.
+  4. Clasificar una señal como continua o discreta, analógica o digital, periódica o aperiódica, y de energía o de potencia (Lathi, sec. 2.2).
+  5. Predecir el efecto de desplazar, escalar o invertir una señal en el tiempo (Lathi, sec. 2.3); por ejemplo, que comprimirla en el tiempo la hace sonar más aguda.
+  6. Explicar los límites del oído (frecuencias de ≈ 20 Hz a ≈ 20 kHz, sensibilidad que depende de la frecuencia) y por qué la herramienta avisa cuando algo no se puede oír.
+- **Hereda:** nada; es el inicio. **Deja:** una señal es una función del tiempo que se describe, se mide y se transforma; un sonido puro es una sinusoide de amplitud, frecuencia y fase dadas.
+- **Fórmulas:**
+  - x(t) = A cos(2πft + φ)
+  - Energía: E = ∫ |x(t)|² dt. Potencia: P = (1/T) ∫_T |x(t)|² dt. Valor RMS: √P (Lathi, sec. 2.1)
+  - Decibelios: 10 log₁₀(P₁/P₂)
+- **Experimento:** un tono con perillas de amplitud, frecuencia y fase, que se ve en el osciloscopio del taller y se oye. Se desplaza, se estira y se invierte una señal corta. Un barrido de frecuencia muestra dónde deja de oírse.
+- **Retos:**
+  - *Predecir:* si duplicas la amplitud, ¿cuántos dB sube la potencia?
+  - *Observar:* haz un barrido de 20 Hz a 20 kHz. ¿Dónde dejas de oírlo?
+  - *Explicar:* ¿por qué cambiar la fase de un tono aislado no cambia lo que oyes?
+  - *Predecir:* si reproduces una señal al doble de velocidad, ¿qué pasa con su altura?
+- **Concepciones erróneas:**
+  - Confundir la amplitud con el volumen percibido: la sensación crece de forma aproximadamente logarítmica y depende de la frecuencia.
+  - Creer que todo lo que se grafica se puede oír.
+- **Verificación:** el RMS de una sinusoide de amplitud A es A/√2; duplicar la amplitud sube la potencia en ≈ 6,02 dB; escalar el tiempo por 2 duplica la frecuencia.
+
 ## 1. Complejos y fasores
 
 - **Lathi:** sec. 2.9 (serie exponencial de Fourier) y 2.9.2 (qué significa la frecuencia negativa).
@@ -40,7 +74,7 @@ Cada módulo se especifica con los mismos campos:
   3. Calcular la amplitud y la fase de la suma de dos fasores de igual frecuencia, y predecir cuándo se refuerzan o se cancelan.
   4. Explicar por qué la frecuencia negativa es una herramienta de representación y no una frecuencia física.
   5. Reconocer de oído que duplicar la frecuencia sube una octava, y calcular la frecuencia de una nota a partir de su número MIDI.
-- **Hereda:** nada; es el primer módulo. **Deja:** una nota pura es un par de fasores conjugados que giran.
+- **Hereda:** la sinusoide y sus tres parámetros (módulo 0). **Deja:** una nota pura es un par de fasores conjugados que giran.
 - **Fórmulas:**
   - Euler: e^{jωt} = cos ωt + j sen ωt
   - cos ωt = ½(e^{jωt} + e^{−jωt})

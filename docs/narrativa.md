@@ -24,7 +24,7 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 
 ## Arco
 
-1. **Llegada.** La consola está en el banco, muda. Tona pregunta qué va a tocar el juego, y el estudiante escribe su canción en el editor de partituras o elige una sugerida. Después Tona explica que el chip todavía no existe, y se presentan el taller y el esquema vacío del chip.
+1. **Llegada (módulo 0).** La consola está en el banco, muda. Tona enseña el taller, ajusta con el estudiante el volumen del parlante de pruebas y le muestra en el osciloscopio qué es un tono. Luego pregunta qué va a tocar el juego, y el estudiante escribe su canción en el editor de partituras o elige una sugerida. Al final le muestra el esquema vacío del chip y el recorrido que hará la canción: la consola no puede tocarla todavía.
 2. **Construcción (módulos 1 a 8).** Cada módulo resuelve un problema del taller y agrega un bloque al chip. La canción gana una capa al final de cada uno.
 3. **Lanzamiento.** La consola completa toca la canción de principio a fin: osciladores, timbres, filtros, el sonido grabado del juego y la canción cargada desde la cinta. El aprendiz puede ver el recorrido de la señal por todo el chip.
 4. **Taller libre.** Con el chip terminado, el estudiante vuelve al editor y oye su canción con todo lo que construyó: puede cambiar notas, timbres, filtros, f_s y bits. Es el «hacer algo propio» que promete el nombre.
@@ -49,6 +49,7 @@ Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
 
 | # | Módulo | El pedido | Bloque del chip | La canción gana | Cabo suelto |
 |---|---|---|---|---|---|
+| 0 | Introducción | «Bienvenido al taller. ¿Qué va a tocar el juego?» | **Esquema del chip** vacío y el recorrido que hará la canción: partitura, chip, salida, televisor | La partitura existe, pero nada suena | «La consola está muda.» |
 | 1 | Complejos y fasores | «La consola no tiene voz.» | **Oscilador:** un registro de fase que gira; su velocidad es la nota. Tabla de afinación. | La melodía, con tonos puros | «Suena a diapasón: no tiene carácter.» |
 | 2 | Series de Fourier | «Dale timbre.» | **Canales de pulso** con ciclo de trabajo de 12,5 %, 25 % y 50 %, y **canal triangular** | La melodía con timbre de chip, el bajo y la percusión del canal de ruido | «¿Qué tiene este sonido por dentro? A oído no basta.» |
 | 3 | Transformada y DFT | «Necesitamos ver el sonido.» | **Analizador de espectro** del taller | Se ve la canción entera en el espectrograma, canal por canal | «El televisor la deforma: chilla en los agudos.» |

@@ -30,7 +30,7 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 
 ## Alcance
 
-**Comprometido:** los ocho módulos, desde complejos y fasores hasta codificación de línea (ver [modulos.md](modulos.md)). El módulo central es Transformada y DFT.
+**Comprometido:** un módulo 0 de introducción y los ocho módulos, desde complejos y fasores hasta codificación de línea (ver [modulos.md](modulos.md)). El módulo central es Transformada y DFT.
 
 **Extensiones, si alcanza el tiempo:** entropía y Huffman, capacidad de Shannon y códigos correctores (Lathi, caps. 12 y 13).
 
