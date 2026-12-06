@@ -1,0 +1,56 @@
+# Visión
+
+*Borrador. Falta la revisión del equipo.*
+
+## Qué es
+
+*e^jω a 8 bits* es una herramienta web para aprender los temas del curso *Teoría de la Información y Sistemas de Comunicación* oyendo lo que cada operación le hace a una señal. Cada módulo une tres cosas en el mismo instante:
+
+1. **La ecuación**, con sus parámetros en vivo.
+2. **Las gráficas** de la señal en el tiempo y de su espectro.
+3. **El sonido** que resulta.
+
+La estética de 8 bits también es contenido del curso. El sonido *chiptune* está hecho de ondas cuadradas y triangulares (series de Fourier), muestreo bajo (aliasing) y pocos bits (cuantización).
+
+## Para quién
+
+- **Usuario principal:** estudiantes del curso que ya vieron el tema en clase, o lo están viendo, y no le encuentran intuición a la fórmula.
+- **Usuario secundario:** el profesor, que puede proyectar un experimento en clase.
+- **Contexto de uso:** computador de escritorio o portátil, con audífonos o parlantes. No hay versión móvil.
+
+## Qué debe lograr
+
+Al terminar un módulo, el estudiante debe poder:
+
+- **Predecir** qué va a oír antes de mover un parámetro, y explicar por qué con la fórmula.
+- **Reconocer** el fenómeno de oído, por ejemplo saber que lo que suena es aliasing y no ruido de cuantización.
+- **Conectar** el módulo con el anterior. Una misma pieza musical recorre todos los módulos como si fuera una cadena de comunicación.
+
+La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la complementa.
+
+## Alcance
+
+**Comprometido:** los ocho módulos, desde complejos y fasores hasta codificación de línea (ver [modulos.md](modulos.md)). El módulo central es Transformada y DFT.
+
+**Extensiones, si alcanza el tiempo:** entropía y Huffman, capacidad de Shannon y códigos correctores (Lathi, caps. 12 y 13).
+
+**Fuera del alcance:** validación con estudiantes (queda como protocolo propuesto), accesibilidad, cuentas de usuario y servidor.
+
+## Restricciones
+
+- **Sitio estático, sin servidor**, publicado en GitHub Pages. El progreso se guarda solo en el navegador.
+- **Audio:** sonido sintetizado, grabaciones propias de batería y canciones libres de derechos de autor. El micrófono se procesa en el navegador y no se graba ni se envía.
+- **Se oye el algoritmo probado:** el audio sale del mismo código del núcleo DSP que verifican las pruebas, no de una aproximación del navegador.
+- **Calendario:** el curso termina en 2026-II. La entrega final incluye el artículo y la sustentación.
+
+## Lo que el prototipo actual no cumple
+
+**Por decidir:** el equipo debe precisar qué del prototipo actual (rama `main`, módulo de fasores) no cumple las expectativas. Lo que se escriba aquí define qué se conserva y qué se rehace.
+
+- …
+
+## Pendientes
+
+- [ ] Completar «Lo que el prototipo actual no cumple».
+- [ ] Definir la pieza musical que sirve de hilo conductor (melodía y loop de batería).
+- [ ] Confirmar si el profesor proyectando en clase es un caso de uso real; afecta tamaños y contraste.

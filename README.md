@@ -58,6 +58,10 @@ Aplicativo web **estático, sin servidor**, publicado en GitHub Pages.
 - El micrófono se procesará solo en el navegador: no se grabará ni se enviará nada.
 - Audio: sonido sintetizado, grabaciones propias de batería y canciones libres de derechos de autor.
 
+## Documentación
+
+La especificación del aplicativo está en [`docs/`](docs/README.md): visión, reglas de diseño y una ficha por módulo con sus secciones de Lathi y Ding, retos y verificación. El código se escribe a partir de ella.
+
 ## Desarrollo
 
 ```bash
@@ -112,7 +116,8 @@ web/                  Aplicativo (SvelteKit + Svelte + TypeScript)
   src/lib/estado/       Progreso, posición, audio y señal (localStorage)
   src/service-worker/   Uso sin conexión
 .github/workflows/    Despliegue a GitHub Pages
-registro-uso-ia.md    Registro de uso de IA para la declaración del artículo
+docs/                 Especificación del aplicativo (visión, diseño y módulos)
+  registro-uso-ia.md  Registro de uso de IA para la declaración del artículo
 ```
 
 Fuera del repositorio (ver `.gitignore`):
@@ -132,7 +137,7 @@ También compila en Overleaf subiendo solo `propuesta.tex`. No hay archivo `.bib
 
 ## Uso de IA
 
-Se permite usar herramientas de IA en el curso, siempre que se declare. Cada uso se registra en [`registro-uso-ia.md`](registro-uso-ia.md) con qué se hizo y cómo se verificó.
+Se permite usar herramientas de IA en el curso, siempre que se declare. Cada uso se registra en [`docs/registro-uso-ia.md`](docs/registro-uso-ia.md) con qué se hizo y cómo se verificó.
 
 ## Estado
 
