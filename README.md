@@ -111,23 +111,6 @@ web/                  Aplicativo (SvelteKit + Svelte + TypeScript)
   src/lib/experimentos/ Un componente por experimento
   src/lib/estado/       Progreso, posición, audio y señal (localStorage)
   src/service-worker/   Uso sin conexión
-.github/workflows/desplegar.yml` prueba, revisa tipos, compila y publica el sitio en cada push a `main` que toque `web/`. Requiere activar GitHub Pages con la fuente «GitHub Actions».
-
-## Estructura del repositorio
-
-```
-propuesta/
-  propuesta.tex       Propuesta (plantilla IEEE, referencias APA)
-  propuesta.pdf       Versión compilada
-  referencias.md      Referencias comentadas y decisiones de diseño
-web/                  Aplicación (Astro + Svelte + TypeScript)
-  src/content/modulos/  Lecciones en MDX, una por módulo
-  src/dsp/              Núcleo de procesamiento de señales y sus pruebas
-  src/audio/            AudioContext único y AudioWorklets
-  src/graficas/         Lienzo pixel, fuente 3×5 y paleta
-  src/componentes/      Reto, progreso y barra de módulos
-  src/experimentos/     Un componente Svelte por experimento
-  src/estado/           Progreso y señal del estudiante (localStorage)
 .github/workflows/    Despliegue a GitHub Pages
 registro-uso-ia.md    Registro de uso de IA para la declaración del artículo
 ```
