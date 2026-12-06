@@ -53,5 +53,5 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 ## Pendientes
 
 - [ ] Completar «Lo que el prototipo actual no cumple».
-- [ ] Definir la pieza musical que sirve de hilo conductor (melodía y loop de batería).
+- [ ] Definir la pieza musical que sirve de hilo conductor (melodía y loop de batería): es la demo de [narrativa.md](narrativa.md).
 - [ ] Confirmar si el profesor proyectando en clase es un caso de uso real; afecta tamaños y contraste.

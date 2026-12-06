@@ -8,6 +8,7 @@ La propuesta entregada (`propuesta/`) queda congelada como está. Estos document
 |---|---|
 | [vision.md](vision.md) | Qué es la herramienta, para quién es y qué debe lograr. También lo que falta definir. |
 | [diseno.md](diseno.md) | Reglas de diseño pedagógico, visual y sonoro que comparten todos los módulos. |
+| [narrativa.md](narrativa.md) | La historia que une los módulos: el taller, la consola, el chip de sonido y el guion de las escenas. |
 | [modulos.md](modulos.md) | Especificación de cada módulo: secciones de Lathi, intuición, experimento, retos y verificación. |
 | [registro-uso-ia.md](registro-uso-ia.md) | Registro de uso de IA para la declaración del artículo. |
 
