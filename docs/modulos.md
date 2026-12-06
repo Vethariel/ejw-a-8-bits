@@ -13,6 +13,7 @@ fasores → series → transformada/DFT → filtros → muestreo → PCM → del
 Cada módulo se especifica con los mismos campos:
 
 - **Lathi:** secciones y ecuaciones del libro que cubre.
+- **Objetivos de aprendizaje:** lo que el estudiante podrá hacer al terminar el módulo (ver «Cómo se escriben los objetivos»).
 - **Hereda / deja:** la intuición que recupera del módulo anterior y la que entrega al siguiente.
 - **Fórmulas:** las que aparecen en pantalla con parámetros en vivo.
 - **Experimento:** qué manipula el estudiante y qué oye.
@@ -20,11 +21,25 @@ Cada módulo se especifica con los mismos campos:
 - **Concepciones erróneas:** qué podría aprender mal el estudiante y cómo se evita.
 - **Verificación:** resultados conocidos contra los que se prueba el código.
 
+## Cómo se escriben los objetivos
+
+- **Empiezan por un verbo observable:** calcular, predecir, explicar, distinguir, dibujar. No se usan «entender», «conocer» ni «familiarizarse», porque no se pueden comprobar.
+- **Siguen la taxonomía revisada de Bloom** (Anderson y Krathwohl, 2001): recordar, comprender, aplicar, analizar, evaluar, crear. Cada módulo debe tener objetivos más allá de «recordar».
+- **Se comprueban dentro del módulo:** cada objetivo tiene al menos un reto que lo evalúa, y cada reto apunta a un objetivo.
+- **Se pueden evaluar con el libro:** el estudiante debería poder resolver con ellos un ejercicio de Lathi o de Hsu sobre el mismo tema.
+- **La música va en el último objetivo:** primero el concepto y después reconocerlo en sonido real (ver [diseno.md](diseno.md), Pedagogía 7).
+
 ---
 
 ## 1. Complejos y fasores
 
 - **Lathi:** sec. 2.9 (serie exponencial de Fourier) y 2.9.2 (qué significa la frecuencia negativa).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Relacionar la velocidad angular ω de un fasor con la frecuencia f y el periodo T₀ (ω = 2πf = 2π/T₀).
+  2. Representar una sinusoide real como la suma de dos fasores conjugados y ubicar sus dos rayas en el espectro bilateral.
+  3. Calcular la amplitud y la fase de la suma de dos fasores de igual frecuencia, y predecir cuándo se refuerzan o se cancelan.
+  4. Explicar por qué la frecuencia negativa es una herramienta de representación y no una frecuencia física.
+  5. Reconocer de oído que duplicar la frecuencia sube una octava, y calcular la frecuencia de una nota a partir de su número MIDI.
 - **Hereda:** nada; es el primer módulo. **Deja:** una nota pura es un par de fasores conjugados que giran.
 - **Fórmulas:**
   - Euler: e^{jωt} = cos ωt + j sen ωt
@@ -43,6 +58,13 @@ Cada módulo se especifica con los mismos campos:
 ## 2. Series de Fourier
 
 - **Lathi:** sec. 2.8 (serie trigonométrica; 2.8.3 espectro; 2.8.4 simetría), 2.9 (serie exponencial) y 2.9.3 (Parseval).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Calcular los coeficientes de la serie trigonométrica y de la exponencial de señales periódicas simples: cuadrada, triangular y diente de sierra.
+  2. Predecir qué armónicos tiene una señal a partir de su simetría: par, impar o de media onda (Lathi, sec. 2.8.4).
+  3. Dibujar e interpretar los espectros de amplitud y de fase de una señal periódica.
+  4. Aplicar Parseval para calcular la potencia de una señal y la fracción que llevan sus primeros N armónicos.
+  5. Explicar el fenómeno de Gibbs y por qué no desaparece al sumar más armónicos.
+  6. Relacionar el contenido armónico de una señal con el timbre que se oye.
 - **Hereda:** fasores. **Deja:** el timbre es una suma de fasores armónicos.
 - **Fórmulas:**
   - x(t) = Σ D_n e^{jnω₀t}
@@ -64,6 +86,12 @@ Cada módulo se especifica con los mismos campos:
 ## 3. Transformada de Fourier y DFT (módulo central)
 
 - **Lathi:** sec. 3.1 (transformada), 3.3 (propiedades: escalado, desplazamiento, convolución) y 3.9 (cálculo numérico: DFT, FFT, aliasing y truncamiento). El espectrograma se apoya en Smith (2007).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Explicar cómo el espectro discreto de la serie se vuelve continuo cuando el periodo T₀ tiende a infinito.
+  2. Calcular la transformada de señales básicas, como el pulso rectangular y su sinc, y aplicar las propiedades de escalado y de desplazamiento en tiempo y en frecuencia.
+  3. Calcular la DFT de una secuencia corta y relacionar el índice k con la frecuencia f_k = k·f_s/N.
+  4. Explicar la fuga espectral y el compromiso entre resolución en tiempo y en frecuencia al elegir N.
+  5. Leer un espectrograma: identificar notas, armónicos y golpes de percusión.
 - **Hereda:** armónicos. **Deja:** el espectrograma muestra esos fasores a lo largo del tiempo.
 - **Fórmulas:**
   - X(ω) = ∫ x(t) e^{−jωt} dt
@@ -80,6 +108,12 @@ Cada módulo se especifica con los mismos campos:
 ## 4. Sistemas LTI y filtros
 
 - **Lathi:** sec. 3.3.6 (teorema de convolución), 3.4 (transmisión por un sistema LTI; 3.4.2 transmisión sin distorsión) y 3.5 (filtros ideales y prácticos).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Calcular la salida de un sistema LTI en frecuencia con Y(ω) = H(ω)X(ω) y relacionarla con la convolución en el tiempo.
+  2. Interpretar las respuestas de magnitud y de fase de un filtro y encontrar su frecuencia de corte (−3 dB).
+  3. Enunciar las condiciones de transmisión sin distorsión: magnitud constante y fase lineal (Lathi, sec. 3.4.2).
+  4. Explicar por qué un filtro ideal no es realizable y comparar su efecto con el de un filtro práctico.
+  5. Predecir qué componentes de una señal, o qué instrumentos de una pieza, sobreviven a un filtro dado.
 - **Hereda:** espectro. **Deja:** filtrar es multiplicar el espectro.
 - **Fórmulas:**
   - y(t) = x(t) * h(t)
@@ -95,6 +129,12 @@ Cada módulo se especifica con los mismos campos:
 ## 5. Muestreo y aliasing
 
 - **Lathi:** sec. 5.1.1 (muestreo uniforme), 5.1.2 (reconstrucción) y 5.1.3 (problemas prácticos: aliasing y filtro antialiasing).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Enunciar el teorema de muestreo y calcular la tasa de Nyquist de una señal limitada a B Hz.
+  2. Describir el espectro de una señal muestreada como réplicas del original cada f_s.
+  3. Calcular la frecuencia alias de una componente que supera f_s/2.
+  4. Explicar la función del filtro antialiasing y la del filtro de reconstrucción.
+  5. Distinguir de oído el aliasing de otras distorsiones, y predecir a qué nota se dobla una componente.
 - **Hereda:** espectro y armónicos. **Deja:** lo que pasa de f_s/2 se pliega.
 - **Fórmulas:**
   - f_s > 2B
@@ -110,6 +150,12 @@ Cada módulo se especifica con los mismos campos:
 ## 6. PCM y cuantización
 
 - **Lathi:** sec. 5.2.2 (cuantización, ec. 5.33) y 5.2.4 (ancho de banda y SNR de salida, ecs. 5.36 a 5.39). La regla para una sinusoide a escala completa está en Hsu (2003), prob. 5.16.
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Describir las etapas de PCM: muestreo, cuantización y codificación.
+  2. Calcular el escalón Δv, el número de niveles L, los bits por muestra n y el ancho de banda mínimo de transmisión B_T = nB (Lathi, ec. 5.37).
+  3. Calcular la SNR de cuantización (Lathi, ec. 5.33) y aplicar la regla de unos 6 dB por bit.
+  4. Explicar por qué la SNR depende del nivel de la señal y qué problema resuelve la cuantización no uniforme (Lathi, sec. 5.2.3).
+  5. Distinguir el ruido de cuantización del aliasing, en el espectro y de oído.
 - **Hereda:** muestreo. **Deja:** cuantizar agrega un ruido que se ve en el espectro.
 - **Fórmulas:**
   - Δv = 2m_p / L, con L = 2ⁿ
@@ -126,6 +172,12 @@ Cada módulo se especifica con los mismos campos:
 ## 7. Modulación delta
 
 - **Lathi:** sec. 5.6 (modulación delta: sobrecarga de pendiente y ruido granular, ec. 5.49).
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Describir cómo funcionan el modulador y el demodulador delta.
+  2. Aplicar la condición de no sobrecarga (Lathi, ec. 5.49) para calcular el escalón mínimo E de un tono dado.
+  3. Distinguir la sobrecarga de pendiente del ruido granular y explicar el compromiso al elegir E.
+  4. Comparar la modulación delta con PCM en bits por muestra y en tasa de muestreo necesaria.
+  5. Reconocer de oído la sobrecarga de pendiente en el ataque de un tambor.
 - **Hereda:** PCM. **Deja:** con un solo bit por muestra, lo que importa es la pendiente.
 - **Fórmulas:**
   - No hay sobrecarga si |ṁ(t)| < E·f_s.
@@ -141,6 +193,12 @@ Cada módulo se especifica con los mismos campos:
 ## 8. Codificación de línea
 
 - **Lathi:** sec. 6.2 (codificación de línea en banda base; 6.2.1 DEP de los códigos; 6.2.2 polar; 6.2.4 on-off; 6.2.5 bipolar; Manchester o *split-phase* en 6.2.3). Complemento: Hsu (2003), sec. 5.10.
+- **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
+  1. Dibujar la forma de onda de una secuencia de bits en on-off, polar, bipolar (AMI) y Manchester, en versiones NRZ y RZ.
+  2. Comparar los códigos con los criterios de Lathi (sec. 6.2): ancho de banda, eficiencia de potencia, detección de errores, componente DC, contenido de temporización y transparencia.
+  3. Estimar el ancho de banda esencial de un código a partir de su DEP y de la tasa de bits R_b.
+  4. Explicar por qué importa un nulo en DC cuando el canal usa acoplamiento AC o transformadores.
+  5. Relacionar lo que se oye de un patrón rítmico codificado con la forma de su DEP.
 - **Hereda:** los bits de PCM. **Deja:** los bits también tienen espectro.
 - **Fórmulas:** DEP de cada código. Por ejemplo, la polar NRZ es ∝ sinc²(πfT_b), con su primer nulo en 1/T_b.
 - **Experimento:** un patrón rítmico de batería se convierte en bits y se transmite como un tren de pulsos NRZ, RZ, bipolar o Manchester, con la tasa de bits dentro del rango audible. Se oye y se ve cómo cambia el espectro según el código.
@@ -158,4 +216,6 @@ Cada módulo se especifica con los mismos campos:
 - [ ] Elegir la pieza musical del hilo conductor y decidir qué parte usa cada módulo.
 - [ ] Ubicar en Lathi y Hsu ejercicios resueltos concretos para la verificación de cada módulo.
 - [ ] Decidir si la señal propia del estudiante viaja por todos los módulos o solo por algunos.
+- [ ] Revisar con el equipo que cada objetivo tenga al menos un reto que lo evalúe, y que cada reto apunte a un objetivo.
+- [ ] Reordenar los experimentos para que empiecen con la señal más simple y la música llegue al final (Pedagogía 7).
 - [ ] Revisar los retos con el equipo: Juan Camilo para la teoría y Andrew para la verificación.
