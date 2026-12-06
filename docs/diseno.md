@@ -57,12 +57,31 @@ Referencias de Ponder: [wiki de Create, «Internal — Ponder UI»](https://gith
 
 ## Interfaz
 
-1. **Nada decorativo junto a la gráfica o la ecuación** (sec. 4). El estilo 8-bit se aplica a los objetos que enseñan: la señal, el espectro, el fasor.
-2. **Sin gamificación** (sec. 4). No hay puntos, insignias, niveles ni rachas. El progreso solo indica qué se ha visto.
+### Ambiente: se siente como un videojuego
+
+La interfaz **no es un LMS plano** de tarjetas, listas y botones de formulario. Debe sentirse como estar dentro de un videojuego de 8 bits. El ambiente lo da la propia interfaz, no la decoración agregada: el marco, los menús, la navegación, las transiciones y el sonido de los controles.
+
+Esto no contradice la evidencia, porque se separan dos zonas:
+
+- **El marco**, todo lo que rodea al experimento: menú de módulos, barra de pasos, paneles, cuadros de diálogo, transiciones entre pantallas. Aquí vive el ambiente de juego. El diseño emocional mejora la comprensión (sec. 4, Brom et al.).
+- **La zona de estudio**, donde están la ecuación, las gráficas y el experimento. Aquí no va nada que no enseñe, porque los detalles atractivos e irrelevantes empeoran el aprendizaje (sec. 4, Sundararajan y Adesope).
+
+Dirección, a falta de probarla:
+
+- **Menús y navegación de juego:** pantalla de inicio, selección de módulo como selección de nivel o mapa, cursor o selector que se mueve con el teclado.
+- **Marcos y cuadros de diálogo** pixelados al estilo de las consolas de 8 bits; las anotaciones de las escenas guiadas pueden ser cuadros de diálogo.
+- **Transiciones** cortas entre pantallas y pasos, que no hagan esperar.
+- **Sonidos de interfaz** chiptune al navegar y confirmar, que **callan mientras suena un experimento** para no tapar lo que el estudiante debe oír.
+- **Controles** (perillas, deslizadores, interruptores) que parezcan piezas de una consola o un sintetizador, no campos de formulario.
+
+**Por decidir:** las especificaciones concretas (paleta, tipografías, marcos, sonidos de interfaz y composición) se definirán con prototipos y se probarán más adelante.
+
+### Reglas
+
+1. **Nada decorativo en la zona de estudio** (sec. 4). Junto a la gráfica y la ecuación solo va lo que enseña. El estilo 8-bit se aplica también a los objetos que enseñan: la señal, el espectro, el fasor.
+2. **Ambiente sí, gamificación no** (sec. 4). Que se sienta como un juego no implica recompensas: no hay puntos, insignias, niveles que se desbloquean ni rachas. El progreso solo indica qué se ha visto.
 3. **Escenario fijo.** El aplicativo ocupa toda la ventana y no se desplaza; su tamaño lógico mínimo es 1600×900. Si un contenido no cabe, se divide en otra pantalla.
 4. **Ejes honestos.** La frecuencia se puede ver en escala logarítmica con las notas marcadas, porque el oído percibe la altura de forma logarítmica.
-
-**Por decidir:** paleta, tipografías y la composición de la pantalla. Conviene definirlas aquí con un boceto antes de volver a programar.
 
 ## Sonido
 
@@ -81,7 +100,7 @@ Referencias de Ponder: [wiki de Create, «Internal — Ponder UI»](https://gith
 
 ## Pendientes
 
-- [ ] Paleta, tipografías y composición de la pantalla.
+- [ ] Prototipar y probar el ambiente de juego: paleta, tipografías, marcos, menús, transiciones, sonidos de interfaz y composición de la pantalla.
 - [ ] Umbrales numéricos de audibilidad: fracción de energía y nivel mínimo en dBFS (pendiente desde `referencias.md`).
 - [ ] Cómo se ve y se oye la comparación A/B.
 - [ ] Atajos de teclado de las escenas (pausar e identificar, repetir, paso anterior y siguiente) y cómo se abre una escena desde un símbolo.

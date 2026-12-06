@@ -10,7 +10,7 @@
 2. **Las gráficas** de la señal en el tiempo y de su espectro.
 3. **El sonido** que resulta.
 
-La estética de 8 bits también es contenido del curso. El sonido *chiptune* está hecho de ondas cuadradas y triangulares (series de Fourier), muestreo bajo (aliasing) y pocos bits (cuantización).
+Usarla debe sentirse como estar dentro de un videojuego de 8 bits, no como un curso en línea de tarjetas y formularios (ver [diseno.md](diseno.md#ambiente-se-siente-como-un-videojuego)). La estética de 8 bits también es contenido del curso. El sonido *chiptune* está hecho de ondas cuadradas y triangulares (series de Fourier), muestreo bajo (aliasing) y pocos bits (cuantización).
 
 ## Para quién
 
@@ -47,6 +47,7 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 
 **Por decidir:** el equipo debe precisar qué del prototipo actual (rama `main`, módulo de fasores) no cumple las expectativas. Lo que se escriba aquí define qué se conserva y qué se rehace.
 
+- **La interfaz parece un LMS plano.** Debe tener ambiente de videojuego, dado por la propia interfaz y no por decoración (ver [diseno.md](diseno.md#ambiente-se-siente-como-un-videojuego)).
 - …
 
 ## Pendientes
