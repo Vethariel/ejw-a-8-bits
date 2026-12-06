@@ -10,7 +10,7 @@ Proyecto final de *Teoría de la Información y Sistemas de Comunicación*, Inge
 |---|---|
 | Daniel Alonso Gracia Pinto | Concepción e implementación |
 | Juan Camilo Vergara Tao | Marco teórico y artículo |
-| Andrew Nicolay Prieto Mendoza | Verificación de calidad, protocolo de validación y grabación de batería |
+| Andrew Nicolay Prieto Mendoza | Verificación de calidad, protocolo de validación y usuario cero |
 
 ## Módulos
 
@@ -56,7 +56,7 @@ Aplicativo web **estático, sin servidor**, publicado en GitHub Pages.
 **Escenario fijo.** El aplicativo ocupa toda la ventana y nunca se desplaza. Su tamaño mínimo lógico es 1600×900: en ventanas menores se reduce entero, y en ventanas mayores gana espacio en vez de agrandarse. La versión móvil no está disponible: en pantallas pequeñas se muestra un aviso.
 
 - El micrófono se procesará solo en el navegador: no se grabará ni se enviará nada.
-- Audio: sonido sintetizado, grabaciones propias de batería y canciones libres de derechos de autor.
+- Audio: sonido sintetizado y grabaciones con licencia libre (batería y canciones).
 
 ## Documentación
 

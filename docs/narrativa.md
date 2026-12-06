@@ -114,10 +114,10 @@ guion:
 ## Pendientes
 
 - [ ] Nombres definitivos de la consola, el chip y la guía, y el aspecto de la guía.
-- [ ] Componer la demo y decidir qué capa gana en cada módulo; incluye las grabaciones de batería.
+- [ ] Componer la demo y decidir qué capa gana en cada módulo; incluye elegir muestras de batería con licencia libre (por ejemplo, CC0).
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
 - [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.
-- [ ] Confirmar que el ritmo de siete momentos no alarga demasiado un módulo.
+- [ ] Confirmar con el usuario cero que el ritmo de siete momentos no alarga demasiado un módulo.
 
 ## Fuentes de los datos del chip
 

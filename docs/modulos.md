@@ -218,4 +218,4 @@ Cada módulo se especifica con los mismos campos:
 - [ ] Decidir si la señal propia del estudiante viaja por todos los módulos o solo por algunos.
 - [ ] Revisar con el equipo que cada objetivo tenga al menos un reto que lo evalúe, y que cada reto apunte a un objetivo.
 - [ ] Reordenar los experimentos para que empiecen con la señal más simple y la música llegue al final (Pedagogía 7).
-- [ ] Revisar los retos con el equipo: Juan Camilo para la teoría y Andrew para la verificación.
+- [ ] Revisar los retos con el equipo: Juan Camilo para la teoría y Andrew, como usuario cero, para la experiencia (ver [vision.md](vision.md#usuario-cero)).

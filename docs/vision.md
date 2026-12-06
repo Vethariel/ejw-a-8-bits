@@ -39,9 +39,17 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 ## Restricciones
 
 - **Sitio estático, sin servidor**, publicado en GitHub Pages. El progreso se guarda solo en el navegador.
-- **Audio:** sonido sintetizado, grabaciones propias de batería y canciones libres de derechos de autor. El micrófono se procesa en el navegador y no se graba ni se envía.
+- **Audio:** sonido sintetizado y grabaciones con licencia libre (muestras de batería y canciones). No se graban muestras propias, porque no alcanza el tiempo. El micrófono se procesa en el navegador y no se graba ni se envía.
 - **Se oye el algoritmo probado:** el audio sale del mismo código del núcleo DSP que verifican las pruebas, no de una aproximación del navegador.
 - **Calendario:** el curso termina en 2026-II. La entrega final incluye el artículo y la sustentación.
+
+## Usuario cero
+
+Andrew Prieto es el **usuario cero**: la primera persona que recorre cada módulo como lo haría un estudiante y dice si la experiencia sirve o no. Ningún módulo se da por terminado sin pasar por él.
+
+- **Qué observa:** si entiende el concepto sin ayuda, dónde se pierde o se aburre, si la historia ayuda o estorba, si los retos son claros y cuánto tarda.
+- **Qué no es:** no reemplaza la validación pedagógica con estudiantes, que sigue fuera del alcance como protocolo propuesto. Es una prueba de uso temprana, no una medición del aprendizaje.
+- **Límite:** Andrew es parte del equipo y conoce el proyecto, así que no se sorprende como un estudiante nuevo. Si es posible, se complementa con alguien de fuera del equipo que esté tomando el curso.
 
 ## Lo que el prototipo actual no cumple
 
@@ -54,4 +62,5 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 
 - [ ] Completar «Lo que el prototipo actual no cumple».
 - [ ] Definir la pieza musical que sirve de hilo conductor (melodía y loop de batería): es la demo de [narrativa.md](narrativa.md).
+- [ ] Decidir cómo se registra cada prueba del usuario cero: qué se le pide, qué se anota y dónde.
 - [ ] Confirmar si el profesor proyectando en clase es un caso de uso real; afecta tamaños y contraste.
