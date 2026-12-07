@@ -58,6 +58,8 @@ export const CLAVES = {
    * que se cumpla gana (logrado: 390..410, cerca: 350..450, lejos: ..350).
    */
   valor: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+$/.test(v),
+  /** Un pedido que se omite en cierta situación: «salvo: sonando», si el generador ya suena (M0-E06-02). */
+  salvo: (v: string) => v === 'sonando',
   /** Quita el foco de luz de lo último que se mostró. */
   foco: (v: string) => v === 'ninguno',
 } as const;

@@ -10,12 +10,15 @@
     lectura,
     tapada = false,
     oncambio,
+    ondestapar,
   }: {
     valor?: number;
     etiqueta: string;
     lectura: string;
     tapada?: boolean;
     oncambio?: (v: number) => void;
+    /** Si se puede quitar el papelito con un clic (M0-E06-05). */
+    ondestapar?: () => void;
   } = $props();
 
   let lienzo: HTMLCanvasElement | undefined = $state();
@@ -86,7 +89,11 @@
   >
     <canvas bind:this={lienzo} width="16" height="16"></canvas>
     {#if tapada}
-      <span class="papelito tapa" title="Tapada con un papelito: todavía no se presenta">?</span>
+      {#if ondestapar}
+        <button type="button" class="papelito tapa" onclick={ondestapar} aria-label="Quitar el papelito">?</button>
+      {:else}
+        <span class="papelito tapa" title="Tapada con un papelito: todavía no se presenta">?</span>
+      {/if}
     {/if}
   </div>
   <span class="etiqueta">{etiqueta}</span>
@@ -120,6 +127,8 @@
     image-rendering: pixelated;
   }
   .tapa {
+    border: 0;
+    cursor: pointer;
     position: absolute;
     left: 4px;
     top: 14px;

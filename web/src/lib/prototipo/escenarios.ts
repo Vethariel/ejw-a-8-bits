@@ -120,15 +120,35 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
   efecto(nombre, e) {
+    const c = e.controles;
     if (nombre === 'encender-osc') e.osc = true;
     else if (nombre === 'ver-periodo') e.verPeriodo = true;
     else if (nombre === 'marca-periodo') e.marcaPeriodo = true;
+    else if (nombre === 'destapar-fase') e.faseDestapada = true;
+    else if (nombre === 'linea-cero') e.lineaCero = true;
+    else if (nombre === 'sombra') e.sombra = { f: c['generador.frecuencia'], A: c['generador.amplitud'], fase: c['generador.fase'] ?? 0 };
+    else if (nombre === 'fase-cero') {
+      c['generador.fase'] = 0;
+      e.sombra = null;
+    }
   },
   mostrar(que, e) {
     if (que === 'formula') e.formula = true;
   },
   instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
 };
+
+/** El mismo lugar, con el estado en que lo dejó la escena anterior. */
+function continuando<E extends Record<string, unknown>>(escenario: Escenario<E>, cambios: (e: E) => void): Escenario {
+  return {
+    ...escenario,
+    estadoInicial: () => {
+      const e = escenario.estadoInicial();
+      cambios(e);
+      return e;
+    },
+  } as unknown as Escenario;
+}
 
 /** Dónde ocurre cada escena del prototipo, en orden. */
 export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
@@ -137,4 +157,17 @@ export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
   { id: 'M0-E03', titulo: 'Un paseo por el taller', escenario: MESAS as unknown as Escenario },
   { id: 'M0-E04', titulo: 'Lo que vas a poder hacer', escenario: PRIMERA_MESA },
   { id: 'M0-E05', titulo: 'Un tono en el osciloscopio', escenario: OSCILOSCOPIO as unknown as Escenario },
+  {
+    id: 'M0-E06',
+    titulo: 'La fase que no se oye',
+    // M0-E05 termina con el osciloscopio encendido, la fórmula a la vista y el tono en la marca: unos 400 Hz, amplitud 0,9.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      e.osc = true;
+      e.formula = true;
+      e.verPeriodo = true;
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.9;
+      e.controles['generador.fase'] = 0;
+    }),
+  },
 ];

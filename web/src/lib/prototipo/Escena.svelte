@@ -249,6 +249,7 @@
           return;
         case 'pedir':
           if (cumplidos.has(paso.id)) break;
+          if (paso.salvoSonando && audioTaller.fuente === 'generador') break;
           // Un ajuste ya logrado no se vuelve a pedir.
           if (paso.modo === 'ajuste' && paso.reto) {
             const reto = RETOS.get(paso.reto);
@@ -298,7 +299,8 @@
     // pide («Anda, destápalo tú»), como en Ponder. Un «esperar» sin botones
     // es lo mismo que esperar el clic del cuadro.
     const sigue = PASOS[i];
-    if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id) && sigue.modo !== 'ajuste') {
+    const omitir = sigue?.t === 'pedir' && sigue.salvoSonando && audioTaller.fuente === 'generador';
+    if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id) && sigue.modo !== 'ajuste' && !omitir) {
       i++;
       esperando = false;
       pidiendo = sigue;
@@ -543,13 +545,23 @@
   }
   let rectPedido = $state<Rect | null>(null);
   let rectsAnotacion = $state<(Rect | null)[]>([]);
+  /** El texto en vivo de un ancla, si lo ofrece (data-anotacion): «½ de vuelta = 180°» (M0-E06-24). */
+  let textosEnVivo = $state<(string | null)[]>([]);
+  const textoEnVivo = (ancla: string) => raiz?.querySelector<HTMLElement>(`[data-ancla="${ancla}"]`)?.dataset.anotacion ?? null;
+  function releerAnclas() {
+    rectPedido = pidiendo ? rectDe(pidiendo.ancla) : null;
+    rectsAnotacion = anotaciones.map((x) => rectDe(x.ancla));
+    textosEnVivo = anotaciones.map((x) => textoEnVivo(x.ancla));
+  }
   $effect(() => {
-    const p = pidiendo;
-    const a = anotaciones;
-    void tick().then(() => {
-      rectPedido = p ? rectDe(p.ancla) : null;
-      rectsAnotacion = a.map((x) => rectDe(x.ancla));
-    });
+    void [pidiendo, anotaciones];
+    void tick().then(releerAnclas);
+  });
+  // Mientras hay anotaciones, siguen a su ancla: la vuelta cambia de ancho con la frecuencia.
+  $effect(() => {
+    if (!anotaciones.length) return;
+    const id = setInterval(releerAnclas, 150);
+    return () => clearInterval(id);
   });
 
   function dibujar(p: Pincel, t: number) {
@@ -600,11 +612,11 @@
       {#if lado === 'izq' || lado === 'der'}
         {@const y = r.y + r.h / 2}
         <span class="anotacion-linea horizontal" style:left="{lado === 'izq' ? r.x - 56 : r.x + r.w}px" style:top="{y - 2}px"></span>
-        <span class="papelito anotacion {lado}" style:left="{lado === 'izq' ? r.x - 56 : r.x + r.w + 56}px" style:top="{y}px">{a.texto}</span>
+        <span class="papelito anotacion {lado}" style:left="{lado === 'izq' ? r.x - 56 : r.x + r.w + 56}px" style:top="{y}px">{textosEnVivo[k] ?? a.texto}</span>
       {:else}
         {@const abajo = lado === 'abajo'}
         <span class="anotacion-linea" style:left="{r.x + r.w / 2 - 2}px" style:top="{abajo ? r.y + r.h : r.y - 56}px"></span>
-        <span class="papelito anotacion" style:left="{r.x + r.w / 2}px" style:top="{abajo ? r.y + r.h + 56 : r.y - 56}px" class:abajo>{a.texto}</span>
+        <span class="papelito anotacion" style:left="{r.x + r.w / 2}px" style:top="{abajo ? r.y + r.h + 56 : r.y - 56}px" class:abajo>{textosEnVivo[k] ?? a.texto}</span>
       {/if}
     {/if}
   {/each}

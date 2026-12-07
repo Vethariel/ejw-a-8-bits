@@ -20,6 +20,8 @@
 
   const f = $derived(estado.controles['generador.frecuencia'] ?? 220);
   const A = $derived(estado.controles['generador.amplitud'] ?? 0.5);
+  /** La fase, en grados. No cambia lo que suena: con un tono solo, no se oye (M0-E06). */
+  const fase = $derived(estado.controles['generador.fase'] ?? 0);
   let sonando = $state(false);
 
   // Pantalla: ventana fija de 10 ms, para que «más vueltas» se vea más juntas.
@@ -32,7 +34,12 @@
   const numero = (x: number, d = 0) => x.toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: d });
   const tex = (x: number, d = 0) => numero(x, d).replace(/,/g, '{,}').replace(/\./g, '\\,');
   const ecuacion = $derived(
-    katex.renderToString(`x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${tex(f)}\\,t)`, { throwOnError: false }),
+    katex.renderToString(
+      estado.faseDestapada
+        ? `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${tex(f)}\\,t + ${tex(fase)}^\\circ)`
+        : `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${tex(f)}\\,t)`,
+      { throwOnError: false },
+    ),
   );
   const periodo = $derived(1 / f);
 
@@ -54,6 +61,20 @@
     onaccion('generador.tocar');
   }
 
+  /** «¼ de vuelta = 90°», en vivo con la perilla (M0-E06-24). */
+  const FRACCIONES: Record<number, string> = { 0: '0', 45: '⅛', 90: '¼', 120: '⅓', 180: '½', 240: '⅔', 270: '¾', 360: '1' };
+  const anotacionFase = $derived.by(() => {
+    const g = Math.round(fase);
+    const nombre = FRACCIONES[g] ?? numero(g / 360, 2);
+    return `${nombre} de vuelta = ${g}°`;
+  });
+
+  function destapar() {
+    estado.faseDestapada = true;
+    audioTaller.clic(true);
+    onaccion('generador.papelito');
+  }
+
   function encender() {
     estado.osc = true;
     audioTaller.clic();
@@ -72,8 +93,24 @@
       ctx.fillStyle = '#ffd23f';
       ctx.fillRect(Math.round((PW * 0.0025) / VENTANA), 0, 2, PH);
     }
-    const amp = sonando ? A : 0;
-    const y = (x: number) => PH / 2 - amp * (PH / 2 - 8) * Math.cos((2 * Math.PI * f * x * VENTANA) / PW);
+    // El eje de tiempo va atado al reloj del generador, no al disparo: así la fase se ve (herramientas.md).
+    const curva = (fr: number, a: number, grados: number) => (x: number) =>
+      PH / 2 - a * (PH / 2 - 8) * Math.cos((2 * Math.PI * fr * x * VENTANA) / PW + (grados * Math.PI) / 180);
+    if (estado.sombra) {
+      const s = curva(estado.sombra.f, estado.sombra.A, estado.sombra.fase);
+      ctx.strokeStyle = '#8f8ab0';
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= PW; x++) (x === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, x, s(x));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    if (estado.lineaCero) {
+      ctx.fillStyle = '#e8e6f5';
+      ctx.fillRect(0, 0, 2, PH);
+    }
+    const y = curva(f, sonando ? A : 0, fase);
     for (const [ancho, alfa] of [
       [5, 0.18],
       [2, 1],
@@ -88,7 +125,7 @@
     ctx.globalAlpha = 1;
   }
   $effect(() => {
-    void [f, A, sonando, estado.osc, estado.marcaPeriodo];
+    void [f, A, fase, sonando, estado.osc, estado.marcaPeriodo, estado.sombra, estado.lineaCero];
     dibujar();
   });
 
@@ -115,7 +152,7 @@
   <div class="pantalla fosforo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y}px">
     <canvas bind:this={lienzo} width={PW} height={PH}></canvas>
     {#if estado.formula}
-      <div class="ecuacion">
+      <div class="ecuacion" data-ancla="formula.phi" data-lado="der">
         {@html ecuacion}
         {#if estado.verPeriodo}<span class="periodo">T = 1/f = {numero(periodo * 1000, 2)} ms</span>{/if}
       </div>
@@ -125,6 +162,7 @@
   <span class="ancla" data-ancla="osciloscopio.ciclo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y + 20}px" style:width="{anchoVuelta}px" style:height="{PANTALLA.h - 40}px"></span>
   <span class="ancla" data-ancla="osciloscopio.periodo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y + PANTALLA.h / 2 - altoOnda}px" style:width="{anchoVuelta}px" style:height="10px"></span>
   <span class="ancla" data-ancla="osciloscopio.altura" data-lado="der" style:left="{PANTALLA.x + 2}px" style:top="{PANTALLA.y + PANTALLA.h / 2 - altoOnda}px" style:width="8px" style:height="{altoOnda}px"></span>
+  <span class="ancla" data-ancla="osciloscopio.inicio" data-lado="der" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="4px" style:height="40px"></span>
   <span class="ancla" data-ancla="osciloscopio.marca_periodo" data-lado="der" style:left="{PANTALLA.x + (PANTALLA.w * 0.0025) / VENTANA - 4}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="8px" style:height="40px"></span>
 {/if}
 <button
@@ -153,8 +191,15 @@
     <div data-ancla="generador.amplitud">
       <Perilla valor={A} etiqueta="AMPLITUD" lectura={numero(A, 2)} oncambio={(v) => fijar('generador.amplitud', v)} />
     </div>
-    <div data-ancla="generador.papelito">
-      <Perilla valor={0} etiqueta="FASE" lectura="0°" tapada />
+    <div data-ancla={estado.faseDestapada ? 'generador.fase' : 'generador.papelito'} data-anotacion={estado.faseDestapada ? anotacionFase : undefined}>
+      <Perilla
+        valor={fase / 360}
+        etiqueta="FASE"
+        lectura="{numero(fase)}°"
+        tapada={!estado.faseDestapada}
+        ondestapar={destapar}
+        oncambio={(v) => fijar('generador.fase', v * 360)}
+      />
     </div>
   </div>
 </div>

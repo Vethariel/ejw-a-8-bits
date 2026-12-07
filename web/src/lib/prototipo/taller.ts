@@ -461,4 +461,10 @@ export interface EstadoOsciloscopio {
   marcaPeriodo: boolean;
   hoja: 'nada' | 'colgada';
   controles: Record<string, number>;
+  /** La perilla de la fase, destapada (M0-E06-05): la fórmula gana «+ φ». */
+  faseDestapada?: boolean;
+  /** La línea del instante cero (M0-E06-09). */
+  lineaCero?: boolean;
+  /** La sombra gris de referencia: la onda tal como estaba (M0-E06-10). */
+  sombra?: { f: number; A: number; fase: number } | null;
 }

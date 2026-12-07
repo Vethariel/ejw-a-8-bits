@@ -60,6 +60,8 @@ export type Paso =
       meta?: number;
       /** En modo ajuste: el reto que se evalúa al confirmar con «listo». */
       reto?: string;
+      /** Se omite si el generador ya suena (puesta: «salvo: sonando»). */
+      salvoSonando?: boolean;
     }
   /** Un reto: el estudiante elige una opción, o ajusta un control y confirma. */
   | {
@@ -204,8 +206,9 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
           pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: inicio.ancla, pista });
           break;
         }
+        const salvoSonando = inicio.salvo === 'sonando' || undefined;
         for (const pedido of clasificarPedido(p.valor)) {
-          if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla });
+          if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla, salvoSonando });
           else if (pedido.tipo === 'control') {
             const meta = metaDe(pedido.meta);
             // El control del último reto de ajustar, sin meta: se mueve y se confirma con «listo».
