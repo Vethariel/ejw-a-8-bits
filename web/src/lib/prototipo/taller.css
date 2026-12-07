@@ -1,0 +1,149 @@
+/*
+ * Prototipo del taller steampunk (diseno.md, «Estilo»).
+ * Dos materiales: el marco es papel, madera y latón; las pantallas de los
+ * instrumentos son fósforo sobre fondo oscuro, con la paleta del aplicativo.
+ */
+.taller {
+  --t-sombra: #1a0f0a;
+  --t-contorno: #2a1a10;
+  --t-madera: #6e4026;
+  --t-madera-oscura: #4a2a18;
+  --t-laton-oscuro: #8a6420;
+  --t-laton: #c9a03a;
+  --t-laton-claro: #f0d27a;
+  --t-cobre: #b5582c;
+  --t-papel: #e8d9b0;
+  --t-papel-sombra: #c4b088;
+  --t-tinta: #3a2e28;
+  --t-ambar: #ffb347;
+  --t-ambar-claro: #ffe1a0;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: var(--t-sombra);
+  color: var(--t-tinta);
+  font-family: var(--fuente-texto);
+  user-select: none;
+}
+
+/* Los botones del taller no heredan el estilo de los botones del aplicativo. */
+.taller button {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: inherit;
+}
+.taller button:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Esquinas en escalón de 4 px: un píxel del taller. */
+.taller .escalon {
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* Papel dentro de un marco de latón. */
+.taller .papel-laton {
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  box-shadow:
+    inset 0 0 0 4px var(--t-contorno),
+    inset 0 0 0 8px var(--t-laton),
+    inset 0 -4px 0 8px var(--t-laton-oscuro),
+    inset 0 0 0 12px var(--t-contorno);
+}
+
+/* Plaquita de latón con rótulo en letra pixel. */
+.taller .placa {
+  display: inline-block;
+  padding: 6px 10px 5px;
+  background: var(--t-laton);
+  color: var(--t-contorno);
+  font-family: var(--fuente-pixel);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 1px;
+  box-shadow:
+    inset 0 2px 0 var(--t-laton-claro),
+    inset 0 -2px 0 var(--t-laton-oscuro),
+    0 0 0 2px var(--t-contorno);
+}
+
+/* Botón de latón con su lucecita. */
+.taller .boton-laton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--t-laton);
+  color: var(--t-contorno);
+  font-family: var(--fuente-pixel);
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 var(--t-laton-claro),
+    inset 0 -3px 0 var(--t-laton-oscuro),
+    0 0 0 2px var(--t-contorno),
+    0 4px 0 2px var(--t-contorno);
+}
+.taller .boton-laton:active,
+.taller .boton-laton[aria-pressed='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 var(--t-laton-oscuro),
+    0 0 0 2px var(--t-contorno),
+    0 2px 0 2px var(--t-contorno);
+}
+.taller .boton-laton:focus-visible,
+.taller button:focus-visible {
+  outline: 3px solid var(--t-ambar-claro);
+  outline-offset: 4px;
+}
+.taller .lucecita {
+  width: 8px;
+  height: 8px;
+  background: #5a1a10;
+  box-shadow: 0 0 0 2px var(--t-contorno);
+}
+.taller .lucecita.encendida {
+  background: #ff5a3a;
+  box-shadow:
+    0 0 0 2px var(--t-contorno),
+    0 0 10px #ff5a3a;
+}
+.taller .lucecita.ambar.encendida {
+  background: #ffc21a;
+  box-shadow:
+    0 0 0 2px var(--t-contorno),
+    0 0 10px var(--t-ambar);
+}
+
+/* Papelito o etiqueta pegada a mano. */
+.taller .papelito {
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  box-shadow:
+    0 0 0 2px var(--t-papel-sombra),
+    3px 4px 0 2px rgb(0 0 0 / 0.35);
+}
+
+/* Pantalla de fósforo: la zona de estudio. Usa la paleta del aplicativo. */
+.taller .fosforo {
+  background: #12101f;
+  color: #e8e6f5;
+  box-shadow:
+    inset 0 0 0 2px #07060d,
+    inset 0 0 40px rgb(62 224 208 / 0.08);
+}

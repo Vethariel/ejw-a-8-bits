@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { asset } from '$app/paths';
+  import { urlVoz } from '#lib/voz/url.ts';
   import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
 
   // Escucha de revisión de la voz de Stereo: cada línea del guion con su audio.
@@ -53,7 +53,7 @@
                 class="linea"
                 controls
                 preload="none"
-                src={asset(`/voz/${version}/${linea.id}.mp3`)}
+                src={urlVoz(linea.id, version)}
                 onplay={soloUna}
                 onended={siguiente}
               ></audio>

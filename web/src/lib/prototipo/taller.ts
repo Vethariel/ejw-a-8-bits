@@ -1,0 +1,309 @@
+/**
+ * El taller en pixel art (prototipo): las piezas del marco y las dos
+ * composiciones de prueba, el banco de M0-E01 y la primera mesa.
+ *
+ * Todo es quieto salvo Stereo: nada del marco se mueve junto a una gráfica
+ * (diseno.md, «Límites del estilo»).
+ */
+import { ANCHO_PX, Pincel, TALLER as T } from './pixel';
+
+/** Ruido determinista, para la veta de la madera. */
+function veta(x: number, y: number): number {
+  const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+export function pared(p: Pincel, alto = 180): void {
+  const ancho = 25;
+  for (let x = 0; x < ANCHO_PX; x += ancho) {
+    const base = (x / ancho) % 2 === 0 ? T.madera : '#643a22';
+    p.rect(x, 0, ancho, alto, base);
+    p.rect(x, 0, 1, alto, T.maderaOscura);
+    for (let y = 0; y < alto; y += 3) {
+      const v = veta(x, y);
+      if (v > 0.82) p.rect(x + 3 + Math.floor(v * 18), y, 2 + Math.floor(v * 4), 1, T.maderaOscura);
+    }
+    p.px(x + 4, 24, T.contorno);
+    p.px(x + 4, alto - 34, T.contorno);
+  }
+  // Zócalo de la pared, más oscuro.
+  p.rect(0, alto - 30, ANCHO_PX, 30, T.maderaOscura);
+  p.rect(0, alto - 30, ANCHO_PX, 1, T.contorno);
+  p.rect(0, alto - 29, ANCHO_PX, 1, T.madera);
+}
+
+export function piso(p: Pincel, desde = 180): void {
+  for (let y = desde, fila = 0; y < 225; y += 7, fila++) {
+    p.rect(0, y, ANCHO_PX, 7, fila % 2 === 0 ? '#5a3420' : T.maderaOscura);
+    p.rect(0, y, ANCHO_PX, 1, T.contorno);
+    for (let x = (fila * 37) % 60; x < ANCHO_PX; x += 60) p.rect(x, y, 1, 7, T.contorno);
+  }
+}
+
+export function tuberia(p: Pincel): void {
+  p.rect(0, 8, ANCHO_PX, 6, T.contorno);
+  p.rect(0, 9, ANCHO_PX, 4, T.cobre);
+  p.rect(0, 9, ANCHO_PX, 1, '#d77a48');
+  p.rect(0, 12, ANCHO_PX, 1, T.cobreOscuro);
+  for (let x = 30; x < ANCHO_PX; x += 80) p.caja(x, 6, 5, 10, T.laton, T.latonClaro, T.latonOscuro);
+  // Bajante y manómetro quieto.
+  p.rect(386, 13, 6, 167, T.contorno);
+  p.rect(387, 13, 4, 167, T.cobre);
+  p.rect(387, 13, 1, 167, '#d77a48');
+  p.disco(372, 30, 7, T.contorno);
+  p.disco(372, 30, 6, T.laton);
+  p.disco(372, 30, 4, T.papel);
+  p.linea(372, 30, 375, 27, T.sello);
+  p.px(372, 30, T.contorno);
+  p.rect(378, 29, 9, 2, T.cobre);
+}
+
+export function engranajes(p: Pincel, x: number, y: number): void {
+  p.engranaje(x, y, 11, 9, T.latonOscuro, T.laton, T.maderaOscura);
+  p.engranaje(x + 18, y + 14, 7, 7, T.cobre, '#d77a48', T.cobreOscuro);
+}
+
+/** Cuerda con banderitas: la dibuja el HTML (son botones); aquí solo los clavos. */
+export function clavosCuerda(p: Pincel): void {
+  p.rect(28, 19, 3, 3, T.laton);
+  p.rect(369, 19, 3, 3, T.laton);
+}
+
+export function lampara(p: Pincel, x: number, hasta: number): void {
+  p.linea(x, 14, x, 40, T.contorno);
+  for (let i = 0; i < 8; i++) p.rect(x - 4 - i, 40 + i, 9 + i * 2, 1, i === 0 ? T.latonClaro : i < 6 ? T.laton : T.latonOscuro);
+  p.rect(x - 2, 48, 5, 2, T.ambarClaro);
+  // Cono de luz ámbar, tramado.
+  const ctx = p.ctx;
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  for (let y = 50; y < hasta; y++) {
+    const m = 6 + (y - 50) * 0.55;
+    p.trama(x - m, y, m * 2, 1, T.ambar, y);
+  }
+  ctx.restore();
+}
+
+export interface EstadoBanco {
+  tela: boolean;
+  tapa: boolean;
+  placa: boolean;
+  foco: 'tablero' | 'foto' | null;
+}
+
+export function tablero(p: Pincel, foco: EstadoBanco['foco']): void {
+  p.caja(158, 26, 106, 66, T.maderaOscura, T.madera);
+  p.rect(161, 29, 100, 60, T.maderaClara);
+  p.trama(161, 29, 100, 60, '#8a5630');
+  for (const [cx, cy] of [
+    [159, 27],
+    [261, 27],
+    [159, 89],
+    [261, 89],
+  ])
+    p.rect(cx, cy, 2, 2, T.laton);
+
+  // La nota de la fábrica, con su sello.
+  p.rect(171, 35, 36, 42, T.papelSombra);
+  p.rect(170, 34, 36, 42, T.papel);
+  for (let i = 0; i < 6; i++) p.rect(174, 40 + i * 5, i === 0 ? 20 : 26 - (i % 3) * 4, 1, T.tinta);
+  p.disco(199, 69, 3, T.sello);
+  p.px(198, 68, '#d0484a');
+  p.rect(187, 33, 2, 2, T.laton);
+
+  // La foto descolorida de la consola anterior (otra forma, más baja y ancha).
+  p.rect(219, 41, 34, 28, T.papelSombra);
+  p.rect(218, 40, 34, 28, T.papel);
+  p.rect(220, 42, 30, 22, '#8a7458');
+  p.rect(224, 54, 22, 7, '#5e4c38');
+  p.rect(226, 52, 6, 2, '#5e4c38');
+  p.px(240, 57, '#a89070');
+  p.px(243, 57, '#a89070');
+  p.rect(234, 39, 2, 2, T.laton);
+
+  if (foco) {
+    const [x, y, w, h] = foco === 'tablero' ? [168, 32, 40, 46] : [216, 38, 38, 32];
+    p.ctx.save();
+    p.ctx.globalAlpha = 0.9;
+    p.rect(x - 1, y - 1, w + 2, 1, T.ambarClaro);
+    p.rect(x - 1, y + h, w + 2, 1, T.ambarClaro);
+    p.rect(x - 1, y, 1, h, T.ambarClaro);
+    p.rect(x + w, y, 1, h, T.ambarClaro);
+    p.ctx.restore();
+  }
+}
+
+/** El televisor de pruebas, con su parlante. */
+export function televisor(p: Pincel, x: number, y: number): void {
+  p.caja(x, y, 80, 56, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(x + 5, y + 5, 48, 42, T.contorno);
+  p.rect(x + 6, y + 6, 46, 40, T.vidrio);
+  p.rect(x + 7, y + 7, 44, 1, T.contorno);
+  p.linea(x + 10, y + 12, x + 16, y + 9, T.vidrioBrillo);
+  p.linea(x + 10, y + 15, x + 20, y + 10, T.vidrioBrillo);
+  // Panel del parlante: rejilla, barrita y perillas de latón.
+  p.rect(x + 57, y + 6, 18, 24, T.maderaOscura);
+  for (let i = 0; i < 6; i++) p.rect(x + 59, y + 8 + i * 4, 14, 2, T.contorno);
+  p.disco(x + 61, y + 38, 3, T.contorno);
+  p.disco(x + 61, y + 38, 2, T.laton);
+  p.disco(x + 71, y + 38, 3, T.contorno);
+  p.disco(x + 71, y + 38, 2, T.laton);
+  p.px(x + 66, y + 47, '#5a1a10'); // lucecita del limitador, apagada
+  p.rect(x + 2, y + 50, 76, 1, T.latonOscuro);
+}
+
+export function ejw8(p: Pincel, x: number, y: number, tapa: boolean): void {
+  if (tapa) {
+    // La tapa levantada, vista por debajo.
+    p.caja(x + 2, y - 14, 52, 14, '#2a1e18', '#3b2c24');
+    p.rect(x + 6, y - 10, 44, 1, T.latonOscuro);
+  }
+  p.caja(x, y, 56, 16, '#3b2c24', '#5a4436');
+  p.rect(x + 1, y + 9, 54, 1, T.laton);
+  if (tapa) {
+    p.rect(x + 2, y + 1, 52, 6, T.placa);
+    p.rect(x + 5, y + 2, 6, 3, T.chip);
+    p.rect(x + 40, y + 2, 9, 3, T.chip);
+    p.rect(x + 22, y + 2, 12, 4, T.placaClara);
+    p.rect(x + 23, y + 3, 10, 2, T.contorno); // el zócalo vacío
+  } else {
+    p.rect(x + 14, y + 2, 24, 2, T.contorno); // ranura del cartucho
+  }
+  p.px(x + 6, y + 12, '#5a2a10'); // lucecita, apagada
+  p.rect(x + 22, y + 12, 12, 2, T.laton); // plaquita del nombre
+  p.disco(x + 44, y + 12, 2, T.contorno);
+  p.disco(x + 44, y + 12, 1, T.cobre);
+  p.disco(x + 50, y + 12, 2, T.contorno);
+  p.disco(x + 50, y + 12, 1, T.sello);
+}
+
+export function tela(p: Pincel, x: number, y: number): void {
+  for (let j = 0; j < 22; j++) {
+    const m = Math.min(32, 12 + j * 1.6);
+    const c = j < 2 ? '#9a8a6a' : T.tela;
+    p.rect(x + 28 - m - 1, y + j, m * 2 + 2, 1, T.contorno);
+    p.rect(x + 28 - m, y + j, m * 2, 1, c);
+  }
+  for (let k = 0; k < 4; k++) p.linea(x + 14 + k * 10, y + 6, x + 8 + k * 13, y + 21, T.telaSombra);
+}
+
+/** El osciloscopio y el analizador, pequeños y apagados, sobre el banco. */
+export function instrumentosApagados(p: Pincel, x: number, y: number): void {
+  p.caja(x, y, 36, 28, T.laton, T.latonClaro, T.latonOscuro);
+  p.rect(x + 4, y + 4, 22, 16, T.contorno);
+  p.rect(x + 5, y + 5, 20, 14, T.vidrio);
+  p.disco(x + 31, y + 8, 2, T.cobre);
+  p.disco(x + 31, y + 16, 2, T.cobre);
+  p.caja(x + 40, y + 4, 32, 24, T.cobre, '#d77a48', T.cobreOscuro);
+  p.rect(x + 44, y + 8, 24, 12, T.contorno);
+  p.rect(x + 45, y + 9, 22, 10, T.vidrio);
+}
+
+export function bancoDeTrabajo(p: Pincel, x0: number, x1: number, y: number, piso = 180): void {
+  const w = x1 - x0;
+  p.rect(x0 + 6, y + 16, 8, piso - y - 16, T.maderaOscura);
+  p.rect(x1 - 14, y + 16, 8, piso - y - 16, T.maderaOscura);
+  p.rect(x0 + 6, piso - 20, w - 12, 3, T.maderaOscura);
+  p.caja(x0, y, w, 8, T.maderaClara, '#b8784a', T.madera);
+  p.rect(x0 + 4, y + 8, w - 8, 9, T.madera);
+  p.rect(x0 + 4, y + 16, w - 8, 1, T.contorno);
+  for (let cx = x0 + 10; cx + 56 < x1; cx += 66) {
+    p.rect(cx, y + 9, 56, 7, T.maderaOscura);
+    p.rect(cx + 24, y + 11, 8, 2, T.laton);
+  }
+}
+
+/** El cable del suelo, de la consola al televisor: el de los dos tropiezos. */
+export function cableDelSuelo(p: Pincel): void {
+  const puntos: [number, number][] = [
+    [238, 128],
+    [232, 132],
+    [228, 150],
+    [226, 186],
+    [200, 191],
+    [150, 189],
+    [110, 192],
+    [72, 190],
+    [62, 184],
+    [60, 176],
+  ];
+  for (let i = 0; i < puntos.length - 1; i++) {
+    const [a, b] = [puntos[i], puntos[i + 1]];
+    p.linea(a[0], a[1] + 1, b[0], b[1] + 1, T.contorno);
+    p.linea(a[0], a[1], b[0], b[1], '#3a3a3a');
+  }
+}
+
+export function inset(p: Pincel, x: number, y: number, w: number, h: number): void {
+  // Vista ampliada de la placa, en un marco de latón.
+  p.caja(x, y, w, h, T.laton, T.latonClaro, T.latonOscuro);
+  p.rect(x + 3, y + 3, w - 6, h - 6, T.contorno);
+  p.rect(x + 4, y + 4, w - 8, h - 8, T.placa);
+  for (let i = 0; i < 7; i++) p.rect(x + 6, y + 8 + i * 8, w - 12, 1, T.placaClara);
+  p.caja(x + 10, y + 10, 18, 10, T.chip);
+  p.caja(x + w - 30, y + 12, 20, 12, T.chip);
+  p.caja(x + 12, y + h - 22, 14, 10, T.chip);
+  // El zócalo vacío, en el centro.
+  const zx = x + w / 2 - 14;
+  const zy = y + h / 2 - 9;
+  p.caja(zx, zy, 28, 18, T.placaClara, undefined, undefined, T.laton);
+  p.rect(zx + 3, zy + 3, 22, 12, T.contorno);
+  for (let i = 0; i < 8; i++) {
+    p.px(zx + 4 + i * 3, zy + 4, T.latonClaro);
+    p.px(zx + 4 + i * 3, zy + 13, T.latonClaro);
+  }
+}
+
+export function dibujarBanco(p: Pincel, e: EstadoBanco): void {
+  pared(p);
+  tuberia(p);
+  engranajes(p, 20, 34);
+  clavosCuerda(p);
+  tablero(p, e.foco);
+  lampara(p, 300, 128);
+  piso(p);
+  // Soporte del televisor.
+  p.caja(20, 122, 72, 10, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(26, 132, 6, 48, T.maderaOscura);
+  p.rect(80, 132, 6, 48, T.maderaOscura);
+  televisor(p, 16, 66);
+  bancoDeTrabajo(p, 140, 384, 128);
+  instrumentosApagados(p, 306, 100);
+  ejw8(p, 236, 112, e.tapa);
+  if (e.tela) tela(p, 236, 106);
+  cableDelSuelo(p);
+  if (e.placa) inset(p, 276, 34, 100, 66);
+}
+
+/**
+ * La primera mesa: el fondo y los cuerpos de los instrumentos. Lo que se
+ * mueve o se usa (la pantalla de fósforo, las perillas, la barrita) lo pone
+ * el HTML encima. Coordenadas en píxeles del taller (×4 en el escenario):
+ * osciloscopio 50–222 (pantalla 57–215 × 37–129), generador 226–300, televisor y parlante 304–384.
+ */
+export function dibujarMesa(p: Pincel): void {
+  pared(p);
+  tuberia(p);
+  clavosCuerda(p);
+  piso(p);
+  bancoDeTrabajo(p, 44, 384, 150);
+
+  // Osciloscopio grande: marco de latón remachado; la pantalla la pone el HTML.
+  p.caja(50, 30, 172, 120, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(53, 33, 166, 114, T.latonOscuro, T.laton);
+  for (let x = 57; x < 218; x += 12) {
+    p.px(x, 35, T.latonClaro);
+    p.px(x, 144, T.latonClaro);
+  }
+  p.rect(57, 37, 158, 92, T.contorno);
+
+  // Generador: caja de madera con frente de latón.
+  p.caja(226, 96, 74, 54, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(229, 99, 68, 48, T.laton, T.latonClaro, T.latonOscuro);
+  p.linea(226, 140, 216, 148, T.contorno); // cable al osciloscopio
+
+  // Televisor de pruebas: arriba, el panel de avisos; abajo, el del parlante.
+  p.caja(304, 28, 80, 122, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(308, 32, 72, 36, T.latonOscuro, T.laton);
+  p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
+}

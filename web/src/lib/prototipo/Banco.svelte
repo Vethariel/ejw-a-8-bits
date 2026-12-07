@@ -1,0 +1,412 @@
+<script lang="ts">
+  import { onDestroy, onMount } from 'svelte';
+  import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
+  import { urlVoz } from '#lib/voz/url.ts';
+  import { audioTaller } from './audio';
+  import Cuerda from './Cuerda.svelte';
+  import Dialogo from './Dialogo.svelte';
+  import { GUION_M0E01 as PASOS, type Paso } from './guion-m0e01';
+  import Lienzo from './Lienzo.svelte';
+  import type { Pincel } from './pixel';
+  import { dibujarStereo, type Ojos, type Pose } from './stereo';
+  import { dibujarBanco, type EstadoBanco } from './taller';
+
+  // El banco de M0-E01, «La consola muda», guiado por su guion real.
+  let { onfin }: { onfin: () => void } = $props();
+
+  const TEXTOS = new Map(LINEAS_VOZ.map((l) => [l.id, l.texto]));
+  const INDICES_MARCA = PASOS.flatMap((p, i) => (p.t === 'marca' ? [i] : []));
+
+  const inicial = (): EstadoBanco => ({ tela: true, tapa: false, placa: false, foco: null });
+  let escena = $state(inicial());
+  let pose = $state<Pose>('quieto');
+  let ojos = $state<Ojos>('normal');
+  let mejillas = $state(false);
+
+  let i = 0;
+  let idDialogo = $state('');
+  let texto = $state('');
+  let esperando = $state(false);
+  let hablando = $state(false);
+  let pausado = $state(false);
+  let pidiendo = $state(false);
+  let anotacion = $state<string | null>(null);
+  let seccion = $state(0);
+  let visitadas = $state(new Set<number>([0]));
+  let terminado = $state(false);
+  let voz = $state(audioTaller.vozActiva);
+
+  // Temporizador que respeta la pausa.
+  let temporizador: { id: number; fn: () => void; fin: number; restante: number } | null = null;
+  function programar(ms: number, fn: () => void) {
+    cancelar();
+    temporizador = { id: window.setTimeout(() => ((temporizador = null), fn()), ms), fn, fin: performance.now() + ms, restante: ms };
+  }
+  function cancelar() {
+    if (temporizador) clearTimeout(temporizador.id);
+    temporizador = null;
+  }
+
+  function aplicar(paso: Paso, silencioso = false) {
+    switch (paso.t) {
+      case 'gesto':
+        if (paso.pose) pose = paso.pose;
+        if (paso.ojos) ojos = paso.ojos;
+        if (paso.mejillas !== undefined) mejillas = paso.mejillas;
+        break;
+      case 'accion':
+        if (paso.que === 'quitar-tela') escena.tela = false;
+        else escena.tapa = true;
+        if (!silencioso) audioTaller.clic();
+        break;
+      case 'pedir':
+        if (silencioso) escena.tela = false;
+        break;
+      case 'mostrar':
+        escena.placa = paso.que === 'placa';
+        escena.foco = paso.que === 'tablero' || paso.que === 'foto' ? paso.que : null;
+        if (paso.que !== 'placa') anotacion = null;
+        break;
+      case 'anotar':
+        anotacion = paso.texto;
+        break;
+    }
+  }
+
+  function ejecutar() {
+    while (i < PASOS.length) {
+      const paso = PASOS[i++];
+      aplicar(paso);
+      switch (paso.t) {
+        case 'dialogo':
+          decir(paso.id);
+          return;
+        case 'gesto':
+          esperando = false;
+          programar(500, ejecutar);
+          return;
+        case 'accion':
+          programar(400, ejecutar);
+          return;
+        case 'pedir':
+          esperando = false;
+          pidiendo = true;
+          return;
+        case 'pausa':
+          esperando = false;
+          programar(paso.s * 1000, ejecutar);
+          return;
+        case 'marca': {
+          const k = INDICES_MARCA.indexOf(i - 1) + 1;
+          seccion = Math.min(k, INDICES_MARCA.length - 1);
+          visitadas = new Set([...visitadas, seccion]);
+          break;
+        }
+      }
+    }
+    terminado = true;
+    esperando = false;
+  }
+
+  function decir(id: string) {
+    idDialogo = id;
+    texto = TEXTOS.get(id) ?? '';
+    esperando = true;
+    // Si el paso siguiente pide una acción, el indicador sale con la frase
+    // que la pide («Anda, destápalo tú»), como en Ponder.
+    if (PASOS[i]?.t === 'pedir') {
+      i++;
+      esperando = false;
+      pidiendo = true;
+    }
+    hablando = false;
+    if (voz) {
+      hablando = true;
+      audioTaller.hablar(urlVoz(id), () => (hablando = false));
+    }
+  }
+
+  function avanzar() {
+    if (pausado || pidiendo || terminado || !esperando) return;
+    audioTaller.callar();
+    hablando = false;
+    esperando = false;
+    ejecutar();
+  }
+
+  function destapar() {
+    if (!pidiendo || pausado) return;
+    pidiendo = false;
+    ejecutar();
+  }
+
+  function alternarPausa() {
+    if (terminado) return;
+    pausado = !pausado;
+    if (pausado) {
+      audioTaller.pausarVoz();
+      if (temporizador) {
+        clearTimeout(temporizador.id);
+        temporizador.restante = Math.max(0, temporizador.fin - performance.now());
+      }
+    } else {
+      if (hablando) audioTaller.reanudarVoz();
+      if (temporizador) {
+        const { fn, restante } = temporizador;
+        programar(restante, fn);
+      }
+    }
+  }
+
+  function repetir() {
+    if (!idDialogo || pausado || !voz) return;
+    hablando = true;
+    audioTaller.hablar(urlVoz(idDialogo), () => (hablando = false));
+  }
+
+  function irA(k: number) {
+    cancelar();
+    audioTaller.callar();
+    audioTaller.clic(true);
+    escena = inicial();
+    pose = 'quieto';
+    ojos = 'normal';
+    mejillas = false;
+    anotacion = null;
+    pidiendo = false;
+    pausado = false;
+    terminado = false;
+    hablando = false;
+    texto = '';
+    const desde = k === 0 ? 0 : INDICES_MARCA[k - 1] + 1;
+    for (let j = 0; j < desde; j++) aplicar(PASOS[j], true);
+    i = desde;
+    seccion = k;
+    visitadas = new Set([...visitadas, k]);
+    ejecutar();
+  }
+
+  function alternarVoz() {
+    voz = !voz;
+    audioTaller.vozActiva = voz;
+    if (!voz) {
+      audioTaller.callar();
+      hablando = false;
+    }
+  }
+
+  function teclado(e: KeyboardEvent) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof HTMLElement && e.target.closest('[role="slider"]')) return;
+    switch (e.key) {
+      case 'Enter':
+        if (e.target instanceof HTMLButtonElement && !e.target.closest('.dialogo')) return;
+        e.preventDefault();
+        avanzar();
+        break;
+      case ' ':
+        e.preventDefault();
+        alternarPausa();
+        break;
+      case 'r':
+      case 'R':
+        repetir();
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        irA(Math.min(seccion + 1, INDICES_MARCA.length - 1));
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        irA(Math.max(seccion - 1, 0));
+        break;
+      case 'm':
+      case 'M':
+        audioTaller.alternarSilencio();
+        break;
+    }
+  }
+
+  onMount(() => ejecutar());
+  onDestroy(() => {
+    cancelar();
+    audioTaller.callar();
+  });
+
+  function dibujar(p: Pincel, t: number) {
+    dibujarBanco(p, escena);
+    dibujarStereo(p, 100, 117, { pose, ojos, mejillas, hablando: hablando && !pausado, t: pausado ? 0 : t });
+  }
+
+  // Lo que se identifica en pausa (Ponder: pausar e identificar).
+  const COSAS = [
+    { nombre: 'Stereo, el robot del taller', x: 400, y: 468, w: 170, h: 252 },
+    { nombre: 'El televisor de pruebas y su parlante', x: 64, y: 264, w: 320, h: 224 },
+    { nombre: 'La nota de la fábrica', x: 672, y: 128, w: 160, h: 184 },
+    { nombre: 'Una foto descolorida de la consola anterior', x: 864, y: 152, w: 152, h: 128 },
+    { nombre: 'La EJW-8, la consola nueva', x: 944, y: 424, w: 240, h: 88 },
+    { nombre: 'El osciloscopio y el analizador, apagados', x: 1224, y: 400, w: 288, h: 112 },
+    { nombre: 'El cable del suelo (cuidado: ya hizo tropezar a Stereo)', x: 240, y: 700, w: 340, h: 70 },
+  ];
+  let senalada = $state<string | null>(null);
+</script>
+
+<svelte:window onkeydown={teclado} />
+
+<div class="banco" class:pausado>
+  <Lienzo {dibujar} />
+
+  <Cuerda
+    marcas={INDICES_MARCA.map((idx, k) => ({ nombre: (PASOS[idx] as { nombre: string }).nombre, pasada: visitadas.has(k) }))}
+    actual={seccion}
+    onir={irA}
+  />
+
+  {#if pidiendo}
+    <button type="button" class="tela" onclick={destapar} aria-label="Destapar la consola">
+      <span class="indicador" aria-hidden="true">▼</span>
+      <span class="papelito pista">Clic en la tela</span>
+    </button>
+  {/if}
+
+  {#if anotacion}
+    <div class="anotacion">
+      <span class="linea"></span>
+      <span class="papelito rotulo">{anotacion}</span>
+    </div>
+  {/if}
+
+  {#if pausado}
+    {#each COSAS as c (c.nombre)}
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div
+        class="cosa"
+        style:left="{c.x}px"
+        style:top="{c.y}px"
+        style:width="{c.w}px"
+        style:height="{c.h}px"
+        onpointerenter={() => (senalada = c.nombre)}
+        onpointerleave={() => (senalada = null)}
+      ></div>
+    {/each}
+    <div class="aviso-pausa placa">Stereo se congeló · pasa el cursor por el taller</div>
+    {#if senalada}
+      <div class="identifica papelito">{senalada}</div>
+    {/if}
+  {/if}
+
+  <Dialogo
+    {texto}
+    {esperando}
+    {hablando}
+    {pausado}
+    {voz}
+    onavanzar={avanzar}
+    onvoz={alternarVoz}
+  />
+
+  {#if terminado}
+    <div class="fin papel-laton escalon">
+      <p>Fin de M0-E01. Sigue en M0-E02, «El parlante de pruebas».</p>
+      <button type="button" class="boton-laton" onclick={onfin}>Ver la primera mesa</button>
+    </div>
+  {/if}
+</div>
+
+<style>
+  .banco {
+    position: absolute;
+    inset: 0;
+  }
+  .pausado :global(canvas) {
+    filter: saturate(0.55) brightness(0.9);
+  }
+  .tela {
+    position: absolute;
+    left: 944px;
+    top: 424px;
+    width: 240px;
+    height: 88px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .indicador {
+    position: absolute;
+    left: 50%;
+    top: -64px;
+    transform: translateX(-50%);
+    font-size: 36px;
+    color: var(--t-ambar-claro);
+    text-shadow:
+      3px 3px 0 #2a1a10,
+      0 0 12px var(--t-ambar);
+    animation: rebote 0.8s steps(2) infinite;
+  }
+  .pista {
+    position: absolute;
+    left: 50%;
+    top: -112px;
+    transform: translateX(-50%) rotate(-2deg);
+    padding: 4px 10px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  @keyframes rebote {
+    50% {
+      transform: translate(-50%, 8px);
+    }
+  }
+  .anotacion .linea {
+    position: absolute;
+    left: 1302px;
+    top: 306px;
+    width: 4px;
+    height: 104px;
+    background: var(--t-ambar-claro);
+    box-shadow: 0 0 0 2px #2a1a10;
+  }
+  .anotacion .rotulo {
+    position: absolute;
+    left: 1220px;
+    top: 410px;
+    padding: 4px 12px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .cosa {
+    position: absolute;
+    cursor: help;
+  }
+  .cosa:hover {
+    outline: 4px dashed var(--t-ambar-claro);
+    outline-offset: 2px;
+  }
+  .aviso-pausa {
+    position: absolute;
+    left: 50%;
+    top: 150px;
+    transform: translateX(-50%);
+  }
+  .identifica {
+    position: absolute;
+    left: 50%;
+    top: 192px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .fin {
+    position: absolute;
+    left: 50%;
+    top: 300px;
+    transform: translateX(-50%);
+    padding: 36px 40px 32px;
+    text-align: center;
+    font-size: 22px;
+  }
+  .fin p {
+    margin: 0 0 20px;
+  }
+</style>

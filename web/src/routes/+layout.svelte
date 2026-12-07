@@ -6,6 +6,7 @@
   import '#lib/estilos/global.css';
   import type { Snippet } from 'svelte';
   import { onNavigate } from '$app/navigation';
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import BarraModulos from '#lib/componentes/BarraModulos.svelte';
   import Transporte from '#lib/componentes/Transporte.svelte';
@@ -13,6 +14,9 @@
   import { sonando } from '#lib/estado/audio.ts';
 
   let { children }: { children: Snippet } = $props();
+
+  // El prototipo del taller ocupa el escenario entero: sin barra ni atajos del aplicativo.
+  const prototipo = $derived(page.route.id?.startsWith('/prototipo') ?? false);
 
   let atajosAbiertos = $state(false);
   let botonCerrar: HTMLButtonElement | undefined = $state();
@@ -41,6 +45,7 @@
     el instanceof HTMLElement && !!el.closest('input, select, textarea, [contenteditable="true"]');
 
   function teclado(e: KeyboardEvent) {
+    if (prototipo) return;
     if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
     if (atajosAbiertos) {
       if (e.key === 'Escape' || e.key === '?') {
@@ -95,6 +100,9 @@
 <svelte:window onkeydown={teclado} />
 
 <div class="escenario">
+  {#if prototipo}
+    {@render children()}
+  {:else}
   <div class="app">
     <!-- Única barra del aplicativo: marca, módulos y audio. -->
     <aside class="barra" id="barra">
@@ -123,6 +131,7 @@
       {@render children()}
     </main>
   </div>
+  {/if}
 
   {#if atajosAbiertos}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
