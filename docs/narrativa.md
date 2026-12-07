@@ -37,6 +37,7 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 - **Una idea por cuadro,** en una o dos líneas.
 - **Vocabulario progresivo.** Cada término técnico aparece la primera vez acompañado de palabras simples («la frecuencia, o sea, cuántas vueltas da por segundo»). Desde ahí Stereo lo usa sin volver a explicarlo, porque el estudiante ya lo aprendió. Nunca usa un término de un módulo que el estudiante no ha visto.
 - **«Agudo» y «grave» para las notas; «alto» solo para la onda.** Stereo nunca dice que una nota es «más alta» o «más baja», para no confundir la altura de la onda en la gráfica con la altura de la nota.
+- **Explica las herramientas en poco:** uno o dos cuadros; la pantalla y el estudiante hacen el resto. Se toma su tiempo solo en lo emocional: un descubrimiento, una equivocación, un logro.
 - **Habla de lo que se ve:** apunta a la gráfica, al control o al sonido en vez de describirlos en abstracto.
 - **Pregunta antes de explicar** (regla 3 de la narrativa).
 

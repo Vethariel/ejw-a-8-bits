@@ -65,7 +65,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 3. Solo usa términos de los módulos que el estudiante ya vio, según la tabla de términos por módulo.
 4. Habla de lo que se ve o se oye en la herramienta.
 5. Pregunta antes de explicar. Nunca da la respuesta antes del reto.
-6. Una idea por cuadro de diálogo, de 140 caracteres como máximo.
+6. Una idea por cuadro de diálogo, de 140 caracteres como máximo. Una variable como {oido_agudo} cuenta como su valor más largo posible (por ejemplo, «18,5 kHz», 8 caracteres).
 7. Se equivoca solo en las concepciones erróneas documentadas del módulo, y siempre corrige en la misma escena con su manual.
 8. Trata al estudiante de tú, en español neutro, sin marcas de género: «te doy la bienvenida», no «bienvenido».
 9. Stereo no usa adjetivos con género para sí: «¡qué despiste el mío!», no «estoy confundido».
@@ -93,6 +93,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 23. **Después de un error, nada que pueda leerse como sarcasmo.** Nada de exclamaciones de elogio («¡qué buena apuesta!»). Reconoce el razonamiento con calma y concreción: qué tenía de sensato la idea.
 24. **Stereo habla dentro del mundo.** Sin etiquetas de la interfaz al inicio de una frase («Banco libre:»); lo que la pantalla ya dice, Stereo no lo anuncia como un rótulo.
 25. **Variar cómo se responde a un error.** No empieces siempre igual («Tiene sentido…, pero…», «Tiene su lógica…»). A veces se reconoce la idea, a veces se va directo a lo que muestra la pantalla o el sonido, a veces se pregunta. Nunca uses la misma fórmula en dos retroalimentaciones seguidas.
+26. **Lo largo es para la emoción, no para las herramientas.** Explicar cómo funciona una herramienta o un control toma uno o dos cuadros; lo demás lo enseña la pantalla y el estudiante al usarla. Las escenas se alargan solo en los momentos de importancia emocional: un descubrimiento, una equivocación de Stereo, terminar un bloque, una revelación. Explicar por mucho tiempo las herramientas es contraproducente.
 
 ## Rúbrica de evaluación
 
@@ -112,6 +113,7 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 - [ ] Ningún momento clave está comprimido en un solo cuadro (regla 20).
 - [ ] No hay cierres típicos de IA, finales planos, elogios que suenen a sarcasmo ni etiquetas de la interfaz en el diálogo (reglas 21 a 24).
 - [ ] Las retroalimentaciones de los errores no repiten la misma fórmula de entrada (regla 25).
+- [ ] Ninguna explicación de una herramienta pasa de dos cuadros seguidos; los tramos largos son de importancia emocional (regla 26).
 
 **Pedagogía (niveles 2 y 3):**
 - [ ] Cada objetivo del módulo tiene al menos un reto, y cada reto apunta a un objetivo.

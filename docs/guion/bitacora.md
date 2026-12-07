@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E09. La próxima es M0-E10.
+**Última escena aprobada:** M0-E10. La próxima es M0-E11.
 
 ## Términos presentados
 
@@ -16,6 +16,7 @@
 | potencia | M0-E07 | «Esa altura media [de la onda al cuadrado] … es lo que el tono lleva, en promedio, mientras suena» (M0-E07-30, 33). Para un tono, la mitad del techo: P = A²/2 |
 | valor RMS | M0-E07 | «La raíz de la potencia» (M0-E07-36); «la altura que tendría una señal quieta, plana, que llevara la misma potencia que el tono» (M0-E07-37); «raíz de la media del cuadrado» (M0-E07-38). En un tono, la amplitud por 0,707 (M0-E07-47) |
 | decibelio (dB) | M0-E07 | «Compara dos potencias: dice cuántas veces es mayor una que la otra, en una escala que encoge los números grandes» (M0-E07-51); 100 veces más potencia, 20 dB más (M0-E07-55); 10 dB, diez veces (M0-E07-58, 68) |
+| espectro | M0-E10 | «El mapa de las frecuencias de una señal»; a lo largo va la frecuencia, de lo grave a lo agudo (M0-E10-22); un tono es una sola raya (M0-E10-23); la altura dice cuánta amplitud lleva esa frecuencia (M0-E10-28). Unidad nueva: kHz, «mil hercios» (M0-E10-36) |
 | periodo | M0-E05 | «Cuánto tarda una sola vuelta»; a 440 Hz, 1/440 de segundo (M0-E05-46, 47) |
 
 Ninguno todavía. «Mono», «estéreo» y «canal de salida» se usaron en su sentido cotidiano, no como términos del curso; el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
@@ -109,6 +110,18 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Stereo se quedó la plaquita del pip en la tapita del costado, junto a su manual.
 - Stereo le pasó el trapito a la pantalla del analizador apagado: «ya le toca».
 
+**M0-E10:**
+- El estudiante encendió el analizador, «viejo amigo» de Stereo. Dibuja el espectro: un eje de frecuencia con marcas de 20 Hz a 20 kHz, con el mismo trecho de 100 a 1000 Hz que de 1000 a 10 000.
+- Un tono es una sola raya: al subir la frecuencia se corre a la derecha; al cambiar la amplitud crece o se encoge sin moverse. Stereo anunció que habrá señales con varias rayas, cada una con su altura.
+- El generador tiene un botón de barrido: mueve la frecuencia él mismo, parejo por el mapa, entre 20 Hz y 20 kHz; avanza mientras el estudiante lo deja correr y se detiene con otro clic.
+- Antes de medir, Stereo avisó que lo agudo puede pitar feo, que el silencio lo calla al instante y que no hay que subir el volumen; recomendó audífonos.
+- El estudiante apostó con una rayita en el mapa hasta dónde oiría los agudos, y midió con los números tapados dónde dejaba de oír el tono hacia los agudos ({oido_agudo}) y hacia los graves ({oido_grave}).
+- Stereo, que no tiene orejas, nunca ha tenido un «borde» así, y le preguntó al estudiante cómo fue perderlo.
+- La medida depende del oído, del parlante o los audífonos y del volumen. En los graves pesan los dos: el oído es poco sensible en lo muy grave y muchos parlantes pequeños casi no lo reproducen.
+- Stereo dijo que no es una prueba de audición y que, ante dudas sobre el oído, hay que consultar a un profesional.
+- La franja de {oido_grave} a {oido_agudo} quedó sombreada: «el pedazo del mapa que tú oyes». Stereo apuntó las cifras con lápiz en la hoja de objetivos colgada; se pueden repetir otro día con audífonos.
+- La perilla de la frecuencia baja más que el barrido, por debajo de 20 Hz. Stereo se preguntó cómo se verá en el osciloscopio «un tono así de lento».
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -125,6 +138,15 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 
 | Variable | Escena | Qué representa |
 |---|---|---|
+
+## Datos del estudiante
+
+Medidas personales que Stereo puede recordar. No son decisiones de la escaleta.
+
+| Variable | Escena | Qué representa |
+|---|---|---|
+| {oido_agudo} | M0-E10 | Dónde dejó de oír el barrido hacia los agudos, con su parlante o audífonos y a su volumen |
+| {oido_grave} | M0-E10 | Dónde dejó de oír el barrido hacia los graves |
 
 ## Promesas abiertas
 
@@ -145,7 +167,11 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | El manual del estudiante se irá llenando «mesa a mesa» | M0-E08 | cada equivocación y cada tema | abierta |
 | Jugar con un sonido como plastilina; Stereo busca «un sonido que se pueda estirar» | M0-E04 (recordada en M0-E08) | M0-E09 | cumplida en M0-E09 |
 | Apretar un sonido «le hace algo más, por dentro», que se destapará en otra mesa | M0-E09 | M3-E05 | abierta |
-| Encender el analizador («ya le toca») | M0-E09 | M0-E10 | abierta |
+| Encender el analizador («ya le toca») | M0-E09 | M0-E10 | cumplida en M0-E10 |
+| Averiguar hasta dónde llega el oído del estudiante («esa medida va a ser solo tuya») | M0-E04 | M0-E10 | cumplida en M0-E10 |
+| Señales con varias rayas, cada una con su altura | M0-E10 | módulo 2 | abierta |
+| Repetir la medida otro día con audífonos y comparar | M0-E10 | exploración libre | abierta, sin escena fija |
+| ¿Cómo se verá en el osciloscopio un tono más lento que el barrido? | M0-E10 | M0-E11 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -182,7 +208,10 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | «Un pip con prisa» y «un pip con sueño» | M0-E09 |
 | «Como si alguien se arrepintiera muy rápido de algo» | M0-E09 |
 | «Me la quedo, por si algún día nos aburrimos» | M0-E09 |
+| «¡Hola, viejo amigo!», al analizador | M0-E10 |
+| Stereo busca un lápiz detrás de una oreja que no tiene | M0-E10 |
+| «¿Cómo fue perderlo?»: la curiosidad de Stereo por un borde que no tiene | M0-E10 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E09):** juego: el estudiante movió, apretó, estiró y dio vuelta el pip a su gusto; queda el analizador apagado, a punto de encenderse.
+**Emoción al final de la última escena (M0-E10):** sorpresa: el oído propio tiene un borde, y Stereo, sin orejas, lo mira con curiosidad; queda la pregunta de cómo se verá un tono más lento que el barrido.
