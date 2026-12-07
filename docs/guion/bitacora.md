@@ -2,12 +2,18 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E04. La próxima es M0-E05.
+**Última escena aprobada:** M0-E06. La próxima es M0-E07.
 
 ## Términos presentados
 
 | Término | Escena | Explicación simple usada |
 |---|---|---|
+| señal | M0-E05 | «Algo que cambia con el tiempo, como el sonido» (M0-E05-07) |
+| frecuencia | M0-E05 | «Cuántas vueltas da por segundo» (M0-E05-24) |
+| hercio (Hz) | M0-E05 | Unidad de la frecuencia: «220 vueltas por segundo: 220 Hz» (M0-E05-24) |
+| amplitud | M0-E05 | «Cuánto se aleja la onda de la línea del centro, hacia arriba y hacia abajo» (M0-E05-26); «con cuánta fuerza empuja el parlante» (M0-E05-55) |
+| fase | M0-E06 | «Dice en qué punto de su vuelta va la onda cuando el reloj marca cero» (M0-E06-23); se mide en vueltas o en grados: un cuarto de vuelta, 90°, corre la onda un cuarto de su periodo (M0-E06-25) |
+| periodo | M0-E05 | «Cuánto tarda una sola vuelta»; a 440 Hz, 1/440 de segundo (M0-E05-46, 47) |
 
 Ninguno todavía. «Mono», «estéreo» y «canal de salida» se usaron en su sentido cotidiano, no como términos del curso; el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
 
@@ -53,6 +59,21 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Stereo no tiene orejas: se toca la cabeza «donde iría una oreja».
 - El osciloscopio está limpio y todavía apagado; Stereo tiene la mano en el interruptor.
 
+**M0-E05:**
+- El estudiante encendió el osciloscopio. Dibuja una señal mientras ocurre; sin sonido, muestra una línea plana.
+- En la primera mesa hay un generador: una cajita que fabrica sonidos de prueba, con un botón y tres perillas. Dos son la frecuencia y la amplitud; la tercera está tapada con un papelito.
+- El primer tono del generador fue de 220 Hz. El estudiante lo subió a 440 Hz, lo movió libremente entre 220 y 880 Hz, subió la amplitud y llevó el periodo a la marca de 2,5 ms (400 Hz).
+- Lo que dibuja el osciloscopio y lo que se oye son la misma cosa. Cada vuelta del dibujo es un empujoncito del parlante que llega al oído por el aire; más empujoncitos por segundo se oyen más agudos y se dibujan más juntos.
+- Subir la amplitud agranda la onda hacia arriba y hacia abajo y suena más fuerte, con la misma nota; el medidor del parlante sube.
+- En pantalla se ven las fórmulas x(t) = A cos(2πft) y T = 1/f. La fórmula crece con la historia: el «+ φ» aparece en M0-E06.
+
+**M0-E06:**
+- El estudiante destapó la tercera perilla del generador: es la fase. Al destaparla, la fórmula en pantalla pasó a x(t) = A cos(2πft + φ).
+- El osciloscopio puede marcar el instante cero (una línea vertical) y dejar una sombra gris de la onda como referencia.
+- La fase corre la onda hacia un lado sin estirarla ni agrandarla; media vuelta (180°) la deja «patas arriba»: donde había una cima, hay un valle.
+- Un tono solo suena exactamente igual con cualquier fase; el medidor no se mueve. El oído oye cuántas vueltas por segundo y con cuánta fuerza, pero no sabe en qué instante arrancó el reloj.
+- Stereo dejó la fase otra vez en cero.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -82,7 +103,9 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | cumplida en M0-E03 |
 | El micrófono, en tres mesas (con otro sonido para quien no quiera usarlo) | M0-E03 | M3, M5 y M7 | abierta |
 | Contar lo que se va a poder hacer en la primera mesa | M0-E03 | M0-E04 | cumplida en M0-E04 |
-| Encender el osciloscopio («¿Le damos al interruptor?») | M0-E03 | M0-E05 | abierta |
+| Encender el osciloscopio («¿Le damos al interruptor?») | M0-E03 | M0-E05 | cumplida en M0-E05 |
+| La tercera perilla, la del papelito, «hace algo muy raro con el dibujo» | M0-E05 | M0-E06 | cumplida en M0-E06 |
+| La fase va a importar, «y mucho», cuando suenen dos tonos juntos | M0-E06 | M1-E08 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -99,7 +122,12 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | «Hasta mis tornillos tienen nombre» | M0-E03 |
 | «Juraría que eso ya te lo había dicho…» al volver a la banderita | M0-E03 |
 | «¡Es como jugar con plastilina!» | M0-E04 |
+| «Adelante, el honor es tuyo», con una pequeña reverencia | M0-E05 |
+| La perilla tapada con un papelito | M0-E05 |
+| Stereo mira la onda «como quien mira un truco de magia por décima vez» | M0-E05 |
+| Stereo mira la pantalla y el parlante una y otra vez | M0-E06 |
+| «Patas arriba»: media vuelta de fase | M0-E06 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E04):** curiosidad por lo que hay en el osciloscopio; Stereo tiene la mano en el interruptor.
+**Emoción al final de la última escena (M0-E06):** intriga: algo cambia en la gráfica y no en el oído, y Stereo insinúa que con dos tonos la fase va a importar.

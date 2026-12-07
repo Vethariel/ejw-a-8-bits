@@ -16,7 +16,7 @@ Una herramienta que no apoya ningún objetivo sobra (regla de nada decorativo). 
 - **Se acumulan.** Una herramienta aparece en el módulo donde se enseña y queda disponible en los siguientes. En la historia, el taller gana un instrumento por módulo (ver [narrativa.md](narrativa.md)).
 - **Controles según el momento.** En una escena guiada solo está activo el control que pide el guion; en un reto, los que el reto necesita; en la exploración libre, todos.
 - **Puntos de anclaje.** Cada herramienta nombra sus partes (una raya del espectro, un control, un término de la ecuación) para que las anotaciones y los retos puedan apuntarles.
-- **Fórmula en vivo.** Cada herramienta muestra la ecuación que la gobierna con los valores actuales de sus controles.
+- **Fórmula en vivo.** Cada herramienta muestra la ecuación que la gobierna con los valores actuales de sus controles. La fórmula crece con la historia: solo muestra los términos ya presentados, y cada término nuevo aparece en la fórmula cuando se presenta. Por ejemplo, el generador muestra A cos(2πft) en M0-E05, y el «+ φ» aparece en M0-E06, al destapar la tercera perilla.
 - **Siempre se oye con seguridad.** Todo sonido pasa por el parlante del taller: limitador y avisos de audibilidad (ver [diseno.md](diseno.md#sonido)).
 
 ## Mecánicas de reto
@@ -54,6 +54,7 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Aprender:** 0.2, 0.5 y 0.6. Es la fuente de las señales simples con las que empieza cada módulo (Pedagogía 7).
 - **Retar:** *ajustar* (por ejemplo, encontrar la frecuencia a la que deja de oírse).
 - **Explorar:** es la entrada de todas las demás herramientas.
+- **Nota de implementación (M0-E06):** la fase debe cambiar de forma suave, sin saltos: un salto con el tono sonando produce un chasquido, y un giro rápido cambia la nota por un instante (la desviación es Δf = (dφ/dt)/2π; un cuarto de vuelta en medio segundo la mueve 0,5 Hz). Pendiente: que Juan Camilo confirme el criterio.
 - **Construir el chip:** es el banco de pruebas: produce las señales con que se mide cada bloque antes de conectarlo. No forma parte del chip.
 - **Por decidir:** si el estudiante puede escribir su propia función, como pedía la propuesta.
 
@@ -64,6 +65,7 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Aprender:** 0.2 a 0.5; luego 5.3, 6.1, 7.1 y 8.1, que se ven en el tiempo.
 - **Retar:** *marcar* (dónde cruzará, dónde se saturará) y *comparar*.
 - **Explorar:** mirar cualquier señal del taller, incluida la canción y el micrófono.
+- **Nota de implementación (M0-E06):** para que la fase se vea, el eje de tiempo debe ir atado al reloj del generador, no al disparo, con una línea en el instante cero y una sombra de la onda como referencia. Un disparo normal volvería a encuadrar la onda y ocultaría el desplazamiento.
 - **Construir el chip:** diagnóstico en el tiempo: comprueba que cada bloque produce la forma esperada antes de darlo por bueno.
 
 ### Analizador de espectro

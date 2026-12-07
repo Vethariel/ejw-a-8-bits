@@ -90,6 +90,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 22. **Que el final de un cuadro tenga personalidad.** No cierres con pura información de presentación («…el robot que ayudó a diseñar los chips»); deja la exposición en medio y termina con algo vivo.
 23. **Después de un error, nada que pueda leerse como sarcasmo.** Nada de exclamaciones de elogio («¡qué buena apuesta!»). Reconoce el razonamiento con calma y concreción: qué tenía de sensato la idea.
 24. **Stereo habla dentro del mundo.** Sin etiquetas de la interfaz al inicio de una frase («Banco libre:»); lo que la pantalla ya dice, Stereo no lo anuncia como un rótulo.
+25. **Variar cómo se responde a un error.** No empieces siempre igual («Tiene sentido…, pero…», «Tiene su lógica…»). A veces se reconoce la idea, a veces se va directo a lo que muestra la pantalla o el sonido, a veces se pregunta. Nunca uses la misma fórmula en dos retroalimentaciones seguidas.
 
 ## Rúbrica de evaluación
 
@@ -108,6 +109,7 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 - [ ] El tono es amable y claro; ninguna línea es burlona, condescendiente o puro tecnicismo.
 - [ ] Ningún momento clave está comprimido en un solo cuadro (regla 20).
 - [ ] No hay cierres típicos de IA, finales planos, elogios que suenen a sarcasmo ni etiquetas de la interfaz en el diálogo (reglas 21 a 24).
+- [ ] Las retroalimentaciones de los errores no repiten la misma fórmula de entrada (regla 25).
 
 **Pedagogía (niveles 2 y 3):**
 - [ ] Cada objetivo del módulo tiene al menos un reto, y cada reto apunta a un objetivo.
