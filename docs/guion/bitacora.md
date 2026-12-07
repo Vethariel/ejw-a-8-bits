@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M1-E12 (fin del módulo 1). La próxima es M2-E01. El punto de control del módulo 0 con Andrew sigue pendiente. El punto de control del módulo 0 con Andrew sigue pendiente.
+**Última escena aprobada:** M1-E12 (fin del módulo 1). La próxima es M2-E01. El punto de control del módulo 0 con Andrew sigue pendiente.
 
 ## Términos presentados
 

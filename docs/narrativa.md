@@ -342,14 +342,14 @@ guion:
 ## Pendientes
 
 - [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo. Ya establecido en M0-E01: habla por un solo parlante en la rejilla del pecho.
-- [ ] Voz de audio de Stereo: decidir si sus diálogos tendrán sonido (voz o efectos) y cómo convive con la regla de que los sonidos de interfaz callan mientras suena un experimento.
+- [x] Voz de audio de Stereo: voz generada con filtro de robot, en prueba (ver [guion/voz/README.md](guion/voz/README.md)); cómo convive con los experimentos está en [diseno.md](diseno.md#las-salidas-del-taller).
 - [ ] Escribir las páginas del manual de Stereo, cada una con su sección de Lathi.
 - [ ] Comprobar con el usuario cero que las equivocaciones de Stereo aclaran y no confunden.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.
 - [ ] Elegir las muestras con licencia libre (por ejemplo, CC0) para quien no quiera usar el micrófono: la voz cantada del módulo 3 y el sonido grabado de los módulos 5 a 7.
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
-- [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.
+- [x] Época y tono del mundo: un taller steampunk en pixel art donde se construye una consola de 8 bits con cartucho, casete y televisor de pruebas (ver [diseno.md](diseno.md#estilo-un-taller-steampunk-en-pixel-art)).
 - [ ] Confirmar con el usuario cero que el ritmo de siete momentos no alarga demasiado un módulo.
 
 ## Referencias de las equivocaciones

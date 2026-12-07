@@ -62,22 +62,70 @@ Referencias de Ponder: [wiki de Create, «Internal — Ponder UI»](https://gith
 
 ### Ambiente: se siente como un videojuego
 
-La interfaz **no es un LMS plano** de tarjetas, listas y botones de formulario. Debe sentirse como estar dentro de un videojuego de 8 bits. El ambiente lo da la propia interfaz, no la decoración agregada: el marco, los menús, la navegación, las transiciones y el sonido de los controles.
+La interfaz **no es un LMS plano** de tarjetas, listas y botones de formulario. Debe sentirse como estar dentro del taller de Stereo, en un videojuego de 8 bits. El ambiente lo da la propia interfaz, no la decoración agregada: el marco, los menús, la navegación, las transiciones y el sonido de los controles.
 
 Esto no contradice la evidencia, porque se separan dos zonas:
 
 - **El marco**, todo lo que rodea al experimento: menú de módulos, barra de pasos, paneles, cuadros de diálogo, transiciones entre pantallas. Aquí vive el ambiente de juego. El diseño emocional mejora la comprensión (sec. 4, Brom et al.).
 - **La zona de estudio**, donde están la ecuación, las gráficas y el experimento. Aquí no va nada que no enseñe, porque los detalles atractivos e irrelevantes empeoran el aprendizaje (sec. 4, Sundararajan y Adesope).
 
-Dirección, a falta de probarla:
+### Estilo: un taller steampunk en pixel art
 
-- **Menús y navegación de juego:** pantalla de inicio, selección de módulo como selección de nivel o mapa, cursor o selector que se mueve con el teclado.
-- **Marcos y cuadros de diálogo** pixelados al estilo de las consolas de 8 bits; las anotaciones de las escenas guiadas pueden ser cuadros de diálogo.
-- **Transiciones** cortas entre pantallas y pasos, que no hagan esperar.
-- **Sonidos de interfaz** chiptune al navegar y confirmar, que **callan mientras suena un experimento** para no tapar lo que el estudiante debe oír.
-- **Controles** (perillas, deslizadores, interruptores) que parezcan piezas de una consola o un sintetizador, no campos de formulario.
+El taller tiene un acabado **steampunk**, dibujado en pixel art de 8 bits. Las dos zonas tienen dos materiales distintos:
 
-**Por decidir:** las especificaciones concretas (paleta, tipografías, marcos, sonidos de interfaz y composición) se definirán con prototipos y se probarán más adelante.
+- **El marco es el taller.** Madera del banco; latón y cobre en marcos, remaches, perillas y medidores de aguja; tuberías y engranajes en los bordes. Papel amarillento y lápiz para los planos, la hoja de taller y las etiquetas; la tela, el trapito y la caja de los tornillos. La luz es cálida, ámbar: es la misma luz con la que se enciende un bloque del chip en los planos (M1-E11).
+- **La zona de estudio son las pantallas de los instrumentos.** El osciloscopio, el analizador y el fasorscopio son pantallas de fósforo sobre fondo oscuro, dentro de un marco de latón. Adentro solo va lo que enseña: trazas, rayas, la ecuación en vivo y las anotaciones. La paleta semántica vive solo aquí. La paleta actual del prototipo (fondo oscuro y trazas de colores vivos, `web/src/lib/graficas/paleta.ts`) encaja como fósforo y se conserva para las pantallas.
+
+El **marco de latón de cada pantalla es la frontera** entre las dos zonas: hasta el marco hay ambiente; adentro, nada decorativo (Interfaz 1).
+
+Límites del estilo:
+
+- **Nada se mueve junto a una gráfica.** Los engranajes, el vapor o las agujas decorativas están quietos mientras hay un experimento en pantalla. El marco solo se anima en las transiciones y en los momentos de la historia (un bloque que se enciende, un gesto de Stereo).
+- **El steampunk es el acabado, no la técnica.** Lo que se construye sigue siendo una consola de 8 bits con su cartucho, su casete y su televisor de pruebas, y el chip se comporta como los de la época (narrativa, regla 6). Ningún instrumento hace algo físicamente distinto por ser de latón.
+- **Legibilidad primero.** El texto de los diálogos y de la ecuación usa la fuente de lectura (Atkinson Hyperlegible) sobre un fondo liso, papel u oscuro; la fuente pixel queda para títulos y rótulos cortos.
+- **Nada de aspecto ajeno.** El taller no imita el aspecto de ningún juego, consola o franquicia steampunk real (narrativa, regla 7).
+
+### Navegación
+
+- **Pantalla de inicio:** «Pulsa para empezar». Ese primer clic habilita el sonido (ver [Sonido](#sonido), regla 4).
+- **El menú es el taller:** una fila de mesas, una por módulo, cada una con su instrumento (M0-E03). Ninguna tiene candado; el orden recomendado se ve en la fila, «como los pisos de una torre». Se recorre con el ratón o con el teclado.
+- **El progreso son los planos de la EJW-8** (M0-E14): un papel amarillento dibujado a lápiz, con una silueta por bloque. Una silueta vacía tiene su «?»; al encenderse se llena de luz cálida, el estudiante borra el «?» con la goma y se ilumina su hilo en la cinta de cables hacia el zócalo (M1-E11). No hay otro indicador de progreso (Interfaz 2).
+- **Transiciones** cortas entre mesas y pasos, que no hagan esperar.
+- **Controles** que parezcan piezas del taller: perillas de latón, palancas, interruptores, botones con su lucecita. No son campos de formulario.
+
+### Los objetos del taller hacen de interfaz
+
+El guion ya dio a cada función de la escena guiada un objeto del taller. La interfaz los usa tal cual, para que la función se entienda dentro de la historia y no como un rótulo:
+
+| Función | Objeto del taller | Escena |
+|---|---|---|
+| Marcas del guion (Ponder) | Banderitas en una cuerda | M0-E03 |
+| Pausar e identificar | Stereo «se congela a media frase»; al pasar el cursor, se dice qué es cada cosa | M0-E03 |
+| Atajos de teclado | Etiqueta pegada en el borde de la mesa | M0-E03 |
+| Objetivos del módulo | Hoja de taller colgada en el borde de la mesa | M0-E04, M1-E02 |
+| Control que todavía no se presenta | Papelito que tapa la perilla; se destapa al presentarla | M0-E05, M1-E08 |
+| Ocultar valores durante un reto o un recuerdo | El trapito sobre la pantalla o los números | M1-E02, M1-E09 |
+| Recordatorio de audibilidad | Etiqueta «¿Y se oye?», pegada torcida en el osciloscopio | M0-E11 |
+| Avisos de audibilidad | Panel de avisos del parlante; el de alias, tapado con un papelito hasta el módulo 5 | M0-E11 |
+| Fórmulas de referencia | Manual pixelado de Stereo y manual del estudiante, que gana páginas | M0-E08 |
+| Progreso | Los planos, las siluetas con «?» y la cinta de cables | M0-E14, M1-E11 |
+
+Antes de crear un elemento de interfaz nuevo, se busca su objeto en el taller. Si no existe, lo propone el escritor en una escena y entra a la bitácora como un hecho más.
+
+### Stereo en pantalla
+
+Rasgos ya fijados por el guion, que el diseño de Stereo debe respetar:
+
+- Ojos de píxeles que brillan con la emoción y bajan de brillo con la tristeza (M0-E01); dos píxeles rosados en las mejillas cuando se avergüenza (M0-E11).
+- Una rejilla en el pecho con un solo parlante y un micrófono (M0-E01, M0-E13). Por ahí habla, se ríe y tararea.
+- Una tapita en el costado donde guarda el manual, la plaquita del pip y el clip (M0-E08, M0-E09, M1-E07).
+- No tiene orejas (M0-E04). Le chirría una rodilla (M0-E02).
+
+Con el estilo steampunk, Stereo es una pieza más del taller, del mismo latón y la misma madera, pero su diseño completo sigue pendiente ([narrativa.md](narrativa.md#pendientes)).
+
+- **Cuadros de diálogo:** un cuadro por línea del guion, de 140 caracteres como máximo, junto a Stereo y fuera de las pantallas de los instrumentos.
+- **El texto siempre está.** El cuadro muestra la línea aunque la voz esté apagada; la voz dice exactamente lo que dice el cuadro (ver [docs/guion/voz/README.md](guion/voz/README.md)).
+- **Los gestos se ven:** Stereo se mueve como dice el guion (`gesto:`), sin animaciones de relleno mientras el estudiante mira una gráfica.
 
 ### Reglas
 
@@ -99,14 +147,184 @@ Dirección, a falta de probarla:
    | > f_s/2 del dispositivo | Avisa que se oirá plegada (alias). |
 
 2. **Seguridad.** Toda salida pasa por un limitador. Ningún control puede producir un salto brusco de volumen.
-3. **El sonido nunca arranca solo.** Un experimento, un tono de prueba o la música solo suenan cuando el estudiante lo pide. Los sonidos breves del mundo, como un gesto de Stereo o su voz, pueden seguir a una acción del estudiante, con tres condiciones: nunca suenan antes de calibrar el parlante (M0-E02), salen al volumen que eligió el estudiante y pasan por el limitador.
+3. **El sonido nunca arranca solo.** Un experimento, un tono de prueba o la música solo suenan cuando el estudiante lo pide. Los sonidos breves del mundo, como un gesto de Stereo o su voz, pueden seguir a una acción del estudiante, con dos condiciones: salen al volumen del estudiante (antes de calibrar, al volumen inicial de la regla 4) y pasan por el limitador.
+4. **Pulsa para empezar.** El aplicativo abre en una pantalla de inicio que espera un clic o una tecla; el navegador, además, no deja sonar nada sin ese gesto. Desde ese clic, la voz de Stereo y los sonidos del mundo suenan a un **volumen inicial medio bajo**, por el limitador, y la pantalla avisa que el taller tiene sonido. Los experimentos y la consola siguen esperando a M0-E02: allí el tono de referencia arranca con el volumen al mínimo y el estudiante calibra el parlante. Desde entonces, todo sale a su volumen. La cabecera `sonido:` de una escena se refiere a lo que suena por el parlante del televisor, no a la voz: por eso M0-E01 dice `sonido: ninguno` y aun así Stereo habla.
+
+### Las salidas del taller
+
+El guion ya separa lo que suena por el parlante del televisor de lo que suena en el taller: el chirrido de la rodilla no mueve el medidor (M0-E02) y el clic de un bloque al encenderse «sale del esquema, no de la consola» (M1-E11). Por eso hay tres salidas, cada una con su propio camino de audio:
+
+| Salida | Qué suena | Medidor y avisos | Limitador | Mientras suena un experimento |
+|---|---|---|---|---|
+| **Parlante del televisor** | Experimentos, tono de referencia, la consola y la canción | Sí: es lo único que mide la barrita y lo único que activa los avisos de audibilidad | Sí | — |
+| **Stereo** | Voz, rodilla, risita, tarareo | No | Sí | Sigue al guion (ver abajo) |
+| **Interfaz** | Clics, navegación, un bloque que se enciende | No | Sí | Calla |
+
+- **Stereo no habla encima de un momento de escucha.** En una comparación A/B, un barrido, un reto de oído o una lectura del medidor, la voz termina antes de que el sonido empiece o espera a que acabe. El guion ordena esos momentos; no hay atenuación automática.
+- **Nunca se baja el experimento para dejar oír a Stereo,** porque cambiaría lo que mide el medidor y lo que el estudiante compara (M0-E07, M0-E08). Cuando Stereo habla sobre un sonido que no se está midiendo, como la canción en bucle (M1-E11), los dos suenan a su volumen.
+- **La voz** se genera con ElevenLabs y pasa por el filtro de robot de la rejilla del pecho (ver [docs/guion/voz/README.md](guion/voz/README.md)). El estudiante puede apagarla y quedarse con el texto.
+- **El tarareo** depende de {cancion}, así que no se puede generar de antemano: se sintetiza en vivo con la melodía del estudiante, en notas cortas, ásperas, que rebotan (M1-E12), y pasa por el mismo filtro de la rejilla.
+- **Los sonidos de interfaz** son mecánicos y de chip a la vez: clics de latón, palancas, un zumbido corto al encender un bloque. Son cortos y bajos, para que la primera nota que importa siga siendo la de la consola.
 
 ## Pendientes
 
-- [ ] Prototipar y probar el ambiente de juego: paleta, tipografías, marcos, menús, transiciones, sonidos de interfaz y composición de la pantalla.
-- [ ] Umbrales numéricos de audibilidad: fracción de energía y nivel mínimo en dBFS (pendiente desde `referencias.md`).
-- [ ] Cómo se ve y se oye la comparación A/B.
-- [ ] Atajos de teclado de las escenas (pausar e identificar, repetir, paso anterior y siguiente) y cómo se abre una escena desde un símbolo.
-- [ ] Formato del guion de una escena y lista cerrada de instrucciones.
-- [ ] Paleta semántica: qué color corresponde a cada papel de una señal.
-- [ ] Ponder está pensado para Minecraft: hay que confirmar que el ciclo mostrar, predecir, actuar y explicar no se vuelve lento para quien ya domina el tema. Por ejemplo, podría permitirse saltar el «mostrar».
+Cada pendiente dice qué hay que decidir, una propuesta para empezar, cómo se sabe que está resuelto, quién decide y hasta cuándo puede esperar. Las propuestas son puntos de partida para probar, no decisiones. Daniel decide lo de dirección y estilo, Juan Camilo lo de teoría y física, y Andrew prueba como usuario cero.
+
+### Antes de que el módulo 0 se pueda jugar
+
+Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guion.md](guion.md#niveles)). Para eso hacen falta estos puntos.
+
+- [ ] **Prototipo del taller steampunk.**
+  - *Qué decidir:* la paleta del marco, las tipografías y sus tamaños, el marco de latón de las pantallas, el cuadro de diálogo, la fila de mesas, los planos y la composición de la pantalla a 1600×900.
+  - *Propuesta:*
+    - **Dos pantallas de prueba:** el banco de M0-E01, con la EJW-8, Stereo y el tablero, y la primera mesa, con el osciloscopio, el generador y el parlante.
+    - **Paleta del marco:** pocos colores, como en una consola de 8 bits. Por ejemplo: madera oscura y clara, latón, cobre, papel, tinta de lápiz, ámbar y sombra.
+    - **Texto:** el de los diálogos, en Atkinson Hyperlegible y de al menos 20 px lógicos.
+  - *Listo cuando:* el texto de los diálogos y de la ecuación contrasta al menos 4,5:1 con su fondo, como guía aunque la accesibilidad esté fuera del alcance. Andrew, sin explicación, distingue qué es la zona de estudio y qué es el taller. Y nada se anima junto a una gráfica.
+  - *Quién:* Daniel decide; Andrew prueba.
+
+- [ ] **Diseño de Stereo.**
+  - *Qué decidir:* la silueta, el tamaño en pantalla, las poses y las expresiones.
+  - *Propuesta:* las escenas de los módulos 0 y 1 tienen 277 instrucciones `gesto:`. Se agrupan en un catálogo cerrado de poses, entre ellas:
+    - saludar, señalar, inclinarse hacia el parlante, cruzar los brazos;
+    - taparse la cara con el manual, sentarse en el borde del banco, agacharse;
+    - la mano que tiembla.
+
+    Se suman las expresiones de ojos (brillo normal, brillantes, apagados) y las mejillas rosadas. Cada gesto nuevo del guion usa una pose del catálogo o pide una.
+  - *Listo cuando:* cada `gesto:` de los módulos 0 y 1 tiene su pose. Stereo es de latón y madera, como el taller, y no se parece a ningún robot conocido.
+  - *Quién:* Daniel.
+
+- [ ] **Pantalla de inicio y volumen inicial.**
+  - *Qué decidir:*
+    - qué muestra la pantalla de inicio;
+    - el valor del volumen medio bajo;
+    - qué pasa con la voz mientras el estudiante calibra en M0-E02, cuando la perilla arranca al mínimo.
+  - *Propuesta:*
+    - **La pantalla:** el título, «Pulsa para empezar», una línea que avisa que el taller tiene sonido y el interruptor de la voz.
+    - **El volumen inicial:** se fija oyendo la voz ya filtrada y normalizada (−24,5 dB RMS) en un portátil y con audífonos. Se elige el nivel más bajo que todavía se entiende en un cuarto silencioso.
+    - **La voz durante la calibración:** se queda en el volumen inicial hasta que el estudiante confirma la calibración. Desde entonces sigue la perilla del parlante, de modo que la voz nunca se apaga por tener la perilla al mínimo.
+  - *Listo cuando:* el valor está en dB en este documento y en el código, y Andrew entiende M0-E01 con voz sin tocar el volumen de su equipo.
+  - *Quién:* Daniel; Andrew prueba.
+
+- [ ] **Voz en el aplicativo.**
+  - *Qué decidir:*
+    - cómo aparece el texto mientras suena la voz;
+    - qué pasa con las líneas que tienen variables;
+    - cómo alcanza el presupuesto de caracteres.
+  - *Propuesta:*
+    - **Texto y voz:** el cuadro aparece completo y la voz lo lee; no hay texto letra a letra, para no hacer esperar.
+    - **Avance:** con un clic se salta la voz y se pasa al cuadro siguiente.
+    - **Líneas con variables:** quedan solo como texto, con un sonido corto de la rejilla.
+    - **Presupuesto:** el plan Starter da 38 567 caracteres al mes, y los módulos 0 y 1 piden unos 84 000 con las retroalimentaciones de los retos o 63 000 sin ellas ([voz/README.md](guion/voz/README.md#consumo)). Hay que decidir si se generan las retroalimentaciones, si se sube de plan o si se reparte en tres meses.
+  - *Listo cuando:* M0-E01 a M0-E03 suenan en la lección real, y hay un plan escrito de cuándo y cómo se genera el resto.
+  - *Quién:* Daniel.
+
+- [ ] **Comparación A/B.**
+  - *Qué decidir:* los controles, si las versiones se alternan con el sonido en marcha o suenan por separado, y qué se iguala entre A y B.
+  - *Propuesta:*
+    - **Controles:** dos botones de latón, A y B, cada uno con su lucecita; suenan por separado.
+    - **Escuchas:** tantas como quiera el estudiante, con fundidos para que no haya chasquidos.
+    - **Respuesta:** se puede elegir solo después de oír cada versión al menos una vez.
+    - **Volumen:** A y B salen al mismo volumen, salvo cuando la diferencia es justamente el volumen, como en M0-E08.
+    - **Valores ocultos:** los tapa el trapito (M1-E09), o el medidor se tapa (M0-E08).
+  - *Listo cuando:* los retos de M0-E08 y M1-E09 funcionan con el mismo componente.
+  - *Quién:* Daniel; Juan Camilo revisa los fundidos y la igualación del volumen.
+
+- [ ] **Atajos de teclado.**
+  - *Qué decidir:* las teclas y cómo se abre la explicación de un símbolo desde otra mesa.
+  - *Propuesta de teclas* (van en la etiqueta del borde de la mesa, M0-E03, y nunca se nombran en el diálogo):
+
+    | Tecla | Acción |
+    |---|---|
+    | Espacio | Pausar y continuar |
+    | I | Identificar lo que está bajo el cursor, en pausa |
+    | R | Repetir el paso |
+    | ← y → | Banderita anterior y siguiente |
+    | 1 a 4 | Elegir opción en un reto |
+    | M | Silencio |
+    | Esc | Volver a la fila de mesas |
+
+  - *Propuesta para los símbolos:* mantener el clic sobre un símbolo ya presentado, como f_s o ω, abre su página del manual del estudiante, con un enlace a la banderita donde se presentó.
+  - *Listo cuando:* ninguna tecla choca con un control de un experimento, y Andrew encuentra la etiqueta sin que se la señalen.
+  - *Quién:* Daniel.
+
+- [ ] **Formato del guion y lista cerrada de instrucciones.**
+  - *Qué decidir:* una gramática exacta que el motor de escenas pueda leer, y cómo se nombran los puntos de anclaje.
+  - *Propuesta:*
+    - **Instrucciones:** se toman las de [narrativa.md](narrativa.md#instrucciones-del-guion) como lista cerrada. Cada una lleva su identificador (`M0-E01-03`) y su comentario después de `#`, como en las escenas aprobadas.
+    - **Anclajes:** se nombran `herramienta.parte`; por ejemplo, `generador.frecuencia`, `osciloscopio.traza` o `ecuacion.omega`.
+    - **Comprobación:** un script revisa que los identificadores sean únicos y que ningún cuadro pase de 140 caracteres. También revisa que cada anclaje exista en su herramienta y que cada `retro:` y `reaccion:` apunte a un reto existente.
+  - *Listo cuando:* las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan el script sin cambios de contenido.
+  - *Quién:* quien programe el motor; Daniel aprueba.
+
+### Antes del módulo 1 jugable
+
+- [ ] **Filtro de robot en un AudioWorklet.**
+  - *Qué decidir:* cómo se pasa a tiempo real la cadena de [`filtro_stereo.py`](../scripts/voz/filtro_stereo.py):
+    - pasabanda de 300 Hz a 5 kHz;
+    - modulación en anillo a 45 Hz, mezclada al 40 %;
+    - eco de 7 ms con realimentación de 0,45;
+    - textura de 12 bits;
+    - 20 % de voz limpia.
+  - *Para qué:* el tarareo, que depende de {cancion} y suena desde M1-E08. Con el filtro en vivo, además, solo habría que guardar la voz original, no también la filtrada.
+  - *Propuesta para el tarareo:* la melodía de {cancion} con una onda simple, en notas cortas con ataque brusco y caída rápida («ásperas, que rebotan», M1-E12), pasada por el filtro.
+  - *Caso aparte:* en M0-E08-09, Stereo tararea bajito algo que no es {cancion}, porque la canción todavía no existe. Hay que decidir si ese tarareo suena; si suena, se puede generar de antemano.
+  - *Listo cuando:* una línea filtrada en vivo y la misma línea filtrada en Python suenan igual en una comparación A/B a ciegas, y el tarareo de M1-E08 y M1-E12 suena con la canción del estudiante.
+  - *Quién:* quien programe el audio; Juan Camilo revisa la cadena.
+
+- [ ] **Paleta semántica de las pantallas.**
+  - *Qué decidir:* un color por papel, igual en todos los módulos.
+  - *Papeles que ya aparecen en las escenas:*
+    - la señal;
+    - la sombra gris de referencia (M0-E06);
+    - la onda al cuadrado y su media (M0-E07);
+    - el marcador y la rayita del estudiante (M0-E07, M0-E10);
+    - la franja del oído (M0-E10);
+    - cada fasor y su conjugado tenue (M1-E05);
+    - la flecha suma (M1-E06);
+    - los avisos.
+
+    Los módulos 2 a 8 agregan la señal procesada, el error, el alias y el piso de ruido.
+  - *Propuesta:*
+    - **Fasores:** se conservan los cuatro colores vivos del prototipo (`COLORES_FASOR`), con su versión apagada para el conjugado.
+    - **Armónicos:** se colorean por papel, no uno por índice, porque en el módulo 2 son muchos.
+    - **Diferencias que deben leerse:** se marcan también con el trazo, continuo o punteado, para no depender solo del color.
+  - *Listo cuando:* hay una tabla de papel y color en este documento, `paleta.ts` la sigue, y ningún par de papeles que aparezcan juntos se confunde con una simulación de daltonismo.
+  - *Quién:* Daniel; antes de diseñar las herramientas del módulo 2.
+
+- [ ] **El ciclo de Ponder para quien ya domina el tema.**
+  - *Qué decidir:* si el ciclo de mostrar, predecir, actuar y explicar se vuelve lento al repasar.
+  - *Propuesta:*
+    - **Medición:** se toma el tiempo de Andrew en cada escena en su recorrido del módulo 0.
+    - **Escenas ya vistas:** los cuadros se pasan con un clic y los retos resueltos quedan resueltos (ver [Implicaciones para el código](#implicaciones-para-el-código)).
+    - **Saltar el «mostrar»:** solo si Andrew o un estudiante de fuera lo piden.
+  - *Listo cuando:* está la tabla de tiempos por escena del módulo 0 y la decisión escrita.
+  - *Quién:* Andrew mide; Daniel decide.
+
+### Antes de escribir el módulo 2
+
+- [ ] **Umbrales numéricos de audibilidad** (pendiente desde [`referencias.md`](../propuesta/referencias.md)).
+  - *Qué decidir:*
+    - **Fracción de energía:** qué parte de la energía de una señal dentro de 20 Hz a 20 kHz basta para decir que se oye. Por ejemplo, una cuadrada de 5 Hz no tiene tono pero se oye como clics por sus armónicos.
+    - **Nivel mínimo:** el nivel en dBFS por debajo del cual se avisa que la señal está demasiado débil.
+  - *Hecho:* hoy [`audibilidad.ts`](../web/src/lib/dsp/audibilidad.ts) clasifica solo por frecuencia y todavía no da el aviso de 16 a 20 kHz («podría no oírse») de la tabla de Sonido.
+  - *Listo cuando:*
+    - los dos números están en este documento, con su fuente o su prueba;
+    - el código da los cinco avisos de la tabla;
+    - la cuadrada de 5 Hz da «se oye como clics» y la senoidal de 5 Hz, «no audible».
+  - *Quién:* Juan Camilo; antes de M2, porque las cuadradas llegan en ese módulo.
+
+### Antes de escribir el módulo 3
+
+- [ ] **El parlante del televisor y M3-E11.**
+  - *El choque:*
+    - Todo lo del taller suena por el parlante del televisor de pruebas, y el medidor mide esa salida (M0-E02).
+    - Pero en M3-E11 ese mismo parlante hace chillar la canción, y la escaleta dice que Stereo «conecta la consola al televisor», cuando ya está conectada desde M0-E14.
+    - Ver la [bitácora](guion/bitacora.md), en M0-E14.
+  - *Opciones:*
+    - **a) El problema está en la señal, no en el parlante.** Los canales de pulso, con {ciclos_trabajo}, llevan armónicos muy altos sin filtro de salida. En los experimentos simples no se nota; con la canción completa, sí. M3-E11 solo cambia la frase «conecta la consola». No cambia ninguna salida de audio, y encaja con que el módulo 4 resuelva con filtros de salida.
+    - **b) Un televisor de casa, como el de la fábrica, distinto del de pruebas.** Agrega una cuarta salida, con la respuesta en frecuencia de ese televisor, y un objeto nuevo en el taller.
+    - **c) Un monitor limpio para los experimentos.** El televisor queda solo para la consola. Esta opción contradice M0-E02, que es canon aprobado, y habría que reescribir escenas.
+  - *Recomendación:* la opción a, si Juan Camilo confirma que el chillido de un pulso sin filtrar se oye en cualquier parlante. Si no se oye, la b.
+  - *Listo cuando:* la decisión está en este documento y la entrada de M3-E11 de la escaleta está corregida.
+  - *Quién:* Daniel y Juan Camilo; antes de escribir M3-E11.
