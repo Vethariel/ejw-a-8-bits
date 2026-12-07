@@ -52,12 +52,14 @@ Para conservar la voz, las escenas consecutivas las escribe, cuando se puede, la
 
 El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al escritor, junto con la tarea concreta.
 
-**Lee antes de escribir:**
-- [narrativa.md](narrativa.md): sobre todo las secciones **Stereo** (personalidad, cómo habla, términos por módulo, equivocaciones y manual), **Conflicto y emoción** y **Reglas de la narrativa**.
-- [modulos.md](modulos.md): los objetivos, las fórmulas y las concepciones erróneas del módulo de la tarea.
-- [herramientas.md](herramientas.md): qué muestra cada herramienta y sus mecánicas de reto.
+**Lee antes de escribir** (solo lo necesario: leer el guion entero desde el inicio gasta mucho y no hace falta, porque la bitácora ya guarda lo que pasó):
+- `guion/bitacora.md`, completa: es la memoria de la historia.
+- `guion/escaleta.md`, solo las entradas de la escena que toca y de la siguiente (y de una escena posterior si la tarea dice que se recuerda allí).
+- Las **una o dos últimas escenas aprobadas**, para la voz y para empalmar el comienzo. Una escena anterior se abre solo si la bitácora no basta para un dato concreto, y se busca ese dato, no se lee entera.
+- [narrativa.md](narrativa.md), solo las secciones **Stereo** (personalidad, cómo habla, términos por módulo, equivocaciones y manual), **Conflicto y emoción** y **Reglas de la narrativa**.
+- [modulos.md](modulos.md), solo el módulo de la tarea.
+- [herramientas.md](herramientas.md), solo las herramientas de la escena y sus mecánicas de reto.
 - `guion/stereo-lineas.md`: las líneas marcadas «excelente» y «valido» son el ejemplo de la voz; las que tienen un comentario muestran lo que no se hace.
-- `guion/escaleta.md` y `guion/bitacora.md`, cuando la tarea es una escena: qué escena toca, y todo lo que ya pasó antes de ella.
 
 **Voz de Stereo:**
 1. Geek, entusiasta, amable, paciente y amigable. Nunca se burla de nadie.

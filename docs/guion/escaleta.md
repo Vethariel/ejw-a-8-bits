@@ -187,9 +187,9 @@ Convención: en las escenas que completan un bloque, «Qué pasa» numera los ci
 - **Reto:** Reconocer: tocar en el esquema cada etapa (fuente, transmisor, canal, receptor, destino) y marcar dónde puede entrar ruido o distorsión
 - **Equivocación:** —
 - **Decisión:** —
-- **Términos nuevos:** —
+- **Términos nuevos:** sistema de comunicación, fuente, transmisor, canal, receptor, destino, distorsión, ruido
 - **Emoción:** Ilusión → expectativa (se ve todo lo que falta)
-- **Anuncia / cumple:** Anuncia los bloques del chip, uno por módulo. Anuncia la cinta y el televisor como el final del recorrido.
+- **Anuncia / cumple:** Anuncia los bloques del chip, cada uno en una mesa. Anuncia la cinta y el televisor como el final del recorrido.
 
 ### M0-E15. Nada suena
 - **Momento:** 7. El cabo suelto

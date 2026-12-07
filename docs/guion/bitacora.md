@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E13. La próxima es M0-E14.
+**Última escena aprobada:** M0-E14. La próxima es M0-E15.
 
 ## Términos presentados
 
@@ -22,8 +22,16 @@
 | digital | M0-E12 | «Si solo puede tomar unos pocos valores permitidos» (M0-E12-26) |
 | analógica | M0-E12 | «Si puede tomar cualquiera, como la curva lisa»; «analógica o digital habla de los valores: del cuánto» (M0-E12-26, 27) |
 | periodo | M0-E05 | «Cuánto tarda una sola vuelta»; a 440 Hz, 1/440 de segundo (M0-E05-46, 47) |
+| sistema de comunicación | M0-E14 | «Algo que lleva un mensaje de un sitio a otro»; ejemplo: un teléfono de latas (M0-E14-16). «Todos tienen cinco partes» (M0-E14-18) |
+| fuente | M0-E14 | «Donde nace el mensaje»; en las latas, quien habla (M0-E14-18). En la EJW-8: la partitura, {cancion} |
+| destino | M0-E14 | «Donde termina»; en las latas, quien escucha (M0-E14-18). En la EJW-8: la oreja de quien juega |
+| transmisor | M0-E14 | «Convierte el mensaje en una señal que pueda viajar»; la lata que cambia la voz por temblores de la cuerda (M0-E14-19). En la EJW-8: el chip |
+| receptor | M0-E14 | «Hace lo contrario»: vuelve a convertir la señal en algo para el destino; la otra lata (M0-E14-20). En la EJW-8: el parlante del televisor |
+| canal | M0-E14 | «El camino por donde viaja la señal, del transmisor al receptor»; la cuerda (M0-E14-21). En la EJW-8: el cable del suelo, de la consola al televisor. Distinto de los «canales de salida» del sueño de Stereo, «por dónde sale el sonido, uno a cada lado» (M0-E14-23, 24) |
+| distorsión | M0-E14 | «La señal cambia de forma por el camino. Nadie le agrega nada, pero ya no es la que salió»; la cuerda floja o que roza (M0-E14-37, 38) |
+| ruido | M0-E14 | «Algo ajeno, casi siempre al azar, que se le suma»; golpecitos en la cuerda (M0-E14-39) |
 
-Ninguno todavía. «Mono», «estéreo» y «canal de salida» se usaron en su sentido cotidiano, no como términos del curso; el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
+«Mono», «estéreo» y «canal de salida» se usan en su sentido cotidiano, no como términos del curso. «Canal» ya tiene dos sentidos en la historia: el camino del viaje (M0-E14) y los canales de salida del sueño; el tercero, los canales del chip, llega en el módulo 2. Además, el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
 
 ## Hechos establecidos
 
@@ -162,6 +170,22 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Stereo sacó de debajo del banco los planos de la EJW-8, enrollados con una gomita, para enseñar por dónde pasará la canción hasta el televisor.
 - **Cómo oye Stereo** (regla del equipo): con un micrófono en la rejilla del pecho; capta todo, sin bordes, como el medidor, pero no sabe cómo lo siente un oído humano. Por eso tararea y escucha la canción, y por eso necesita que el estudiante le cuente qué oye.
 
+**M0-E14:**
+- Los planos de la EJW-8 son una hoja grande y amarillenta, dibujada a lápiz por Stereo cuando empezaron la consola. Desenrollados sobre el banco, **son el esquema del chip**: la herramienta tiene el aspecto de ese plano de papel. Una punta la sujeta la caja de los tornillos; la otra, el borde de la tabla del editor.
+- El plano dibuja el viaje de la canción: la partitura (antes, un rectángulo con un «?»), el chip dentro de la EJW-8, la salida de la consola (con «mono» escrito al lado con la mejor letra de Stereo), un cable largo con curvas hasta el televisor, el parlante del televisor y una oreja junto a un muñequito con un mando. Stereo borró el «?» y copió en pixelitos las tres filas de {cancion}.
+- El chip del plano es un rectángulo con siluetas de bloques vacías y sin nombre, cada una con su «?». Cada una se llena en una mesa, y **encender un bloque es también borrarle su «?»**.
+- En el margen del plano hay un teléfono de latas, con sus cinco partes escritas y dos flechitas: distorsión y ruido.
+- El viaje de la EJW-8 como sistema de comunicación: fuente, la partitura; transmisor, el chip; canal, el cable de la consola al televisor; receptor, el parlante del televisor; destino, la oreja de quien juega.
+- **El cable del suelo** (el de los dos tropiezos de M0-E01) es el canal: el cable de la EJW-8 al televisor de pruebas.
+- Stereo dibujó la oreja de memoria: «salió un poco torcida».
+- Por dónde puede entrar ruido o distorsión: el cable (un contacto flojo, otro aparato cerca) y el parlante del televisor (uno poco fiel deforma lo que recibe; tiene su borde, como en el barrido). Un chip mal hecho también deformaría: «por eso lo vamos a construir con tanto cuidado». En el plano quedaron flechitas de «ruido y distorsión» junto al cable y al parlante (y al chip, si el estudiante lo marcó).
+- En una esquina del plano hay una cinta de casete, unida con flechas punteadas a la partitura y a la consola: «otro canal», cosa de la última mesa, la de los cables enredados. Por la cinta o por el cable, la canción tiene que terminar sonando en el televisor.
+- El manual del estudiante tiene una quinta página: «El viaje de una señal» (Lathi, sec. 1.1 y 1.2, impreso).
+- Stereo dejó su lápiz sobre el plano, junto a la primera silueta: «El primer signo de interrogación del chip lo vas a borrar tú».
+- Stereo miró un instante más largo la foto de la consola anterior, sin decir nada.
+- El estudiante cargó {cancion} en la EJW-8 por un cable desde la tabla del editor; la consola no hizo nada. El botón de tocar de la EJW-8 «todavía no lo ha pulsado nadie». Stereo giró la consola hacia el estudiante, con el botón a la vista.
+- **Por resolver antes del módulo 3:** M0-E02 dice que todo lo del taller suena por el parlante del televisor, y M3-E11 dice que ese parlante hace sonar áspera la canción. Hay que decidir cómo se concilian (por ejemplo, que los experimentos usen otra salida del taller o que el parlante solo moleste con armónicos muy altos).
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -227,7 +251,12 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | «Una escalera de verdad», que llegue al parlante, y volver a preguntar qué se oye | M0-E12 | M6-E04 | abierta |
 | Cada voz tendrá su propia parte del chip | M0-E13 | M1-E11 (melodía) y M2-E13 (las tres) | abierta |
 | «El día que las tres suenen desde aquí dentro… te aviso» | M0-E13 | M2-E13 | abierta |
-| Los planos de la EJW-8: por dónde pasará la canción | M0-E13 | M0-E14 | abierta |
+| Los planos de la EJW-8: por dónde pasará la canción | M0-E13 | M0-E14 | cumplida en M0-E14 |
+| Cada silueta del chip se llena en una mesa y pierde su «?» | M0-E14 | cada escena que completa un bloque (M1-E11 en adelante) | abierta |
+| «El primer signo de interrogación del chip lo vas a borrar tú» (el lápiz de Stereo) | M0-E14 | M1-E11 | abierta |
+| La cinta, «otro canal», cosa de la última mesa | M0-E14 | M7-E11 (la recuerda) y módulo 8 (M8-E01 a M8-E11) | abierta |
+| Por la cinta o por el cable, la canción tiene que terminar sonando en el televisor | M0-E14 | M4-E11 y M8-E11 | abierta |
+| El botón de tocar de la EJW-8, que «todavía no ha pulsado nadie» | M0-E14 | M0-E15 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -281,7 +310,14 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | La tira de la partitura clavada junto a la nota de la fábrica | M0-E13 |
 | «Antes me oyes la rodilla chirriar de la emoción» | M0-E13 |
 | El rollo de planos: «sujeta tú esa punta, que si no, se enrolla sola» | M0-E13 |
+| «Tu canción sujetando los planos de su propia consola» | M0-E14 |
+| El «?» de la partitura en el plano, «un poco triste», cambiado por {cancion} en pixelitos | M0-E14 |
+| El teléfono de latas del margen | M0-E14 |
+| «Si algún día me oyes decir «canal» con los ojos brillantes, ya sabes cuál es» | M0-E14 |
+| El canal es el cable del suelo, «el que me hizo tropezar dos veces» (segunda vuelta del cable) | M0-E14 |
+| La oreja dibujada de memoria, «un poco torcida, como la etiqueta del osciloscopio» | M0-E14 |
+| Los «?» en las siluetas del chip; el lápiz de Stereo, dejado para el estudiante | M0-E14 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E13):** ilusión: la canción del juego existe, es del estudiante y está clavada en el tablero; sonó en el tecladito, pero no en la consola. Stereo tiene los planos en las manos.
+**Emoción al final de la última escena (M0-E14):** expectativa: el estudiante vio entero el viaje de su canción y todo lo que falta, un bloque vacío por mesa; tiene el lápiz para borrar el primer «?», su canción está cargada en la EJW-8 y Stereo mira el botón de tocar.
