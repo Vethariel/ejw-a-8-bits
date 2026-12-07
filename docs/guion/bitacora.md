@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M1-E10 (tanda B del módulo 1). La próxima es M1-E11. El punto de control del módulo 0 con Andrew sigue pendiente.
+**Última escena aprobada:** M1-E12 (fin del módulo 1). La próxima es M2-E01. El punto de control del módulo 0 con Andrew sigue pendiente. El punto de control del módulo 0 con Andrew sigue pendiente.
 
 ## Términos presentados
 
@@ -302,11 +302,32 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Stereo sostiene un cablecito de dos clavijas (de la caja de los tornillos) a un dedo del enchufe, sin enchufarlo; le tiembla la mano: «Tantos chips, y esto no se me quita. … ¿Lo enchufo?». La EJW-8 sigue leyendo {cancion} en silencio.
 - Fórmula en pantalla: f = paso · 32 768 / 65 536; ω = 2πf. «Paso» y «tabla de afinación» son nombres de la herramienta y del bloque, no términos. **Los números del reloj son provisionales, pendientes de Juan Camilo; el módulo 5 tiene que usar la misma frecuencia del reloj del chip o explicar el cambio.**
 
+**M1-E11:**
+- El estudiante y Stereo enchufaron a medias el cablecito de la tabla al oscilador: Stereo, la punta de la tabla (le temblaba la mano y entró a la segunda: «Ese temblor, ni caso»); el estudiante, la del oscilador.
+- Antes, Stereo paró la EJW-8 para que la primera nota fuera la primera de {cancion}: «Ya se la sabe de sobra. Lleva todo este rato repasándola».
+- La tabla se probó fila por fila (una rayita de lápiz en cada fila) y **el oscilador se encendió**: el contorno de la silueta se llenó de luz cálida, con un clic de interfaz cortito que sale del esquema, no de la consola.
+- **Canon del zócalo:** mientras el chip está a medio hacer, vive en los planos, como un prototipo en el banco de pruebas. Una cinta de cables plana y gris, sacada de la caja de los tornillos, lleva lo que está encendido en los planos hasta el zócalo de la EJW-8 («Esta cinta le hace los recados hasta el zócalo») y sale por la ranura del costado. Cada bloque tiene su hilo, que se ilumina al encenderse; ahora solo brilla el del oscilador. El chip de una pieza se hará para el lanzamiento. Vale para todos los módulos.
+- **La consola sonó por primera vez:** el estudiante pulsó tocar y la melodía de {cancion} sonó con tonos puros, por el cable del suelo hasta el televisor, en bucle. El bajo y la percusión, en gris. «La barrita. Mírala. Esta vez sí se ha enterado.»
+- La primera nota de cada vuelta es la de la estrellita, el paso que afinó el estudiante: «Lo que oyes lo afinaste tú».
+- La foto: «La de la foto también tuvo su primer día en este banco. / Esta ha empezado mejor. / Otro día te cuento. Hoy toca oír esta.» No se dijo qué pasó.
+- El estudiante borró el «?» del oscilador con la goma del lápiz. Stereo apartó las migas y dejó el lápiz junto a la siguiente silueta: «Por si le coges el gusto».
+- Stereo se sentó en el borde del banco y movió un pie al ritmo; nadie apuró.
+
+**M1-E12:**
+- Tras unas veinte vueltas, a Stereo le faltó algo y preguntó si sonaba a consola de juegos.
+- En la caja de los tornillos hay un diapasón con la etiqueta «la 440»; Stereo no lo golpeó. «Tu consola suena así. A diapasón. / Afina de maravilla, eso sí. Carácter, ninguno.»
+- En el analizador, una sola raya por nota; Stereo recordó las señales con varias rayas (M0-E10): «Me pregunto si tendrá algo que ver».
+- El bajo y la percusión siguen sin voz; en la cinta, un solo hilo encendido: «Le quedan unos cuantos».
+- «Es la primera voz que le oigo a esta consola. Me la quedo, aunque suene a diapasón.» Mirando la nota de la fábrica: «quien encienda el juego tiene que oír una consola».
+- Stereo tarareó la melodía «con su punto de mal genio»: «Un parlante que suena en mono acaba de tener más carácter que tu consola».
+- El diapasón quedó sobre los planos, junto al lápiz, al lado de la siguiente silueta. La mesa de al lado está tapada con una tela: «Tengo una sospecha».
+- **La melodía queda sonando en bucle al pasar al módulo 2** («que se vaya enterando»). M2-E01 tiene que pararla, o pedirle al estudiante que la pare, antes de cualquier experimento.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
 |---|---|---|
-| Oscilador | casi terminado: contador y tabla de afinación escritos junto a la silueta; sin conectar ni encender, con su «?» | M1-E10 |
+| Oscilador | **encendido**, sin «?»; su hilo de la cinta, iluminado; la melodía suena con tonos puros | M1-E11 |
 | Canales de pulso, triangular y ruido | vacío | — |
 | Filtros de salida | vacío | — |
 | Canal de muestras | vacío | — |
@@ -366,23 +387,27 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | Los dos botoncitos del osciloscopio (puntitos y escaloncitos) | M0-E11 | M0-E12 | cumplida en M0-E12 |
 | Convertir sonidos de verdad en puntitos y escalones; el estudiante decidirá cuántos | M0-E12 | módulos 5 y 6 | abierta |
 | «Una escalera de verdad», que llegue al parlante, y volver a preguntar qué se oye | M0-E12 | M6-E04 | abierta |
-| Cada voz tendrá su propia parte del chip | M0-E13 | M1-E11 (melodía) y M2-E13 (las tres) | abierta |
+| Cada voz tendrá su propia parte del chip | M0-E13 | M1-E11 (melodía) y M2-E13 (las tres) | en parte: la melodía, en M1-E11; las tres, en M2-E13 |
 | «El día que las tres suenen desde aquí dentro… te aviso» | M0-E13 | M2-E13 | abierta |
 | Los planos de la EJW-8: por dónde pasará la canción | M0-E13 | M0-E14 | cumplida en M0-E14 |
 | Cada silueta del chip se llena en una mesa y pierde su «?» | M0-E14 | cada escena que completa un bloque (M1-E11 en adelante) | abierta |
-| «El primer signo de interrogación del chip lo vas a borrar tú» (el lápiz, ahora debajo del «?»: «el día que suene, lo borras») | M0-E14 (recordada en M0-E15) | M1-E11 | abierta |
+| «El primer signo de interrogación del chip lo vas a borrar tú» (el lápiz, ahora debajo del «?»: «el día que suene, lo borras») | M0-E14 (recordada en M0-E15) | M1-E11 | cumplida en M1-E11 |
 | La cinta, «otro canal», cosa de la última mesa | M0-E14 | M7-E11 (la recuerda) y módulo 8 (M8-E01 a M8-E11) | abierta |
 | Por la cinta o por el cable, la canción tiene que terminar sonando en el televisor | M0-E14 | M4-E11 y M8-E11 | abierta |
 | El botón de tocar de la EJW-8, que «todavía no ha pulsado nadie» | M0-E14 | M0-E15 | **cumplida en M0-E15** (se pulsó y no sonó nada) |
-| **Cabo suelto: la consola está muda.** {cancion} está cargada y la consola la lee, pero no suena ni una nota | M0-E15 | M1-E11 (la consola ya tiene voz); recordado en M1-E01 | abierta |
+| **Cabo suelto: la consola está muda.** {cancion} está cargada y la consola la lee, pero no suena ni una nota | M0-E15 | M1-E11 (la consola ya tiene voz); recordado en M1-E01 | cumplida en M1-E11 |
 | Empezar por la primera silueta, «la que le da voz a la consola»; lo que lleva dentro, «en la próxima mesa» | M0-E15 | M1-E01 | cumplida en M1-E01 |
-| Construir el oscilador y «enseñarle a girar con tus notas» | M1-E01 | M1-E10 y M1-E11 | abierta |
-| El sitio de cada nota de {cancion} en el mapa; el oscilador girará «a esa medida. A la tuya» | M1-E02 | M1-E10 y M1-E11 | cumplida en M1-E10 (las notas en el mapa y la tabla); el oscilador «a la tuya», en M1-E11 |
+| Construir el oscilador y «enseñarle a girar con tus notas» | M1-E01 | M1-E10 y M1-E11 | cumplida en M1-E11 |
+| El sitio de cada nota de {cancion} en el mapa; el oscilador girará «a esa medida. A la tuya» | M1-E02 | M1-E10 y M1-E11 | cumplida en M1-E10 y M1-E11 |
 | Armar la nota con dos flechas | M1-E05 | M1-E06 | cumplida en M1-E06 |
 | Qué hace una raya en el lado del menos: «eso pide cámara lenta» (la rareza del mapa del objetivo 4) | M1-E02 (aparece en M1-E05) | M1-E07 | cumplida en M1-E07 |
 | Repasar los esquemas de Stereo con la gemela de cada fasor | M1-E06 | sin escena fija (chiste posible) | abierta |
 | «La próxima vez que me veas sumando hercios, ya sabes qué página abrirme» | M1-E09 | sin escena fija (chiste posible) | abierta |
-| «¿Lo enchufo?»: el cablecito de la tabla al oscilador | M1-E10 | M1-E11 | abierta |
+| «¿Lo enchufo?»: el cablecito de la tabla al oscilador | M1-E10 | M1-E11 | cumplida en M1-E11 |
+| «Otro día te cuento» (la consola anterior) | M1-E11 | M3-E11 y M4-E11 (revelada en M8-E12) | abierta |
+| Cabo suelto: «suena a diapasón», sin carácter | M1-E12 | M2-E13 (recordado en M2-E01) | abierta |
+| «Tengo una sospecha» y la mesa de al lado, tapada con una tela | M1-E12 | M2-E01 | abierta |
+| Un hilo de la cinta por cada bloque que se encienda | M1-E11 | cada escena que completa un bloque | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -458,7 +483,13 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | papelito otra vez; «las dejo tenues para que no se amontonen»; silencio de la consola; «encender un tono más… y oír menos»; tarareo y ojos brillantes. | M1-E08 |
 | se adelanta al trato; brazos arriba en el último peldaño; la página de los decibelios por fin útil; «Pura suerte»; «ya no me fío de mí»; trapito sobre los números; cuatro esquinas. | M1-E09 |
 | «fasor hecho de números»; «reloj de pared»; «no sumé ni un hercio»; estrellita; «se la debe saber de memoria»; la mano que tiembla. | M1-E10 |
+| La clavija que choca y entra a la segunda; «Ese temblor, ni caso» | M1-E11 |
+| «Me pongo donde la otra vez. Por costumbre»; «Esta vez sí se ha enterado» (segunda vuelta del silencio de M0-E15) | M1-E11 |
+| La cinta de cables: «le hace los recados hasta el zócalo» | M1-E11 |
+| Las migas de goma; «Por si le coges el gusto»; el pie al ritmo en el borde del banco | M1-E11 |
+| El diapasón sin golpear: «A diapasón. Afina de maravilla, eso sí. Carácter, ninguno» | M1-E12 |
+| «¡tiri-tíu, tiu-tiu!»; «Un parlante que suena en mono acaba de tener más carácter que tu consola» | M1-E12 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M1-E10):** expectativa: el oscilador está casi listo, con el contador y la tabla de afinación del estudiante escritos junto a su silueta; Stereo sostiene el cablecito a un dedo del enchufe, con la mano temblando, y pregunta «¿Lo enchufo?». El «?» sigue sin borrar y la EJW-8 sigue muda, leyendo {cancion} en silencio.
+**Emoción al final de la última escena (M1-E12):** primera alegría con una leve decepción: la consola tiene voz, afinada por el estudiante, pero suena a diapasón, sin carácter; el bajo y la percusión siguen mudos. Stereo tiene una sospecha y lleva al estudiante a la mesa de al lado, tapada con una tela, con la melodía sonando en bucle.
