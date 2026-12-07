@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E14. La próxima es M0-E15.
+**Última escena aprobada:** M0-E15 (fin del módulo 0). La próxima es M1-E01, después del punto de control con Andrew.
 
 ## Términos presentados
 
@@ -184,7 +184,19 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Stereo dejó su lápiz sobre el plano, junto a la primera silueta: «El primer signo de interrogación del chip lo vas a borrar tú».
 - Stereo miró un instante más largo la foto de la consola anterior, sin decir nada.
 - El estudiante cargó {cancion} en la EJW-8 por un cable desde la tabla del editor; la consola no hizo nada. El botón de tocar de la EJW-8 «todavía no lo ha pulsado nadie». Stereo giró la consola hacia el estudiante, con el botón a la vista.
-- **Por resolver antes del módulo 3:** M0-E02 dice que todo lo del taller suena por el parlante del televisor, y M3-E11 dice que ese parlante hace sonar áspera la canción. Hay que decidir cómo se concilian (por ejemplo, que los experimentos usen otra salida del taller o que el parlante solo moleste con armónicos muy altos).
+- **Por resolver antes del módulo 3:** M0-E02 dice que todo lo del taller suena por el parlante del televisor, y M3-E11 dice que ese parlante hace sonar áspera la canción. Hay que decidir cómo se concilian (por ejemplo, que los experimentos usen otra salida del taller o que el parlante solo moleste con armónicos muy altos). M0-E15-31 refuerza que la consola ya está conectada al televisor por el cable del suelo, mientras que M3-E11 dice que Stereo «conecta la consola al televisor»: hay que ajustar M3-E11.
+
+**M0-E15:**
+- El estudiante pulsó el botón de tocar de la EJW-8 por primera vez. Junto al botón se encendió una lucecita, y en el editor una rayita recorrió {cancion} nota a nota, en bucle: la consola lee la partitura. No sonó nada: la barrita del televisor no se movió, la lucecita del limitador siguió apagada y no hubo avisos.
+- Stereo esperó la primera nota inclinado ante el parlante del televisor, con el micrófono del pecho a un palmo. Su micrófono no captó nada, y le preguntó al estudiante si oía algo.
+- Stereo pulsó el botón, despacio, dos veces (parar y volver a tocar), «por mucho cariño que le ponga»: sin chip, ni un pitido, como dijo en M0-E01.
+- Stereo abrió la tapa: la consola se sabe cada nota y cuándo va, pero no tiene con qué decirlas; el zócalo sigue vacío. Volvió a dar dos golpecitos en su borde, como en M0-E01.
+- Stereo miró la foto de la consola anterior, sin decir nada.
+- Stereo tiene ganas de oír la canción salir de la EJW-8, por el cable del suelo, hasta el televisor, «no del tecladito».
+- En el plano, la primera silueta del chip «va antes que las demás» y «le da voz a la consola». Stereo propone empezar por ella y enseñar lo que lleva dentro en la próxima mesa. No se dijo su nombre.
+- El lápiz quedó justo debajo del «?» de la primera silueta: «El día que suene, lo borras».
+- **La EJW-8 se queda leyendo {cancion} en bucle, en silencio**, con la lucecita encendida: «No la pares. Que se la vaya aprendiendo». Stereo cerró la tapa.
+- El final pide al estudiante «Empezamos», que lleva a la próxima mesa; la consola sigue leyendo {cancion} en silencio.
 
 ## Estado del chip
 
@@ -253,10 +265,12 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | «El día que las tres suenen desde aquí dentro… te aviso» | M0-E13 | M2-E13 | abierta |
 | Los planos de la EJW-8: por dónde pasará la canción | M0-E13 | M0-E14 | cumplida en M0-E14 |
 | Cada silueta del chip se llena en una mesa y pierde su «?» | M0-E14 | cada escena que completa un bloque (M1-E11 en adelante) | abierta |
-| «El primer signo de interrogación del chip lo vas a borrar tú» (el lápiz de Stereo) | M0-E14 | M1-E11 | abierta |
+| «El primer signo de interrogación del chip lo vas a borrar tú» (el lápiz, ahora debajo del «?»: «el día que suene, lo borras») | M0-E14 (recordada en M0-E15) | M1-E11 | abierta |
 | La cinta, «otro canal», cosa de la última mesa | M0-E14 | M7-E11 (la recuerda) y módulo 8 (M8-E01 a M8-E11) | abierta |
 | Por la cinta o por el cable, la canción tiene que terminar sonando en el televisor | M0-E14 | M4-E11 y M8-E11 | abierta |
-| El botón de tocar de la EJW-8, que «todavía no ha pulsado nadie» | M0-E14 | M0-E15 | abierta |
+| El botón de tocar de la EJW-8, que «todavía no ha pulsado nadie» | M0-E14 | M0-E15 | **cumplida en M0-E15** (se pulsó y no sonó nada) |
+| **Cabo suelto: la consola está muda.** {cancion} está cargada y la consola la lee, pero no suena ni una nota | M0-E15 | M1-E11 (la consola ya tiene voz); recordado en M1-E01 | abierta |
+| Empezar por la primera silueta, «la que le da voz a la consola»; lo que lleva dentro, «en la próxima mesa» | M0-E15 | M1-E01 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -317,7 +331,12 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | El canal es el cable del suelo, «el que me hizo tropezar dos veces» (segunda vuelta del cable) | M0-E14 |
 | La oreja dibujada de memoria, «un poco torcida, como la etiqueta del osciloscopio» | M0-E14 |
 | Los «?» en las siluetas del chip; el lápiz de Stereo, dejado para el estudiante | M0-E14 |
+| Stereo pegado al parlante con el micrófono del pecho: «No me quiero perder la primera nota» | M0-E15 |
+| «La barrita, mira: ni se ha enterado» | M0-E15 |
+| Stereo pulsa el botón otra vez, despacio: «Por mucho cariño que le ponga al botón…» | M0-E15 |
+| Los dos golpecitos en el borde del zócalo vacío (segunda vuelta, de M0-E01) | M0-E15 |
+| «No la pares. Que se la vaya aprendiendo» (la consola leyendo la canción en silencio) | M0-E15 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E14):** expectativa: el estudiante vio entero el viaje de su canción y todo lo que falta, un bloque vacío por mesa; tiene el lápiz para borrar el primer «?», su canción está cargada en la EJW-8 y Stereo mira el botón de tocar.
+**Emoción al final de la última escena (M0-E15):** ganas de oírla: la partitura está dentro de la EJW-8 y la consola la lee en bucle, pero no suena ni una nota; Stereo propone empezar por la primera silueta, la que le da voz, y espera la respuesta del estudiante con el lápiz junto a su «?».
