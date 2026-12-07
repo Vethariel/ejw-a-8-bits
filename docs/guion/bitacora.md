@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E02. La próxima es M0-E03.
+**Última escena aprobada:** M0-E03. La próxima es M0-E04.
 
 ## Términos presentados
 
@@ -38,6 +38,15 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - La rodilla de Stereo chirría: le falta aceite desde hace meses y Stereo siempre lo deja para mañana. El medidor no se movió con el chirrido: mide solo lo que sale por el parlante.
 - El primer sonido de la historia fue el tono de referencia; el segundo, la rodilla de Stereo. La consola sigue muda.
 
+**M0-E03:**
+- El taller tiene una fila de mesas de trabajo. En casi todas se construye una pieza del chip, cada una con su propio instrumento. La primera es la del osciloscopio (y el analizador); la última, al fondo, es la de los cables enredados.
+- Ninguna mesa tiene candado: el estudiante puede ir a cualquiera, cuando quiera, y volver a las ya visitadas. Stereo recomienda seguirlas en orden, porque cada pieza se apoya en la anterior, «como los pisos de una torre».
+- En cada mesa Stereo enseña paso a paso. Los pasos son una cuerda con banderitas.
+- El estudiante puede pausar a Stereo («me congelo a media frase»); en pausa, al pasar el cursor por encima de algo, se dice qué es. Puede repetir y volver a cualquier banderita. Ya pausó una escena y volvió a la banderita anterior.
+- Los atajos de teclado están en una etiqueta pegada en el borde de la mesa. No hay que aprenderlos de una vez.
+- Lo que se hace en el taller (por qué mesa va y, cuando la escriba, la canción) se guarda solo en el navegador del estudiante y no viaja a ningún otro lado.
+- En tres mesas Stereo pedirá prestado el micrófono. Lo grabado se queda en el navegador solo si el estudiante decide usarlo en su canción, nunca se envía y se puede borrar cuando quiera. Quien prefiera no usar el micrófono tendrá otro sonido para elegir.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -64,7 +73,9 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | Qué pasó con la consola anterior | M0-E01 | M8-E12 (revelada en M1-E11, M3-E11 y M4-E11) | abierta, sin explicar |
 | ¿Qué va a tocar el juego? El estudiante escribirá la canción | M0-E01 | M0-E13 | abierta |
 | Preparar el parlante del televisor de pruebas antes de oír nada | M0-E01 | M0-E02 | cumplida en M0-E02 |
-| Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | abierta |
+| Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | cumplida en M0-E03 |
+| El micrófono, en tres mesas (con otro sonido para quien no quiera usarlo) | M0-E03 | M3, M5 y M7 | abierta |
+| Contar lo que se va a poder hacer en la primera mesa, y encender el osciloscopio | M0-E03 | M0-E04 y M0-E05 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -76,7 +87,11 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | La rodilla que chirría y no es el parlante; el medidor ni se mueve (chiste recurrente) | M0-E02 |
 | El aceite que Stereo siempre deja para mañana («Hoy, por lo visto, tampoco») | M0-E02 |
 | «Despacio, eso sí, por la rodilla» | M0-E02 |
+| Guiño a la rodilla: Stereo estira la pierna con cuidado (sin chirrido) | M0-E03 |
+| «Me congelo a media frase, como en una foto» | M0-E03 |
+| «Hasta mis tornillos tienen nombre» | M0-E03 |
+| «Juraría que eso ya te lo había dicho…» al volver a la banderita | M0-E03 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E02):** confianza: el taller es seguro para los oídos; nada suena sin que el estudiante lo pida, y sabe subir, bajar y callar el parlante.
+**Emoción al final de la última escena (M0-E03):** comodidad: sabe moverse por las mesas, pausar, repetir y volver, y sabe que sus datos y su micrófono se quedan en su navegador.

@@ -54,6 +54,7 @@ Después del ciclo, el estudiante puede explorar el experimento libremente antes
 - El guion es **declarativo**: una lista de instrucciones (mostrar, anotar, esperar, pedir acción, reto, marca de capítulo) que se puede leer y revisar sin entender el código del experimento. Así el equipo revisa el contenido de una lección sin leer TypeScript.
 - Los experimentos deben exponer **puntos de anclaje** con nombre (un término de la ecuación, una raya del espectro, un control) a los que puedan apuntar las anotaciones.
 - La escena se puede **pausar, repetir y saltar a una marca** sin perder el estado del experimento.
+- Al volver a una marca, los retos ya resueltos aparecen resueltos y no se vuelven a pedir. El estudiante puede rehacerlos si quiere, pero no se le obliga.
 
 Referencias de Ponder: [wiki de Create, «Internal — Ponder UI»](https://github.com/Creators-of-Create/Create/wiki/Internal---Ponder-UI) (cómo se escribe un guion), [Ponder for KubeJS](https://kubejs.com/wiki/addons/ponder-for-kubejs) (instrucciones de texto, indicadores y marcas de capítulo) y [Another Create Wiki, «Ponder Index»](https://project-vyre.github.io/another-create-wiki/docs/wiki_content/home_ponder) (controles del jugador).
 

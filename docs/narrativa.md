@@ -206,7 +206,7 @@ Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
 
 Los momentos con música (columna «La canción gana») van siempre al final del módulo, después del concepto con la señal simple.
 
-El **sonido grabado** de los módulos 5 a 7 es la voz del estudiante por micrófono, que se procesa en el navegador y no se guarda ni se envía, o una muestra con licencia libre. Las consolas de la época usaban su canal de muestras justo para voces y golpes de percusión. Para la modulación delta conviene un sonido con ataque fuerte: una consonante como «pa» o un golpe.
+El **sonido grabado** de los módulos 5 a 7 es la voz del estudiante por micrófono, que se procesa en el navegador y nunca se envía (se guarda en el navegador solo porque forma parte de su canción, y se puede borrar), o una muestra con licencia libre. Las consolas de la época usaban su canal de muestras justo para voces y golpes de percusión. Para la modulación delta conviene un sonido con ataque fuerte: una consonante como «pa» o un golpe.
 
 ## La canción del estudiante
 
@@ -318,7 +318,7 @@ guion:
 - [ ] Escribir las páginas del manual de Stereo, cada una con su sección de Lathi.
 - [ ] Comprobar con el usuario cero que las equivocaciones de Stereo aclaran y no confunden.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.
-- [ ] Elegir las muestras con licencia libre (por ejemplo, CC0) para quien no quiera usar el micrófono.
+- [ ] Elegir las muestras con licencia libre (por ejemplo, CC0) para quien no quiera usar el micrófono: la voz cantada del módulo 3 y el sonido grabado de los módulos 5 a 7.
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
 - [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.

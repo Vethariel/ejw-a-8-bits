@@ -42,7 +42,7 @@ Es la llegada al taller. Tiene dos partes: el **entorno**, que prepara al estudi
   - **Moverse por el taller:** menú, módulos, pasos y atajos de teclado.
   - **Usar una escena guiada:** pausar e identificar, repetir y volver a una marca.
   - **Escribir su canción** en el editor de partituras, o elegir una sugerida.
-  - **Saber qué pasa con sus datos:** el progreso y la canción se guardan solo en su navegador; el micrófono se procesa ahí y no se guarda ni se envía.
+  - **Saber qué pasa con sus datos:** el progreso y la canción se guardan solo en su navegador; lo que se graba con el micrófono se procesa ahí y nunca se envía; solo se guarda si decide usarlo en su canción, y se puede borrar.
 - **Objetivos de aprendizaje.** Al terminar, el estudiante podrá:
   1. Seguir en el esquema del taller el recorrido de una señal por un sistema de comunicación (fuente, transmisor, canal, receptor y destino) e identificar dónde se distorsiona o se le suma ruido.
   2. Relacionar la amplitud, la frecuencia y la fase de una sinusoide con lo que se ve en el osciloscopio y con lo que se oye.

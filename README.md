@@ -56,7 +56,7 @@ Aplicativo web **estático, sin servidor**, publicado en GitHub Pages.
 
 **Escenario fijo.** El aplicativo ocupa toda la ventana y nunca se desplaza. Su tamaño mínimo lógico es 1600×900: en ventanas menores se reduce entero, y en ventanas mayores gana espacio en vez de agrandarse. La versión móvil no está disponible: en pantallas pequeñas se muestra un aviso.
 
-- El micrófono se procesará solo en el navegador: no se grabará ni se enviará nada.
+- El micrófono se procesará solo en el navegador y nada se enviará. Lo grabado solo se guarda, también en el navegador, si el estudiante decide usarlo en su canción, y se puede borrar.
 - Audio: sonido sintetizado, la canción que escribe el estudiante, partituras sugeridas de dominio público y muestras con licencia libre.
 
 ## Documentación

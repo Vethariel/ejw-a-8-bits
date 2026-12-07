@@ -121,10 +121,10 @@ Están desde el módulo 0 y se usan en todo el recorrido.
   - el pulso y su sinc al estirarlo o desplazarlo;
   - los bins de la DFT con su frecuencia y la fuga espectral;
   - el espectrograma en vivo.
-- **Controles:** periodo, ancho y posición del pulso, tamaño N de la ventana, frecuencia del tono de prueba y fuente del espectrograma (canción, generador o micrófono).
+- **Controles:** periodo, ancho y posición del pulso, tamaño N de la ventana, frecuencia del tono de prueba y fuente del espectrograma (canción, generador, micrófono o, para quien no quiera usar el micrófono, una muestra libre de voz cantada).
 - **Aprender:** 3.1 a 3.5.
 - **Retar:** *marcar* en qué bin caerá un tono; *ajustar* N para separar dos notas cercanas; *reconocer* eventos en un espectrograma.
-- **Explorar:** el espectrograma del micrófono: cantar, silbar o hablar y mirar.
+- **Explorar:** el espectrograma del micrófono (o de la muestra de voz cantada): cantar, silbar o hablar y mirar.
 - **Construir el chip:** no agrega un bloque: es el analizador del taller. Con él el estudiante revisa la canción canal por canal y descubre el problema de la salida al televisor, que abre el módulo 4.
 
 ### Módulo 4 — Banco de filtros

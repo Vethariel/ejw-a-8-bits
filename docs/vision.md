@@ -39,7 +39,7 @@ La herramienta **no reemplaza** la clase ni el libro: es un laboratorio que la c
 ## Restricciones
 
 - **Sitio estático, sin servidor**, publicado en GitHub Pages. El progreso se guarda solo en el navegador.
-- **Audio:** sonido sintetizado por el chip, la canción que escribe el estudiante, partituras sugeridas de dominio público y muestras con licencia libre. El equipo no graba muestras propias, porque no alcanza el tiempo. El micrófono se procesa en el navegador y no se graba ni se envía.
+- **Audio:** sonido sintetizado por el chip, la canción que escribe el estudiante, partituras sugeridas de dominio público y muestras con licencia libre. El equipo no graba muestras propias, porque no alcanza el tiempo. Lo que se graba con el micrófono se procesa en el navegador y nunca se envía; solo se guarda, también en el navegador, si el estudiante decide usarlo en su canción, y se puede borrar.
 - **Se oye el algoritmo probado:** el audio sale del mismo código del núcleo DSP que verifican las pruebas, no de una aproximación del navegador.
 - **Calendario:** el curso termina en 2026-II. La entrega final incluye el artículo y la sustentación.
 
