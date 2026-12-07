@@ -5,6 +5,7 @@
   import Cuerda from './Cuerda.svelte';
   import Dialogo from './Dialogo.svelte';
   import Lienzo from './Lienzo.svelte';
+  import { OBJETIVOS_M0 } from './objetivos';
   import Parlante from './Parlante.svelte';
   import Perilla from './Perilla.svelte';
   import type { Pincel } from './pixel';
@@ -302,12 +303,9 @@
     <div class="hoja-abierta papel-laton escalon" role="dialog" aria-label="Lo que vas a poder hacer">
       <h3>Lo que vas a poder hacer al terminar esta mesa</h3>
       <ol>
-        <li>Seguir en el esquema del taller el camino de un sonido por sus cinco etapas, de donde nace a donde llega, y señalar dónde se puede deformar o ensuciar con ruido.</li>
-        <li>Relacionar las tres perillas de un tono con lo que se ve en el osciloscopio y con lo que se oye.</li>
-        <li>Medir en una gráfica qué tan fuerte es un sonido de verdad, y comparar lo que marca el medidor con lo que tu oído siente como «más fuerte».</li>
-        <li>Distinguir en el osciloscopio una curva lisa y sin cortes de una hecha de puntos sueltos o de escalones: el viaje que hará tu canción.</li>
-        <li>Predecir cómo cambian la gráfica y el sonido cuando un sonido se corre en el tiempo, se aprieta o se estira, o se pone al revés.</li>
-        <li>Descubrir con un barrido, de lo más grave a lo más agudo, hasta dónde llega tu oído, y explicar por qué el taller avisa cuando algo no se puede oír.</li>
+        {#each OBJETIVOS_M0 as o (o)}
+          <li>{o}</li>
+        {/each}
       </ol>
       <button type="button" class="boton-laton" onclick={() => (hojaAbierta = false)}>Colgarla otra vez</button>
     </div>

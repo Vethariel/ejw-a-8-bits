@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
+  import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
   import { urlVoz } from '#lib/voz/url.ts';
   import { audioTaller } from './audio';
   import Cuerda from './Cuerda.svelte';
@@ -27,6 +28,9 @@
     siguiente?: { id: string; titulo: string };
     onfin: () => void;
   } = $props();
+
+  /** Las líneas que ya tienen audio generado; las demás se leen solo como texto. */
+  const CON_AUDIO = new Set(LINEAS_VOZ.map((l) => l.id));
 
   // svelte-ignore state_referenced_locally
   const INDICES_MARCA = PASOS.flatMap((p, i) => (p.t === 'marca' ? [i] : []));
@@ -246,7 +250,7 @@
       pidiendo = sigue;
     } else if (sigue?.t === 'esperar' && !sigue.rotulos.length) i++;
     hablando = false;
-    if (voz) {
+    if (voz && CON_AUDIO.has(paso.id)) {
       hablando = true;
       audioTaller.hablar(urlVoz(paso.id), terminarLinea);
     }
@@ -333,7 +337,7 @@
   }
 
   function repetir() {
-    if (!idDialogo || pausado || !voz) return;
+    if (!idDialogo || pausado || !voz || !CON_AUDIO.has(idDialogo)) return;
     if (lineaActual) prepararLinea(lineaActual);
     inicioLinea = performance.now();
     hablando = true;
@@ -556,6 +560,7 @@
     {hablando}
     {pausado}
     {voz}
+    sinVoz={!!idDialogo && !CON_AUDIO.has(idDialogo)}
     {botones}
     onboton={pulsarBoton}
     saltar={!!pidiendo && esEntorno(pidiendo)}

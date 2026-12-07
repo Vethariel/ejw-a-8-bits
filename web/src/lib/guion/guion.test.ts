@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { leerEscena, leerLista, separarComentario } from './lector.ts';
 import { leerPuesta, validarPuesta } from './puesta.ts';
+import { claveDeVoz, lineasDeVoz, validarVoz } from './voz.ts';
 import { clasificarPedido, largoCuadro, validarEscena } from './validar.ts';
 
 const EJEMPLO = `# M9-E01. Escena de prueba
@@ -92,6 +93,21 @@ describe('lector del guion', () => {
   });
 });
 
+describe('voz', () => {
+  it('da un identificador a cada línea, también a las de los retos', () => {
+    expect(lineasDeVoz(leerEscena(EJEMPLO)).map((l) => l.id)).toEqual(['M9-E01-01', 'M9-E01-02-retro-a', 'M9-E01-02-retro-b', 'M9-E01-05-a-b']);
+    expect(claveDeVoz('lejos, vuelta muy larga (menos de 350 Hz)')).toBe('lejos-vuelta-muy-larga');
+  });
+
+  it('exige que la voz, sin etiquetas, diga lo mismo que el guion', () => {
+    const e = leerEscena(EJEMPLO);
+    const bien = '| M9-E01-02-retro-a | [excited] ¡Eso! | 16 |';
+    const mal = '| M9-E01-02-retro-b | [gently] Mira de nuevo. | 23 |';
+    expect(validarVoz(e, bien)).toEqual([]);
+    expect(validarVoz(e, mal)[0].nivel).toBe('error');
+  });
+});
+
 describe('puesta en escena', () => {
   it('lee tramos y momentos', () => {
     const { pasos, problemas } = leerPuesta('```\nM9-E01-01  pose: saludo, ojos: feliz; 50 % mira: izq, mejillas: sí\n```');
@@ -125,6 +141,8 @@ describe('las escenas del repositorio', () => {
       expect(validarEscena(escena, archivo).filter((p) => p.nivel === 'error')).toEqual([]);
       const puesta = join(carpeta, 'puesta', `${escena.id}.md`);
       if (existsSync(puesta)) expect(validarPuesta(escena, readFileSync(puesta, 'utf8'))).toEqual([]);
+      const voz = join(carpeta, 'voz', `${escena.id}.md`);
+      if (existsSync(voz)) expect(validarVoz(escena, readFileSync(voz, 'utf8')).filter((p) => p.nivel === 'error')).toEqual([]);
     });
   }
 });

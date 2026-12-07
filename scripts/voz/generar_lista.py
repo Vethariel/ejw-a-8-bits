@@ -16,12 +16,12 @@ SALIDA = RAIZ / "web/src/lib/voz/lineas.ts"
 
 lineas = []
 for archivo in sorted(VOZ.glob("M*.md")):
-    for m in re.finditer(r"^\| (M\d-E\d+-\d+) \| (.+?) \| \d+ \|$", archivo.read_text(encoding="utf-8"), re.M):
+    for m in re.finditer(r"^\| (M\d-E\d+-\d+(?:-[a-z0-9-]+)?) \| (.+?) \| \d+ \|$", archivo.read_text(encoding="utf-8"), re.M):
         ident, texto = m.group(1), m.group(2)
         if not (AUDIO / f"{ident}.mp3").exists():
             continue
         limpio = re.sub(r"\[[^\]]*\]\s*", "", texto).strip()
-        lineas.append({"id": ident, "escena": ident.rsplit("-", 1)[0], "texto": limpio})
+        lineas.append({"id": ident, "escena": re.match(r"M\d-E\d+", ident).group(0), "texto": limpio})
 
 SALIDA.write_text(
     "// Generado por scripts/voz/generar_lista.py. No editar a mano.\n"

@@ -281,7 +281,7 @@ export function dibujarBanco(p: Pincel, e: EstadoBanco): void {
  * el HTML encima. Coordenadas en píxeles del taller (×4 en el escenario):
  * osciloscopio 50–222 (pantalla 57–215 × 37–129), generador 226–300, televisor y parlante 304–384.
  */
-export function dibujarMesa(p: Pincel): void {
+export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false } = {}): void {
   pared(p);
   tuberia(p);
   clavosCuerda(p);
@@ -296,11 +296,22 @@ export function dibujarMesa(p: Pincel): void {
     p.px(x, 144, T.latonClaro);
   }
   p.rect(57, 37, 158, 92, T.contorno);
+  if (oscApagado) {
+    // Vidrio apagado, recién limpio (M0-E04).
+    p.rect(58, 38, 156, 90, T.vidrio);
+    p.linea(64, 52, 84, 42, T.vidrioBrillo);
+    p.linea(64, 58, 96, 42, T.vidrioBrillo);
+    p.linea(66, 64, 74, 60, T.vidrioBrillo);
+    p.caja(198, 132, 14, 8, T.laton, T.latonClaro, T.latonOscuro); // el interruptor
+    p.rect(203, 134, 4, 4, T.contorno);
+  }
 
-  // Generador: caja de madera con frente de latón.
-  p.caja(226, 96, 74, 54, T.madera, T.maderaClara, T.maderaOscura);
-  p.caja(229, 99, 68, 48, T.laton, T.latonClaro, T.latonOscuro);
-  p.linea(226, 140, 216, 148, T.contorno); // cable al osciloscopio
+  if (generador) {
+    // Generador: caja de madera con frente de latón.
+    p.caja(226, 96, 74, 54, T.madera, T.maderaClara, T.maderaOscura);
+    p.caja(229, 99, 68, 48, T.laton, T.latonClaro, T.latonOscuro);
+    p.linea(226, 140, 216, 148, T.contorno); // cable al osciloscopio
+  }
 
   // Televisor de pruebas: arriba, el panel de avisos; abajo, el del parlante.
   p.caja(304, 28, 80, 122, T.madera, T.maderaClara, T.maderaOscura);

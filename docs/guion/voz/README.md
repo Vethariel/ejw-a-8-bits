@@ -8,6 +8,9 @@ Texto para generar la voz de Stereo con ElevenLabs, escena por escena. El guion 
 
 - **Voz:** Matheus, `36rVQA1AOIPwpA3Hg1tC` (voz profesional de la biblioteca; etiqueta de idioma: portugués). **Modelo:** `eleven_v4`.
 - **Una fila por cuadro de diálogo**, con el mismo identificador del guion. Cada fila se genera como un audio aparte, con nombre `M0-E01-03.mp3`.
+- **Retroalimentaciones, reacciones y variantes** llevan el identificador del paso con su grupo y su clave: `M0-E05-29-retro-a`, `M0-E08-39-reaccion-b`, `M0-E08-74-a` (una variante `segun`), `M0-E05-59-retro-logrado` (una clave de texto libre, abreviada).
+- **Plantilla:** `npm run voz:plantilla -- M0-E09` (en `web/`) crea el archivo de una escena con todas sus líneas sin etiquetas, y aparte las que llevan variables. No toca un archivo que ya exista.
+- **Comprobación:** `npm run guion` exige que cada fila, sin etiquetas, diga exactamente lo que dice el guion. Si el guion cambia, la voz desactualizada aparece como error.
 - **Etiquetas entre corchetes, en inglés**, justo antes de las palabras que colorean: `[excited]`, `[warmly]`, `[softly]`, `[whispers]`, `[sad]`, `[sighs]`, `[chuckles]`, `[pause]`… Una etiqueta vale hasta la siguiente. Describen cómo se dice la línea, no lo que hace Stereo.
 - **Las etiquetas no se muestran en pantalla.** Al quitarlas, el texto debe quedar idéntico al del guion; si el guion cambia, este archivo se corrige.
 - **Volumen de la voz:** `[softly]` y `[whispers]` bajan mucho la voz en `eleven_v4`. Se reservan para cuando Stereo de verdad baja la voz (el secreto de M0-E01). Para un tono tranquilo, triste o tierno se usan etiquetas de emoción que no bajan el volumen: `[gently]`, `[warmly]`, `[wistfully]`, `[nostalgic]`, `[sad]`. Una sola etiqueta de volumen por línea, y nunca se pasa de `[softly]` o `[whispers]` a `[excited]` dentro de la misma línea: cada línea se genera por separado y el salto se nota.
@@ -51,7 +54,18 @@ ElevenLabs cobra por carácter enviado, etiquetas incluidas.
 | M0-E01 | 26 | 2662 | 3021 |
 | M0-E02 | 13 | 1384 | 1484 |
 | M0-E03 | 19 | 1923 | 2059 |
-| **Total** | **58** | **5969** | **6564** |
+| **Total generado** | **58** | **5969** | **6564** |
+
+Preparadas con etiquetas, sin generar todavía:
+
+| Escena | Líneas | Caracteres sin etiquetas | Con etiquetas |
+|---|---|---|---|
+| M0-E04 | 5 | 482 | 573 |
+| M0-E05 | 32 | 3342 | 3752 |
+| M0-E06 | 18 | 1872 | 2098 |
+| M0-E07 | 37 | 4189 | 4583 |
+| M0-E08 | 43 | 4131 | 4761 |
+| **Total de la tanda** | **135** | **14 016** | **15 767** |
 
 Las etiquetas suman cerca de un 10 %.
 
