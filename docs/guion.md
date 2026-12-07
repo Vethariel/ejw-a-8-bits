@@ -48,6 +48,16 @@ Cada nivel usa como entrada lo aprobado en el anterior.
 
 Para conservar la voz, las escenas consecutivas las escribe, cuando se puede, la misma sesión del escritor, que también lee siempre la bitácora.
 
+### Trabajo por tandas
+
+Un escritor escribe una **tanda** de unas cinco escenas seguidas y después se retira. Así lee las reglas y la bitácora una sola vez por tanda, conserva la voz entre escenas y puede corregir sin releer.
+
+1. **Partir el módulo por momentos.** Las tandas siguen los momentos de la escaleta. Los momentos clave (completar un bloque, un cabo suelto, el desenlace) van al principio de una tanda o en una tanda corta, para que el escritor no llegue a ellos con el contexto cargado.
+2. **Bitácora de la tanda.** El escritor anota en `guion/tanda.md` lo que cada escena suya agrega (términos, hechos, promesas, chistes, emoción final) y la usa para las escenas siguientes. La bitácora oficial no cambia hasta que el equipo aprueba.
+3. **Evaluación por escena, conforme llegan.** El escritor escribe una escena y sigue con la siguiente; el evaluador revisa cada escena apenas está en el archivo. Si encuentra algo grave (física, canon, un momento clave comprimido), detiene al escritor antes de que siga construyendo encima.
+4. **Aprobación por tanda.** El equipo aprueba la tanda con las observaciones del evaluador por escena. El evaluador aplica los detalles menores (una palabra repetida, un cuadro largo). Lo que cambie la historia vuelve al escritor, porque puede afectar las escenas siguientes.
+5. **Cierre.** Con la tanda aprobada, el evaluador pasa `guion/tanda.md` a la bitácora oficial, borra el archivo y hace el commit. El escritor se retira y la tanda siguiente la empieza un escritor nuevo.
+
 ## Instrucciones del escritor
 
 El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al escritor, junto con la tarea concreta.
