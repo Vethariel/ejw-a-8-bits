@@ -304,6 +304,7 @@ Las escenas aprobadas usan estas instrucciones. El formato completo se fijará a
 | `anotar:` | Pone una etiqueta que apunta a un punto de anclaje |
 | `dialogo:` | Un cuadro de diálogo de Stereo (máximo 140 caracteres) |
 | `dialogo: segun reto <id>` | Un cuadro que cambia según la opción que eligió el estudiante en un reto |
+| `dialogo: segun respuesta <id>` | Un cuadro que cambia según lo que contestó el estudiante a una pregunta que no evalúa (por ejemplo, «¿cuántas notas oyes?»). Se usa con moderación |
 | `dialogo`, `pedir` o `accion: segun {variable}` | Un paso que cambia según una decisión del estudiante; por ejemplo, el camino de {cancion} («escrita» o «sugerida») |
 | `gesto:` | Lo que hace Stereo sin hablar |
 | `accion:` | Lo que cambia en la escena: un control que se mueve, una curva que aparece |
