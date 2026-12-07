@@ -30,7 +30,9 @@ Cómo se escribe el guion de las lecciones: lo que dice Stereo y lo que pasa en 
 | 3. Escenas | El guion de una escena, en el formato de [narrativa.md](narrativa.md#guion). Se escriben **en orden**, una a la vez | `guion/<módulo>/<escena>.md` | Equipo y usuario cero |
 | 4. Revisión | Comprobación automática y lectura del usuario cero | — | — |
 
-Cada nivel usa como entrada lo aprobado en el anterior. Las escenas se escriben desde la primera del módulo 0 hasta la última del módulo 8. Una escena se escribe solo cuando la anterior está aprobada, porque la siguiente depende de ella.
+Cada nivel usa como entrada lo aprobado en el anterior.
+
+**Punto de control:** al terminar las escenas del módulo 0, y antes de escribir el módulo 1, el usuario cero (Andrew) recorre el módulo 0 completo. Lo que diga sobre el ritmo, el largo y la claridad ajusta el proceso antes de multiplicarlo por los demás módulos. Las escenas se escriben desde la primera del módulo 0 hasta la última del módulo 8. Una escena se escribe solo cuando la anterior está aprobada, porque la siguiente depende de ella.
 
 ## Bitácora de continuidad
 
@@ -115,6 +117,7 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 - [ ] Cada objetivo del módulo tiene al menos un reto, y cada reto apunta a un objetivo.
 - [ ] Cada concepción errónea del módulo tiene su equivocación de Stereo con los cinco pasos y su página del manual.
 - [ ] Stereo no da ninguna respuesta antes de su reto.
+- [ ] En las equivocaciones, la opinión del estudiante recibe una reacción inmediata de Stereo que no resuelve, y el cierre reconoce lo que opinó; ninguna retroalimentación diferida depende del manual.
 - [ ] Cada escena sigue el ritmo del módulo, y la canción solo suena al final.
 - [ ] Los puntos de anclaje existen en la herramienta.
 

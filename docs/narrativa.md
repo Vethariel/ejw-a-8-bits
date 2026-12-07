@@ -80,6 +80,7 @@ Reglas de las equivocaciones:
 - **Pocas:** una o dos por módulo, para que Stereo siga siendo confiable.
 - **Siempre se refutan en la misma escena.** Un error nunca queda sin corregir, y lo último que se ve y se oye es la versión correcta.
 - **Solo donde se puede comprobar:** Stereo se equivoca en algo que la herramienta puede contradecir a la vista o al oído.
+- **La opinión del estudiante no espera al manual.** Cuando el estudiante opina (paso 3), Stereo reacciona en el momento a esa opinión, sin decir si es correcta, y esa reacción lo lleva a dudar. La opinión no tiene una retroalimentación diferida que dependa del manual. Al cerrar la corrección (paso 5), Stereo reconoce en una línea lo que el estudiante opinó: «tu oído lo notó antes que yo» o «nos pasó a los dos».
 - **Sin vergüenza:** Stereo se ríe de sí mismo con cariño, y el mensaje implícito es que equivocarse es parte de construir.
 
 | Módulo | Stereo cree que… | La herramienta muestra que… | Página del manual |
@@ -102,7 +103,7 @@ Es un manual de taller pixelado. Cada página es un principio con su fórmula, u
 
 - **Stereo lo abre cuando se equivoca,** y es la forma natural de mostrar la fórmula en el momento en que hace falta.
 - **El estudiante también puede abrirlo** en cualquier momento como referencia. Las páginas aparecen a medida que se estudian los temas: el manual es el resumen del curso que el estudiante va armando, no un premio.
-- **Conecta con el libro:** cada página cita su sección de Lathi, para seguir estudiando fuera de la herramienta.
+- **Conecta con el libro:** cada página cita su sección de Lathi, para seguir estudiando fuera de la herramienta. La cita va impresa en la página, como parte de la interfaz; Stereo nunca nombra un libro real en el diálogo, porque rompería la ficción del taller («y dónde seguir leyendo»).
 
 ## Arco
 
@@ -290,6 +291,28 @@ guion:
   - anotar: ecuacion.omega "ω = 2π · 440"
   - marca: oscilador
 ```
+
+### Instrucciones del guion
+
+Las escenas aprobadas usan estas instrucciones. El formato completo se fijará al programar el motor de escenas.
+
+| Instrucción | Qué hace |
+|---|---|
+| `mostrar:` | Muestra algo en pantalla: una herramienta, una vista, la fórmula en vivo, el manual |
+| `anotar:` | Pone una etiqueta que apunta a un punto de anclaje |
+| `dialogo:` | Un cuadro de diálogo de Stereo (máximo 140 caracteres) |
+| `dialogo: segun reto <id>` | Un cuadro que cambia según la opción que eligió el estudiante en un reto |
+| `gesto:` | Lo que hace Stereo sin hablar |
+| `accion:` | Lo que cambia en la escena: un control que se mueve, una curva que aparece |
+| `sonido:` | Lo que suena, con sus condiciones de seguridad |
+| `pausa:` | Un silencio de la duración indicada |
+| `esperar:` | Espera un clic u otra acción del estudiante para seguir |
+| `pedir:` | Pide al estudiante una acción concreta: un clic, mover un control |
+| `reto:` | Un reto (opción múltiple, marcar, ajustar, comparar A/B, reconocer, construir, detectar el error o predecir), con sus opciones, metas y respuestas |
+| `retro: reto <id>` | Dice la retroalimentación de la opción elegida, después de actuar |
+| `reaccion: reto <id>` | Reacción inmediata a una opinión del estudiante, sin decir si es correcta (equivocaciones) |
+| `manual:` | Abre una página del manual de Stereo |
+| `marca:` | Una marca (banderita) a la que se puede volver |
 
 ### Ejemplo: una equivocación de Stereo
 

@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E06. La próxima es M0-E07.
+**Última escena aprobada:** M0-E08. La próxima es M0-E09.
 
 ## Términos presentados
 
@@ -13,6 +13,9 @@
 | hercio (Hz) | M0-E05 | Unidad de la frecuencia: «220 vueltas por segundo: 220 Hz» (M0-E05-24) |
 | amplitud | M0-E05 | «Cuánto se aleja la onda de la línea del centro, hacia arriba y hacia abajo» (M0-E05-26); «con cuánta fuerza empuja el parlante» (M0-E05-55) |
 | fase | M0-E06 | «Dice en qué punto de su vuelta va la onda cuando el reloj marca cero» (M0-E06-23); se mide en vueltas o en grados: un cuarto de vuelta, 90°, corre la onda un cuarto de su periodo (M0-E06-25) |
+| potencia | M0-E07 | «Esa altura media [de la onda al cuadrado] … es lo que el tono lleva, en promedio, mientras suena» (M0-E07-30, 33). Para un tono, la mitad del techo: P = A²/2 |
+| valor RMS | M0-E07 | «La raíz de la potencia» (M0-E07-36); «la altura que tendría una señal quieta, plana, que llevara la misma potencia que el tono» (M0-E07-37); «raíz de la media del cuadrado» (M0-E07-38). En un tono, la amplitud por 0,707 (M0-E07-47) |
+| decibelio (dB) | M0-E07 | «Compara dos potencias: dice cuántas veces es mayor una que la otra, en una escala que encoge los números grandes» (M0-E07-51); 100 veces más potencia, 20 dB más (M0-E07-55); 10 dB, diez veces (M0-E07-58, 68) |
 | periodo | M0-E05 | «Cuánto tarda una sola vuelta»; a 440 Hz, 1/440 de segundo (M0-E05-46, 47) |
 
 Ninguno todavía. «Mono», «estéreo» y «canal de salida» se usaron en su sentido cotidiano, no como términos del curso; el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
@@ -74,6 +77,26 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Un tono solo suena exactamente igual con cualquier fase; el medidor no se mueve. El oído oye cuántas vueltas por segundo y con cuánta fuerza, pero no sabe en qué instante arrancó el reloj.
 - Stereo dejó la fase otra vez en cero.
 
+**M0-E07:**
+- La media de una vuelta de la onda es cero: lo que sube en la cima lo baja en el valle. Por eso, para medir cuánto lleva un tono, se eleva la onda al cuadrado.
+- El osciloscopio puede mostrar, debajo de la onda, la onda al cuadrado, |x(t)|²: nunca baja de cero, su techo es A² y tiene dos «jorobas» por cada vuelta.
+- El estudiante marcó la altura media de |x(t)|²; las puntas de las jorobas, al caer, rellenan justo los huecos, y la curva queda plana a la mitad del techo.
+- En pantalla se ven P = (1/T) ∫_T |x(t)|² dt = A²/2 («ese garabato largo»), valor RMS = √P = A/√2 ≈ 0,707·A y dB = 10·log₁₀(P₁/P₂), además de x(t) = A cos(2πft + φ) y T = 1/f.
+- El medidor del parlante cuenta en decibelios. Stereo puede dejar una rayita de referencia para comparar.
+- El estudiante bajó la amplitud hasta 10 dB menos que la rayita (la potencia quedó en la décima parte) y la volvió a subir, leyendo el medidor sin ayuda. El tono quedó en amplitud 0,9 y unos 400 Hz.
+- Stereo no tiene orejas: la barrita «es un alivio» para él.
+- Stereo tiene «algo en la cabeza hace rato» que quiere probar con el medidor, y pide prestada la perilla de la amplitud.
+
+**M0-E08:**
+- Stereo bajó la amplitud a 0,45 «para tener espacio arriba» (la perilla llega hasta 1), con el tono apagado por el estudiante, y dejó una rayita nueva en ese nivel.
+- Stereo, muy confiado, duplicó la amplitud de 0,45 a 0,9 para que el tono sonara «el doble de fuerte». La potencia se multiplicó por cuatro (de 0,10 a 0,41) y el medidor subió unos 6 dB sobre la rayita. Se oyó más fuerte, pero no el doble.
+- El estudiante distinguió de oído, en una comparación A/B con el medidor tapado, cuál tenía la amplitud doble, y opinó si Stereo tenía razón antes del manual. Stereo reaccionó a su opinión en el momento, sin decirle si era correcta; al cerrar la corrección reconoció lo que el estudiante había opinado.
+- **El manual de Stereo:** un librito pixelado, de tapas gastadas y lleno de marcas, que Stereo guarda en una tapita en el costado. Allí está lo que aprendió diseñando chips; cada página trae una idea, su fórmula, un dibujo y dónde seguir leyendo. «Nunca salgo sin él.» (La cita de Lathi va impresa en la página; Stereo no nombra libros reales.)
+- La página «Decibelios y percepción del volumen» tenía la esquina doblada por Stereo: ya se había equivocado ahí antes y lo había olvidado. Dice: amplitud ×2 → potencia ×4 → unos +6 dB; el oído compara proporciones; para que un sonido parezca el doble de fuerte hacen falta más o menos 10 dB, unas diez veces la potencia.
+- El estudiante bajó el tono de 0,9 hasta 10 dB menos (amplitud de unos 0,28): a Stereo le suena «más o menos la mitad de fuerte»; «cada oído es un poco distinto». El tono quedó sonando en esa amplitud.
+- **El manual del estudiante:** Stereo le dio un librito propio, con una sola página, copia de «Decibelios y percepción del volumen». Se abre desde cualquier mesa y gana páginas «mesa a mesa».
+- Stereo volvió a doblar la esquina «por si se me olvida otra vez», guardó el manual y se agachó bajo la mesa a buscar «un sonido que se pueda estirar».
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -106,6 +129,9 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | Encender el osciloscopio («¿Le damos al interruptor?») | M0-E03 | M0-E05 | cumplida en M0-E05 |
 | La tercera perilla, la del papelito, «hace algo muy raro con el dibujo» | M0-E05 | M0-E06 | cumplida en M0-E06 |
 | La fase va a importar, «y mucho», cuando suenen dos tonos juntos | M0-E06 | M1-E08 | abierta |
+| Stereo quiere probar con el medidor «algo que tiene en la cabeza» y pide la perilla de la amplitud | M0-E07 | M0-E08 | cumplida en M0-E08 |
+| El manual del estudiante se irá llenando «mesa a mesa» | M0-E08 | cada equivocación y cada tema | abierta |
+| Jugar con un sonido como plastilina; Stereo busca «un sonido que se pueda estirar» | M0-E04 (recordada en M0-E08) | M0-E09 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -127,7 +153,16 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | Stereo mira la onda «como quien mira un truco de magia por décima vez» | M0-E05 |
 | Stereo mira la pantalla y el parlante una y otra vez | M0-E06 |
 | «Patas arriba»: media vuelta de fase | M0-E06 |
+| Las «jorobas» de la onda al cuadrado, que rellenan los huecos | M0-E07 |
+| «Ese garabato largo de la fórmula» | M0-E07 |
+| «Para alguien sin orejas, como yo, esta barrita es un alivio» | M0-E07 |
+| Primera equivocación: «duplicar la amplitud suena el doble de fuerte», corregida con el manual | M0-E08 |
+| **La página con la esquina doblada** (chiste recurrente): Stereo dobla la esquina donde ya se equivocó, y aun así se le olvida; el manual se abre solo en ella | M0-E08 |
+| «¡Qué despiste el mío!», tapándose la cara con el manual | M0-E08 |
+| «La dejo doblada. Por si se me olvida otra vez.» | M0-E08 |
+| Stereo celebra antes de tiempo y casi se le escapa la perilla | M0-E08 |
+| Guiño a la rodilla al agacharse (sin chirrido) | M0-E08 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E06):** intriga: algo cambia en la gráfica y no en el oído, y Stereo insinúa que con dos tonos la fase va a importar.
+**Emoción al final de la última escena (M0-E08):** simpatía: Stereo se equivocó con toda confianza, se rió de sí mismo y lo corrigió con su manual; el estudiante tiene su propio manual con su primera página.
