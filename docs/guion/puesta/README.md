@@ -25,7 +25,7 @@ M0-E01-31  ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % 
 | `mejillas` | `sí`, `no` | Los píxeles rosados |
 | `efecto` | un nombre propio de la escena (`quitar-tela`, `abrir-tapa`), o uno del taller: `volumen-minimo` (la perilla del parlante al mínimo), `calibrar` (desde aquí la voz sigue la perilla) | Un cambio que el guion cuenta en prosa |
 | `ancla` | un nombre del escenario (`tela`) | Lo que señala el indicador en un `pedir:` de texto libre |
-| `espera` | `pausa`, `marca-anterior` | Un `pedir:` que espera algo del propio motor: que el estudiante pause la escena, o que vuelva a la banderita anterior. Son retos de entorno: cumplidos una vez, no se vuelven a pedir al volver a una banderita |
+| `espera` | `pausa`, `marca-anterior` | Un `pedir:` que espera algo del propio motor: que el estudiante pause la escena, o que vuelva a la banderita anterior. Son retos de entorno: cumplidos una vez, al volver a una banderita se omite el bloque entero (la línea que los pide, los pedidos y lo que va entre ellos); mientras se esperan, el estudiante puede «seguir sin probarlo», que salta hasta la banderita siguiente |
 | `sonido` | `tono-referencia`, `rodilla` | Qué sonido del taller toca un `sonido:` que el guion describe en prosa |
 | `foco` | `ninguno` | Apaga el foco de lo último que se mostró |
 

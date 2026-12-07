@@ -11,6 +11,8 @@
     sinVoz = false,
     botones = [],
     onboton,
+    saltar = false,
+    onsaltar,
     onavanzar,
     onvoz,
     x = 600,
@@ -26,6 +28,9 @@
     /** Botones de un `esperar:` con rótulo («listo»). */
     botones?: string[];
     onboton?: (rotulo: string) => void;
+    /** Un reto de entorno se puede dejar sin probar. */
+    saltar?: boolean;
+    onsaltar?: () => void;
     onavanzar: () => void;
     onvoz: () => void;
     x?: number;
@@ -45,6 +50,9 @@
         <span class="estado">En pausa · Espacio para seguir</span>
       {:else if hablando}
         <span class="estado">habla…</span>
+      {/if}
+      {#if saltar}
+        <button type="button" class="saltar" onclick={onsaltar}>Seguir sin probarlo</button>
       {/if}
       {#each botones as b (b)}
         <button type="button" class="boton-laton respuesta" onclick={() => onboton?.(b)} disabled={pausado}>{b.charAt(0).toUpperCase() + b.slice(1)}</button>
@@ -87,6 +95,21 @@
   .estado {
     margin-right: auto;
     opacity: 0.7;
+  }
+  .saltar {
+    border: 0;
+    padding: 4px 8px;
+    background: none;
+    color: var(--t-tinta);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+  .saltar:hover {
+    opacity: 1;
   }
   .respuesta {
     font-size: 11px;

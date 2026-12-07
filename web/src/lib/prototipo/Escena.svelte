@@ -150,9 +150,37 @@
     }
   }
 
+  const esEntorno = (p: Paso | undefined): p is Extract<Paso, { t: 'pedir' }> =>
+    p?.t === 'pedir' && (p.modo === 'pausa' || p.modo === 'marca-anterior');
+
+  /**
+   * Un reto de entorno ya cumplido no se repite (M0-E03): si la línea que lo
+   * pide va seguida de sus pedidos, ya cumplidos, se omite el bloque entero
+   * (la línea, los pedidos y los gestos y anotaciones que van entre ellos).
+   * Devuelve dónde sigue la escena, o −1 si no hay bloque que omitir.
+   */
+  function finDeRetoCumplido(desde: number): number {
+    let ultimo = -1;
+    for (let j = desde; j < PASOS.length; j++) {
+      const p = PASOS[j];
+      if (esEntorno(p)) {
+        if (!cumplidos.has(p.id)) return -1;
+        ultimo = j;
+      } else if (p.t !== 'gesto' && p.t !== 'anotar' && p.t !== 'accion') break;
+    }
+    return ultimo < 0 ? -1 : ultimo + 1;
+  }
+
   function ejecutar() {
     while (i < PASOS.length) {
       const paso = PASOS[i++];
+      if (paso.t === 'dialogo' && esEntorno(PASOS[i])) {
+        const fin = finDeRetoCumplido(i);
+        if (fin >= 0) {
+          i = fin;
+          continue;
+        }
+      }
       aplicar(paso);
       switch (paso.t) {
         case 'dialogo':
@@ -238,6 +266,34 @@
   function accion(ancla: string) {
     if (!pidiendo || pausado || pidiendo.ancla !== ancla) return;
     pidiendo = null;
+    ejecutar();
+  }
+
+  /**
+   * «Seguir sin probarlo»: un reto de entorno no se impone. Salta hasta la
+   * banderita siguiente, también las líneas que solo tienen sentido si el
+   * estudiante lo hizo («¡Claro! Volviste a la banderita»).
+   */
+  function saltarReto() {
+    if (!pidiendo || !esEntorno(pidiendo)) return;
+    cancelar();
+    audioTaller.callar();
+    audioTaller.clic(true);
+    pidiendo = null;
+    pausado = false;
+    hablando = false;
+    const marca = INDICES_MARCA.find((m) => m >= i) ?? PASOS.length - 1;
+    for (let j = i; j <= marca; j++) {
+      const p = PASOS[j];
+      if (esEntorno(p)) cumplidos.add(p.id);
+      aplicar(p, true);
+    }
+    i = marca + 1;
+    if (PASOS[marca]?.t === 'marca') {
+      seccion = INDICES_MARCA.indexOf(marca);
+      visitadas = new Set([...visitadas, seccion]);
+    }
+    texto = '';
     ejecutar();
   }
 
@@ -502,6 +558,8 @@
     {voz}
     {botones}
     onboton={pulsarBoton}
+    saltar={!!pidiendo && esEntorno(pidiendo)}
+    onsaltar={saltarReto}
     onavanzar={avanzar}
     onvoz={alternarVoz}
   />

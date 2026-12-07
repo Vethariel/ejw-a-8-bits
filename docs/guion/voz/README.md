@@ -1,6 +1,6 @@
 # Voz de Stereo
 
-*Borrador de prueba.*
+*Voz aprobada por el equipo (2026-12-07): Matheus con el filtro de robot «fuerte».*
 
 Texto para generar la voz de Stereo con ElevenLabs, escena por escena. El guion de cada escena (`../m0/`, `../m1/`) sigue siendo la fuente: aquí solo se agregan etiquetas de interpretación.
 
@@ -38,7 +38,9 @@ Generados el 2026-12-07: M0-E01 a M0-E03, 58 líneas, una toma cada una; 6,4 min
 
 ## Licencia
 
-Cuenta en plan Starter (de pago): lo generado durante la suscripción tiene licencia comercial y se puede publicar sin atribución, siempre que el modelo no esté marcado como Beta. Antes de publicar, comprobar en la ficha de la voz su período de aviso (si la dueña o el dueño deja de compartirla, lo ya generado se conserva, pero no se puede regenerar).
+Cuenta en plan Starter (de pago): lo generado durante la suscripción tiene licencia comercial y se puede publicar sin atribución, siempre que el modelo no esté marcado como Beta. Si la dueña o el dueño de la voz deja de compartirla, lo ya generado se conserva, pero no se puede regenerar ni corregir una línea.
+
+**Decisión del equipo (2026-12-07):** se da por cubierta la licencia de uso de la voz con la licencia de la cuenta de ElevenLabs.
 
 ## Consumo
 
@@ -51,4 +53,19 @@ ElevenLabs cobra por carácter enviado, etiquetas incluidas.
 | M0-E03 | 19 | 1923 | 2059 |
 | **Total** | **58** | **5969** | **6564** |
 
-Las etiquetas suman cerca de un 10 %. Con esa proporción, los módulos 0 y 1 completos (unos 76 000 caracteres contando las retroalimentaciones de los retos, o 57 000 sin ellas) pedirían unos **84 000 caracteres** (63 000 sin retroalimentaciones) por pasada, sin contar repeticiones. El plan Starter da 38 567 caracteres al mes.
+Las etiquetas suman cerca de un 10 %.
+
+**Lo que falta de los módulos 0 y 1** (M0-E04 a M1-E12), contado con el lector del guion el 2026-12-07:
+
+| Qué | Líneas | Caracteres | Con etiquetas (~10 %) |
+|---|---|---|---|
+| Diálogo principal | 517 | 47 165 | unos 51 900 |
+| Retroalimentaciones, reacciones y variantes de los retos | 170 | 17 861 | unos 19 600 |
+| Líneas con variables | 11 | 1311 | no se generan |
+| **Total a generar** | **687** | **65 026** | **unos 71 500** |
+
+El plan Starter da 38 567 caracteres al mes.
+
+**Decisiones del equipo (2026-12-07):**
+- **Se generan también las retroalimentaciones**, las reacciones y las variantes de los retos: cada estudiante oye solo la de la opción que eligió, pero todas llevan voz.
+- **El presupuesto lo decide Daniel.** Lo previsto es seguir con el plan Starter y subir de plan cuando se acaben los créditos.

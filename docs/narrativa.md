@@ -342,7 +342,7 @@ guion:
 ## Pendientes
 
 - [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo. Ya establecido en M0-E01: habla por un solo parlante en la rejilla del pecho.
-- [x] Voz de audio de Stereo: voz generada con filtro de robot, en prueba (ver [guion/voz/README.md](guion/voz/README.md)); cómo convive con los experimentos está en [diseno.md](diseno.md#las-salidas-del-taller).
+- [x] Voz de audio de Stereo: voz generada con filtro de robot, aprobada por el equipo (2026-12-07) (ver [guion/voz/README.md](guion/voz/README.md)); cómo convive con los experimentos está en [diseno.md](diseno.md#las-salidas-del-taller).
 - [ ] Escribir las páginas del manual de Stereo, cada una con su sección de Lathi.
 - [ ] Comprobar con el usuario cero que las equivocaciones de Stereo aclaran y no confunden.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.

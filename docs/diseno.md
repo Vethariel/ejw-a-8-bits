@@ -237,18 +237,16 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
   - *Listo cuando:* el valor está en dB en este documento y en el código, y Andrew entiende M0-E01 con voz sin tocar el volumen de su equipo.
   - *Quién:* Daniel; Andrew prueba.
 
-- [ ] **Voz en el aplicativo.**
-  - *Qué decidir:*
-    - cómo aparece el texto mientras suena la voz;
-    - qué pasa con las líneas que tienen variables;
-    - cómo alcanza el presupuesto de caracteres.
-  - *Propuesta:*
-    - **Texto y voz:** el cuadro aparece completo y la voz lo lee; no hay texto letra a letra, para no hacer esperar.
-    - **Avance:** con un clic se salta la voz y se pasa al cuadro siguiente.
-    - **Líneas con variables:** quedan solo como texto, con un sonido corto de la rejilla.
-    - **Presupuesto:** el plan Starter da 38 567 caracteres al mes, y los módulos 0 y 1 piden unos 84 000 con las retroalimentaciones de los retos o 63 000 sin ellas ([voz/README.md](guion/voz/README.md#consumo)). Hay que decidir si se generan las retroalimentaciones, si se sube de plan o si se reparte en tres meses.
-  - *Listo cuando:* M0-E01 a M0-E03 suenan en la lección real, y hay un plan escrito de cuándo y cómo se genera el resto.
-  - *Quién:* Daniel.
+- [ ] **Voz en el aplicativo.** *En curso.*
+  - *Decidido (2026-12-07):*
+    - **La voz:** el equipo aprobó a Matheus con el filtro de robot «fuerte» ([voz/README.md](guion/voz/README.md)), y se da por cubierta su licencia con la de la cuenta de ElevenLabs.
+    - **Texto y voz:** el cuadro aparece completo y la voz lo lee; no hay texto letra a letra. Con un clic se salta la voz y se pasa al cuadro siguiente. Así funciona el prototipo.
+    - **Líneas con variables:** quedan solo como texto (11 líneas en los módulos 0 y 1).
+    - **Se generan también las retroalimentaciones**, reacciones y variantes de los retos.
+    - **Presupuesto:** lo decide Daniel. Lo previsto es seguir con el plan Starter y subir de plan cuando se acaben los créditos. Faltan unos 71 500 caracteres con etiquetas para M0-E04 a M1-E12; el plan Starter da 38 567 al mes.
+  - *Falta:* preparar las etiquetas de interpretación de cada escena y generarlas, en orden. El sonido corto de la rejilla para las líneas sin voz sigue pendiente.
+  - *Listo cuando:* los módulos 0 y 1 suenan completos en el prototipo.
+  - *Quién:* Daniel genera; el escritor y el evaluador preparan las etiquetas.
 
 - [ ] **Comparación A/B.**
   - *Qué decidir:* los controles, si las versiones se alternan con el sonido en marcha o suenan por separado, y qué se iguala entre A y B.
@@ -289,7 +287,9 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - **Anclas del HTML:** un control declara `data-ancla="parlante.volumen"` y el motor lo encuentra para resaltarlo cuando se pide o para anotarlo; `data-lado` dice hacia dónde va la etiqueta. Un `pedir:` sobre un control del HTML lo resalta con un marco que late; sobre algo dibujado en el lienzo, pone la flecha.
     - **`esperar:`** sin rótulo es el clic del cuadro; con rótulo («listo») pone ese botón en el cuadro. **`sonido:`** toca el sonido que nombra la puesta.
     - **Banderitas:** volver a una banderita sigue justo después de su marca, como pide M0-E03-21. La flecha ← vuelve a la última banderita si ya se avanzó desde ella, y si no, a la anterior. Un botón de pausa vive junto a la cuerda.
-    - **Retos de entorno** (pausar, volver a una banderita): cumplidos una vez, no se vuelven a pedir al volver atrás (M0-E03, observación 4 del escritor). Es lo que deja a Stereo decir «Juraría que eso ya te lo había dicho…».
+    - **Retos de entorno** (pausar, volver a una banderita), que no evalúan nada:
+      - **No se repiten.** Cumplidos una vez, al volver atrás se omite el bloque entero: la línea que los pide, los pedidos y los gestos y anotaciones que van entre ellos (M0-E03, observación 4 del escritor). Así, tras volver a la banderita, se oye M0-E03-15 y enseguida «Juraría que eso ya te lo había dicho…», sin una instrucción que ya no aplica. Repetirlos obligaría a volver una y otra vez.
+      - **No se imponen.** Mientras se esperan, el cuadro ofrece «Seguir sin probarlo», que salta hasta la banderita siguiente, también las líneas que solo tienen sentido si el estudiante lo hizo («¡Claro! Volviste a la banderita»). Responde al pendiente de que el ciclo de Ponder no se vuelva lento para quien ya domina los controles.
   - *Falta:*
     - **20 `pedir:` en texto libre** (arrastrar el lápiz, clasificar las ventanitas, el barrido…): cada uno necesita su ancla o su mecánica en la puesta de su escena.
     - **Registro de anclas:** `npm run guion -- --anclas` lista 84 anclas en 13 grupos (generador, osciloscopio, fasorscopio…). Cada herramienta tiene que declarar las suyas para que el validador compruebe que existen.
