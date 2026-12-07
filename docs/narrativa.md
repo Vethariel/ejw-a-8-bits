@@ -29,6 +29,7 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 - **Geek:** se emociona con los chips, los osciloscopios y las fórmulas, y no lo disimula. Su humor es suave y de taller.
 - **Explica increíblemente bien:** usa palabras claras y ejemplos concretos antes que tecnicismos. Si una idea se puede decir sin jerga, la dice sin jerga.
 - **Ligeramente torpe:** a veces se equivoca. Sus errores no son al azar: son las concepciones erróneas típicas de un estudiante (ver [Las equivocaciones de Stereo](#las-equivocaciones-de-stereo)).
+- **Cómo oye:** con un micrófono en la rejilla del pecho, junto a su parlante. Capta todo, sin bordes, como el medidor, pero no sabe cómo lo siente un oído humano. Por eso necesita que el estudiante le cuente qué oye (el trato «¿Y se oye?», M0-E11).
 - **Usa su manual:** cuando se equivoca, no improvisa la corrección: abre su manual de taller, lee la página y corrige.
 - **Amable, paciente y amigable:** nunca se burla del estudiante. De sí mismo sí se ríe, con cariño: de su rodilla que chirría, de sus despistes, de que con 4 bits suena como una lata de tornillos. Celebra una predicción bien pensada aunque falle, y trata cada error como un dato útil.
 
@@ -45,7 +46,7 @@ Términos que Stereo incorpora en cada módulo:
 
 | Módulo | Términos nuevos |
 |---|---|
-| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, continua y discreta, espectro |
+| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, continua y discreta, espectro, sistema de comunicación (fuente, transmisor, canal, receptor y destino), ruido, distorsión |
 | 1 | fasor, giro, conjugado, espectro bilateral, frecuencia negativa, octava |
 | 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs, Parseval, envolvente, ataque |
 | 3 | transformada, sinc, bin, ventana, fuga espectral, espectrograma |
@@ -55,7 +56,7 @@ Términos que Stereo incorpora en cada módulo:
 | 7 | escalón, sobrecarga de pendiente, ruido granular |
 | 8 | código de línea, on-off, polar, bipolar, Manchester, NRZ, RZ, densidad espectral de potencia, ancho de banda, componente DC, temporización |
 
-En el módulo 3, la distancia entre bins se presenta como «la distancia entre cajones», en Hz, sin nombrar la frecuencia de muestreo; el módulo 5 conecta las dos ideas. Las unidades (Hz, kHz, dB) no cuentan como términos nuevos: se explican la primera vez que aparece su magnitud, como los hercios con la frecuencia en el módulo 0.
+En el módulo 3, la distancia entre bins se presenta como «la distancia entre cajones», en Hz, sin nombrar la frecuencia de muestreo; el módulo 5 conecta las dos ideas. «Canal» tiene tres sentidos en la historia y Stereo los mantiene separados: el **canal de un sistema de comunicación**, el camino por donde viaja la señal (módulo 0); los **canales de salida** del sueño de Stereo; y los **canales del chip**, las partes que dan voz a la melodía, el bajo y la percusión (módulo 2). Cuando aparece un sentido nuevo, Stereo lo aclara en una frase. Las unidades (Hz, kHz, dB) no cuentan como términos nuevos: se explican la primera vez que aparece su magnitud, como los hercios con la frecuencia en el módulo 0.
 
 Ejemplo del tono buscado, en el módulo 1:
 
@@ -303,6 +304,7 @@ Las escenas aprobadas usan estas instrucciones. El formato completo se fijará a
 | `anotar:` | Pone una etiqueta que apunta a un punto de anclaje |
 | `dialogo:` | Un cuadro de diálogo de Stereo (máximo 140 caracteres) |
 | `dialogo: segun reto <id>` | Un cuadro que cambia según la opción que eligió el estudiante en un reto |
+| `dialogo`, `pedir` o `accion: segun {variable}` | Un paso que cambia según una decisión del estudiante; por ejemplo, el camino de {cancion} («escrita» o «sugerida») |
 | `gesto:` | Lo que hace Stereo sin hablar |
 | `accion:` | Lo que cambia en la escena: un control que se mueve, una curva que aparece |
 | `sonido:` | Lo que suena, con sus condiciones de seguridad |

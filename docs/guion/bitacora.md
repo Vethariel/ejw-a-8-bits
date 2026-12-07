@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E12. La próxima es M0-E13.
+**Última escena aprobada:** M0-E13. La próxima es M0-E14.
 
 ## Términos presentados
 
@@ -150,6 +150,18 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - La canción del estudiante todavía no existe: «Ni una nota». Stereo le preguntó si ya le suena algo.
 - Al final: tono callado, botoncitos apagados, 400 Hz, amplitud 0,3.
 
+**M0-E13:**
+- Stereo volvió a la pregunta de M0-E01, «¿qué va a tocar el juego de la EJW-8?», y esta vez pidió la respuesta.
+- En el cajón grande del banco, Stereo guardaba el editor de partituras «esperando a alguien que trajera una canción»: una tabla cuadriculada con un tecladito de pruebas que se enchufa al televisor.
+- El editor tiene tres filas, una por voz: melodía, bajo (que la sostiene) y percusión (los golpes). Más arriba en su fila, más aguda la nota. Es cortita y vuelve a empezar.
+- El cajoncito «partituras» tiene melodías de hace más de cien años, que «ya son de todo el mundo» y se pueden cambiar sin pedir permiso.
+- **La primera música de la herramienta** sonó en el tecladito de pruebas, con un sonido sencillo, solo cuando el estudiante lo pidió. La EJW-8 no sonó: «Ella, por ahora, solo escucha».
+- El estudiante escribió su canción o eligió una sugerida (y la cambió o no), y la confirmó. Se guarda en su navegador y se puede cambiar cuando quiera.
+- El tecladito imprimió la partitura en una tira de papel, y Stereo la clavó en el tablero, junto a la nota de la fábrica, «para que la fábrica sepa qué va a sonar». La fábrica no visita el taller.
+- En la EJW-8 cada voz tendrá su propia parte del chip. «El día que las tres suenen desde aquí dentro… te aviso».
+- Stereo sacó de debajo del banco los planos de la EJW-8, enrollados con una gomita, para enseñar por dónde pasará la canción hasta el televisor.
+- **Cómo oye Stereo** (regla del equipo): con un micrófono en la rejilla del pecho; capta todo, sin bordes, como el medidor, pero no sabe cómo lo siente un oído humano. Por eso tararea y escucha la canción, y por eso necesita que el estudiante le cuente qué oye.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -178,6 +190,12 @@ Medidas personales que Stereo puede recordar. No son decisiones de la escaleta.
 
 Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 kHz.
 
+## Decisiones del estudiante (escaleta)
+
+| Variable | Escena | Qué representa |
+|---|---|---|
+| {cancion} | M0-E13 | La partitura del juego: tres voces (melodía, bajo y percusión), corta y en bucle, guardada en el navegador. Registra su origen: «escrita», o «sugerida» (cuál), con o sin cambios |
+
 ## Promesas abiertas
 
 | Promesa | Abierta en | Se cumple en (según la escaleta) | Estado |
@@ -185,7 +203,7 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | ¿Tocará la EJW-8 la canción de su juego el día del lanzamiento? | M0-E01 | M8-E12 | abierta |
 | El sueño de Stereo: dos canales de salida («como dos voces que se responden») | M0-E01 | M8-E12 (preparada en M2-E13, M5-E10 y M7-E10) | abierta |
 | Qué pasó con la consola anterior | M0-E01 | M8-E12 (revelada en M1-E11, M3-E11 y M4-E11) | abierta, sin explicar |
-| ¿Qué va a tocar el juego? El estudiante escribirá la canción | M0-E01 | M0-E13 | abierta |
+| ¿Qué va a tocar el juego? El estudiante escribirá la canción | M0-E01 | M0-E13 | cumplida en M0-E13 |
 | Preparar el parlante del televisor de pruebas antes de oír nada | M0-E01 | M0-E02 | cumplida en M0-E02 |
 | Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | cumplida en M0-E03 |
 | El micrófono, en tres mesas (con otro sonido para quien no quiera usarlo) | M0-E03 | M3, M5 y M7 | abierta |
@@ -207,6 +225,9 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | Los dos botoncitos del osciloscopio (puntitos y escaloncitos) | M0-E11 | M0-E12 | cumplida en M0-E12 |
 | Convertir sonidos de verdad en puntitos y escalones; el estudiante decidirá cuántos | M0-E12 | módulos 5 y 6 | abierta |
 | «Una escalera de verdad», que llegue al parlante, y volver a preguntar qué se oye | M0-E12 | M6-E04 | abierta |
+| Cada voz tendrá su propia parte del chip | M0-E13 | M1-E11 (melodía) y M2-E13 (las tres) | abierta |
+| «El día que las tres suenen desde aquí dentro… te aviso» | M0-E13 | M2-E13 | abierta |
+| Los planos de la EJW-8: por dónde pasará la canción | M0-E13 | M0-E14 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -255,7 +276,12 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | «Trato es trato»: primera vuelta de «¿Y se oye?» | M0-E12 |
 | «Como si la pantalla parpadeara» (los puntitos) | M0-E12 |
 | «Y todavía no existe. Ni una nota.» | M0-E12 |
+| «La tarareo cada vez que se me enreda un cable… y desafino» (camino sugerido) | M0-E13 |
+| «Ella, por ahora, solo escucha» | M0-E13 |
+| La tira de la partitura clavada junto a la nota de la fábrica | M0-E13 |
+| «Antes me oyes la rodilla chirriar de la emoción» | M0-E13 |
+| El rollo de planos: «sujeta tú esa punta, que si no, se enrolla sola» | M0-E13 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E12):** anticipación: el estudiante distingue el cuándo del cuánto, e imagina su canción, todavía sin escribir, hecha puntitos y escalones dentro de la EJW-8; Stereo le pregunta si ya le suena algo.
+**Emoción al final de la última escena (M0-E13):** ilusión: la canción del juego existe, es del estudiante y está clavada en el tablero; sonó en el tecladito, pero no en la consola. Stereo tiene los planos en las manos.
