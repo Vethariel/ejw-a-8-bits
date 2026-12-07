@@ -148,6 +148,7 @@ Stereo no tiene boca ni cejas: lo que siente se ve en los ojos. Son formas simpl
 
 - **Mirada.** Los ojos se corren dentro del visor hacia lo que nombra la frase: la consola, la foto, el televisor, el estudiante. Así enseñan dónde mirar sin un rótulo. Por ejemplo, en la mesa, cuando se enciende un aviso, Stereo mira el panel de avisos.
 - **Cambian dentro de la frase.** Cada cuadro empieza con una expresión y puede cambiar en un punto de la línea, sincronizado con la voz. Por ejemplo, en «uno que suena a tu izquierda y otro a tu derecha» la mirada va de un lado al otro, y al terminar aparecen las estrellas.
+- **Dónde se anotan:** en la puesta en escena de cada escena ([`docs/guion/puesta/`](guion/puesta/README.md)), con el identificador del paso. Por ejemplo, `M0-E01-31  ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % ojos: estrellas`. El texto aprobado del guion no cambia.
 - **Parpadean al cambiar** y, de vez en cuando, en reposo. No parpadean en reposo los ojos cerrados (feliz, tierno, risa, guiño), las estrellas, que ya laten solas, ni la sorpresa.
 - **Los ojos brillantes no se gastan de adorno.** Con la perilla en la mano son la señal del trato «¿Y se oye?»; una reacción a lo que hace el estudiante usa otra expresión.
 - **Las equivocaciones tienen su secuencia:** confianza (brillantes o feliz), duda cuando la herramienta lo contradice, sorpresa al abrir el manual y feliz o risa al corregirse, nunca triste. Equivocarse no es una pena (narrativa, «Sin vergüenza»).
@@ -273,15 +274,17 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
   - *Listo cuando:* ninguna tecla choca con un control de un experimento, y Andrew encuentra la etiqueta sin que se la señalen.
   - *Quién:* Daniel.
 
-- [ ] **Formato del guion y lista cerrada de instrucciones.**
-  - *Qué decidir:* una gramática exacta que el motor de escenas pueda leer, y cómo se nombran los puntos de anclaje.
-  - *Propuesta:*
-    - **Instrucciones:** se toman las de [narrativa.md](narrativa.md#instrucciones-del-guion) como lista cerrada. Cada una lleva su identificador (`M0-E01-03`) y su comentario después de `#`, como en las escenas aprobadas.
-    - **Anclajes:** se nombran `herramienta.parte`; por ejemplo, `generador.frecuencia`, `osciloscopio.traza` o `ecuacion.omega`.
-    - **Ojos:** cada `dialogo:` lleva su expresión y su mirada, con los cambios dentro de la línea. Por ejemplo, `ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % ojos: estrellas`. Los anota el escritor al escribir la escena y los revisa el evaluador. Las escenas ya aprobadas los reciben en una pasada aparte, como hizo el prototipo con M0-E01.
-    - **Comprobación:** un script revisa que los identificadores sean únicos y que ningún cuadro pase de 140 caracteres. También revisa que cada anclaje exista en su herramienta y que cada `retro:` y `reaccion:` apunte a un reto existente.
-  - *Listo cuando:* las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan el script sin cambios de contenido.
-  - *Quién:* quien programe el motor; Daniel aprueba.
+- [ ] **Formato del guion y lista cerrada de instrucciones.** *En curso.*
+  - *Hecho:*
+    - **Lector** ([`web/src/lib/guion/lector.ts`](../web/src/lib/guion/lector.ts)): lee el Markdown de cada escena por líneas y sangría (el bloque parece YAML, pero no lo es). Entiende la cabecera, las secciones, los pasos con su identificador, los retos con opciones, retroalimentaciones y reacciones, las variantes `segun` (una variante puede servir a varias opciones: `a, c, d:`) y los comentarios.
+    - **Validador** ([`validar.ts`](../web/src/lib/guion/validar.ts)): comprueba identificadores únicos y crecientes, la lista cerrada de instrucciones y de mecánicas, los cuadros de 140 caracteres (con las variables a su largo máximo), que cada `retro:`, `reaccion:` y `segun reto` apunte a un reto con esas opciones, las marcas y las pausas. Clasifica cada `pedir:` (clic en un ancla, control, botones con rótulo, el reto en curso, A/B, marcar) y avisa del texto libre.
+    - **Comprobación:** `npm run guion` en `web/` (con `-- --avisos` y `-- --anclas`). Las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan sin errores y sin cambios de contenido; las pruebas de `npm test` lo exigen para cada escena.
+    - **Puesta en escena** ([`docs/guion/puesta/`](guion/puesta/README.md)): el guion cuenta los gestos y las acciones en prosa; la puesta los traduce a datos con los mismos identificadores (pose y ojos de Stereo, efectos del escenario, anclas de los pedidos), sin tocar el texto aprobado.
+    - **El prototipo juega M0-E01** desde su `.md` y su puesta, sin copia en TypeScript.
+  - *Falta:*
+    - **22 `pedir:` en texto libre** (arrastrar el lápiz, clasificar las ventanitas, el barrido…): cada uno necesita su ancla o su mecánica en la puesta de su escena.
+    - **Registro de anclas:** `npm run guion -- --anclas` lista 84 anclas en 13 grupos (generador, osciloscopio, fasorscopio…). Cada herramienta tiene que declarar las suyas para que el validador compruebe que existen.
+    - **El motor de retos y variantes** (`reto:`, `retro:`, `reaccion:`, `segun`), y `sonido:` y `esperar:`, que M0-E01 no usa.
 
 ### Antes del módulo 1 jugable
 

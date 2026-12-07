@@ -8,7 +8,7 @@
   import Perilla from './Perilla.svelte';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos } from './stereo';
-  import type { Expresion, Momento } from './guion-m0e01';
+  import type { Expresion, Momento } from './pasos';
   import { dibujarMesa } from './taller';
 
   // La primera mesa, en dos momentos de la historia (selector de revisión):

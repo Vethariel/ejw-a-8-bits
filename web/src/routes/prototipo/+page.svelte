@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { audioTaller } from '#lib/prototipo/audio.ts';
   import Banco from '#lib/prototipo/Banco.svelte';
+  import { cargarEscena } from '#lib/prototipo/escenas.ts';
   import Expresiones from '#lib/prototipo/Expresiones.svelte';
   import Inicio from '#lib/prototipo/Inicio.svelte';
   import Mesa from '#lib/prototipo/Mesa.svelte';
@@ -43,7 +44,12 @@
     {#if pantalla === 'inicio'}
       <Inicio onempezar={() => (pantalla = 'banco')} />
     {:else if pantalla === 'banco'}
-      <Banco onfin={() => ir('mesa-e05')} />
+      <!-- La escena sale de docs/guion/m0/M0-E01.md y su puesta en escena. -->
+      {#await cargarEscena('M0-E01') then pasos}
+        <Banco {pasos} onfin={() => ir('mesa-e05')} />
+      {:catch error}
+        <p class="falla">No se pudo cargar M0-E01: {error.message}</p>
+      {/await}
     {:else if pantalla === 'ojos'}
       <Expresiones />
     {:else}
@@ -60,6 +66,13 @@
 </div>
 
 <style>
+  .falla {
+    position: absolute;
+    inset: 40% 0 auto;
+    text-align: center;
+    color: var(--t-papel);
+    font-size: 20px;
+  }
   .revision {
     position: absolute;
     right: 8px;

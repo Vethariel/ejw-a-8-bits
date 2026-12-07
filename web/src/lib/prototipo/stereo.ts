@@ -7,36 +7,10 @@
  */
 import { Pincel, TALLER as T } from './pixel';
 
-export type Pose =
-  | 'quieto'
-  | 'saludo'
-  | 'senala'
-  | 'senalaIzq'
-  | 'brazos'
-  | 'pecho'
-  | 'rascar'
-  | 'dedo';
-
-/**
- * Expresiones de los ojos. Formas simples de 3 × 3 píxeles (la sorpresa,
- * 4 × 4): lo expresivo está en la forma, la mirada y el ritmo, no en el detalle.
- */
-export type Ojos =
-  | 'normal'
-  | 'brillantes' // orgullo, ilusión: más claros, con un punto de luz
-  | 'estrellas' // la emoción grande: dos destellos que laten, de punto a cruz grande
-  | 'feliz' // ^ ^
-  | 'tierno' // u u, ojos cerrados y contentos
-  | 'risa' // > <, saltan mientras habla
-  | 'sorpresa' // dos anillos
-  | 'duda' // un ojo a medio cerrar
-  | 'entornados' // concentrado, serio o cómplice
-  | 'guino' // uno abierto, uno cerrado
-  | 'triste' // caídos hacia afuera, más tenues
-  | 'apagados'; // bajan de brillo: la foto de la consola anterior (M0-E01)
-
-/** Hacia dónde mira, dentro del visor. */
-export type Mirada = 'frente' | 'izq' | 'der' | 'arriba' | 'abajo' | 'arribaDer' | 'abajoDer' | 'abajoIzq';
+// El catálogo de poses, ojos y miradas vive en la puesta en escena, para
+// que el validador del guion lo comparta (src/lib/guion/puesta.ts).
+export type { Mirada, Ojos, Pose } from '#lib/guion/puesta.ts';
+import type { Mirada, Ojos, Pose } from '#lib/guion/puesta.ts';
 
 const MIRADA: Record<Mirada, [number, number]> = {
   frente: [0, 0],

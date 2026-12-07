@@ -1,0 +1,35 @@
+# Puesta en escena
+
+*Prototipo. Ver [diseno.md](../../diseno.md#los-ojos-de-stereo).*
+
+El guion de cada escena (`../m0/`, `../m1/`) describe en prosa lo que hace Stereo y lo que pasa en el taller, para que el equipo lo lea. La puesta en escena lo traduce a datos que el motor de escenas usa: la pose y los ojos de Stereo, los efectos del escenario y las anclas de lo que se le pide al estudiante. El guion sigue siendo la fuente; aquí solo se agrega cómo se ve, con los mismos identificadores, como hace la carpeta [voz/](../voz/README.md).
+
+Un paso sin línea aquí no cambia nada de la puesta.
+
+## Formato
+
+Un bloque de código con una línea por paso:
+
+```
+M0-E01-31  ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % ojos: estrellas
+```
+
+- **Tramos** separados por `;`. Un tramo que empieza con `N %` ocurre en ese punto del paso: de la voz, si es un diálogo, o de la duración del gesto. Los demás tramos ocurren al empezar el paso.
+- **Claves** separadas por `,`:
+
+| Clave | Valores | Qué hace |
+|---|---|---|
+| `pose` | `quieto`, `saludo`, `senala`, `senalaIzq`, `brazos`, `pecho`, `rascar`, `dedo` | La pose del cuerpo de Stereo |
+| `ojos` | las doce expresiones de [diseno.md](../../diseno.md#los-ojos-de-stereo) | La expresión de los ojos |
+| `mira` | `frente`, `izq`, `der`, `arriba`, `abajo`, `arribaDer`, `abajoDer`, `abajoIzq` | Hacia dónde mira |
+| `mejillas` | `sí`, `no` | Los píxeles rosados |
+| `efecto` | un nombre propio de la escena (`quitar-tela`, `abrir-tapa`) | Un cambio del escenario que el guion cuenta en prosa |
+| `ancla` | un nombre del escenario (`tela`) | Lo que señala el indicador en un `pedir:` de texto libre |
+| `foco` | `ninguno` | Apaga el foco de lo último que se mostró |
+
+- Las líneas `# …` son títulos de sección, solo para leer.
+- `mostrar:`, `anotar:`, `pausa:` y `marca:` no necesitan puesta: el guion ya los dice en forma de datos. Una marca apaga el foco de lo mostrado.
+
+## Comprobación
+
+`npm run guion` (en `web/`) lee cada escena y, si tiene puesta, comprueba que cada identificador exista en la escena y que cada clave y valor sean válidos.

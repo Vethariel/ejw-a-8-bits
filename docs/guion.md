@@ -145,7 +145,7 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 **Corrección técnica (niveles 2 y 3):**
 - [ ] Las fórmulas y los valores coinciden con [modulos.md](modulos.md) y con Lathi.
 
-El evaluador informa al equipo cada punto que no se cumple, con la línea o el elemento concreto. Cuando el número de escenas ya esté fijo, se escribirá un script que haga automáticamente las comprobaciones contables.
+El evaluador informa al equipo cada punto que no se cumple, con la línea o el elemento concreto. Las comprobaciones contables las hace `npm run guion` (en `web/`): identificadores, instrucciones, cuadros de 140 caracteres, referencias entre retos y variantes, marcas y pausas. El evaluador lo corre en cada entrega; una escena con errores no pasa.
 
 ## Referencias
 

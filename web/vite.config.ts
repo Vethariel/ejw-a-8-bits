@@ -16,6 +16,8 @@ export default defineConfig({
       preprocess: [vitePreprocess()],
     }),
   ],
+  // El prototipo lee el guion desde ../docs (src/lib/prototipo/escenas.ts).
+  server: { fs: { allow: ['..'] } },
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',

@@ -1,20 +1,20 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
   import { urlVoz } from '#lib/voz/url.ts';
   import { audioTaller } from './audio';
   import Cuerda from './Cuerda.svelte';
   import Dialogo from './Dialogo.svelte';
-  import { GUION_M0E01 as PASOS, type Momento, type Paso } from './guion-m0e01';
+  import type { Momento, Paso } from './pasos';
   import Lienzo from './Lienzo.svelte';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
   import { dibujarBanco, type EstadoBanco } from './taller';
 
-  // El banco de M0-E01, «La consola muda», guiado por su guion real.
-  let { onfin }: { onfin: () => void } = $props();
+  // El banco de M0-E01, «La consola muda», guiado por su guion real: los
+  // pasos salen de docs/guion/m0/M0-E01.md y de su puesta en escena.
+  let { pasos: PASOS, onfin }: { pasos: Paso[]; onfin: () => void } = $props();
 
-  const TEXTOS = new Map(LINEAS_VOZ.map((l) => [l.id, l.texto]));
+  // svelte-ignore state_referenced_locally
   const INDICES_MARCA = PASOS.flatMap((p, i) => (p.t === 'marca' ? [i] : []));
 
   const inicial = (): EstadoBanco => ({ tela: true, tapa: false, placa: false, foco: null });
@@ -87,6 +87,7 @@
       case 'gesto':
         if (paso.pose) pose = paso.pose;
         mirar(paso.ojos, paso.mira, paso.mejillas);
+        if (silencioso) for (const m of paso.momentos ?? []) mirar(m.ojos, m.mira, m.mejillas);
         break;
       case 'dialogo':
         // Al saltar a una banderita, cada línea pasada deja los ojos como terminó.
@@ -96,12 +97,10 @@
         }
         break;
       case 'accion':
+        // Efectos del escenario del banco (puesta en escena de M0-E01).
         if (paso.que === 'quitar-tela') escena.tela = false;
-        else escena.tapa = true;
+        else if (paso.que === 'abrir-tapa') escena.tapa = true;
         if (!silencioso) audioTaller.clic();
-        break;
-      case 'pedir':
-        if (silencioso) escena.tela = false;
         break;
       case 'mostrar':
         escena.placa = paso.que === 'placa';
@@ -110,6 +109,10 @@
         break;
       case 'anotar':
         anotacion = paso.texto;
+        break;
+      case 'marca':
+        // Al cerrar una sección se apaga el foco de lo mostrado.
+        escena.foco = null;
         break;
     }
   }
@@ -121,12 +124,18 @@
       switch (paso.t) {
         case 'dialogo':
           prepararLinea(paso);
-          decir(paso.id);
+          decir(paso);
           return;
-        case 'gesto':
+        case 'gesto': {
           esperando = false;
-          programar(500, ejecutar);
+          // Un gesto con cambios en el camino dura un poco más, para verlos.
+          const dura = paso.momentos?.length ? 1200 : 500;
+          momentos = [...(paso.momentos ?? [])].sort((a, b) => a.en - b.en);
+          inicioLinea = performance.now();
+          duracionEstimada = dura;
+          programar(dura, ejecutar);
           return;
+        }
         case 'accion':
           programar(400, ejecutar);
           return;
@@ -150,9 +159,10 @@
     esperando = false;
   }
 
-  function decir(id: string) {
+  function decir(paso: Extract<Paso, { t: 'dialogo' }>) {
+    const id = paso.id;
     idDialogo = id;
-    texto = TEXTOS.get(id) ?? '';
+    texto = paso.texto;
     esperando = true;
     inicioLinea = performance.now();
     duracionEstimada = Math.max(1800, texto.length * 62);
