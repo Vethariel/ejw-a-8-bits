@@ -48,6 +48,8 @@ export const CLAVES = {
   efecto: (v: string) => /^[a-z0-9-]+$/.test(v),
   /** Lo que se señala con el indicador en un `pedir:` de texto libre. */
   ancla: (v: string) => /^[a-z0-9_.-]+$/.test(v),
+  /** Qué sonido del taller toca un `sonido:` (tono-referencia, rodilla…). */
+  sonido: (v: string) => /^[a-z0-9-]+$/.test(v),
   /** Quita el foco de luz de lo último que se mostró. */
   foco: (v: string) => v === 'ninguno',
 } as const;

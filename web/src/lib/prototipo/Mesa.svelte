@@ -5,6 +5,7 @@
   import Cuerda from './Cuerda.svelte';
   import Dialogo from './Dialogo.svelte';
   import Lienzo from './Lienzo.svelte';
+  import Parlante from './Parlante.svelte';
   import Perilla from './Perilla.svelte';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos } from './stereo';
@@ -80,7 +81,6 @@
   let vFrecuencia = $state(Math.log(220 / F_MIN) / Math.log(F_MAX / F_MIN));
   let vAmplitud = $state(0.3);
   let vFase = $state(0);
-  let vVolumen = $state(0.7);
   let sonando = $state(false);
 
   const f = $derived(aFrecuencia(vFrecuencia));
@@ -105,9 +105,6 @@
 
   $effect(() => {
     audioTaller.ajustarTono(f, A);
-  });
-  $effect(() => {
-    audioTaller.volumenParlante(vVolumen * vVolumen);
   });
 
   function alternarTono() {
@@ -137,9 +134,7 @@
     avisoPrevio = hay;
   });
 
-  // Barrita del parlante y lucecita del limitador.
-  let nivel = $state(-Infinity);
-  let tope = $state(false);
+  // El generador sabe si su tono sigue sonando: el silencio del parlante lo calla.
   let rafNivel = 0;
 
   // Pantalla de fósforo del osciloscopio: 312 × 180 ampliados ×2.
@@ -189,8 +184,7 @@
 
   onMount(() => {
     const leer = () => {
-      nivel = audioTaller.nivelDb();
-      tope = audioTaller.limitando();
+      sonando = audioTaller.fuente === 'generador';
       rafNivel = requestAnimationFrame(leer);
     };
     rafNivel = requestAnimationFrame(leer);
@@ -200,8 +194,6 @@
     audioTaller.pararTono();
   });
 
-  const SEGMENTOS = 16;
-  const encendidos = $derived(Math.max(0, Math.min(SEGMENTOS, Math.round(((nivel + 48) / 48) * SEGMENTOS))));
 
   let hojaAbierta = $state(false);
 
@@ -288,20 +280,7 @@
   </div>
 
   <div class="parlante">
-    <span class="placa">PARLANTE</span>
-    <div class="cuerpo-parlante">
-      <div class="barrita fosforo" role="meter" aria-label="Nivel del parlante" aria-valuemin={-48} aria-valuemax={0} aria-valuenow={Math.max(-48, Math.round(nivel))}>
-        {#each { length: SEGMENTOS } as _, k (k)}
-          <span class="segmento" class:on={SEGMENTOS - k <= encendidos} class:alto={k < 3}></span>
-        {/each}
-        <span class="db">{Number.isFinite(nivel) && nivel > -60 ? `${numero(nivel)} dB` : '—'}</span>
-      </div>
-      <div class="controles">
-        <Perilla bind:valor={vVolumen} etiqueta="VOLUMEN" lectura="{Math.round(vVolumen * 100)} %" />
-        <span class="tope"><span class="lucecita" class:encendida={tope}></span>TOPE</span>
-        <button type="button" class="boton-laton" onclick={() => audioTaller.alternarSilencio()}>SILENCIO</button>
-      </div>
-    </div>
+    <Parlante />
   </div>
 
   <!-- Objetos de la mesa que hacen de interfaz. -->
@@ -444,53 +423,6 @@
     left: 1244px;
     top: 296px;
     width: 264px;
-  }
-  .cuerpo-parlante {
-    display: flex;
-    gap: 16px;
-    margin-top: 10px;
-  }
-  .barrita {
-    position: relative;
-    display: grid;
-    gap: 3px;
-    width: 52px;
-    padding: 6px;
-  }
-  .segmento {
-    height: 9px;
-    background: #2a2648;
-  }
-  .segmento.on {
-    background: #3ee0d0;
-    box-shadow: 0 0 6px rgb(62 224 208 / 0.6);
-  }
-  .segmento.alto.on {
-    background: #ff8a3d;
-    box-shadow: 0 0 6px rgb(255 138 61 / 0.6);
-  }
-  .db {
-    position: absolute;
-    left: 50%;
-    bottom: -28px;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-size: 14px;
-    font-weight: 700;
-    color: #2a1a10;
-  }
-  .controles {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-  }
-  .tope {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--fuente-pixel);
-    font-size: 9px;
-    color: #2a1a10;
   }
   .hoja {
     position: absolute;

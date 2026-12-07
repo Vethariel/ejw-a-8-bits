@@ -23,12 +23,13 @@ M0-E01-31  ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % 
 | `ojos` | las doce expresiones de [diseno.md](../../diseno.md#los-ojos-de-stereo) | La expresión de los ojos |
 | `mira` | `frente`, `izq`, `der`, `arriba`, `abajo`, `arribaDer`, `abajoDer`, `abajoIzq` | Hacia dónde mira |
 | `mejillas` | `sí`, `no` | Los píxeles rosados |
-| `efecto` | un nombre propio de la escena (`quitar-tela`, `abrir-tapa`) | Un cambio del escenario que el guion cuenta en prosa |
+| `efecto` | un nombre propio de la escena (`quitar-tela`, `abrir-tapa`), o uno del taller: `volumen-minimo` (la perilla del parlante al mínimo), `calibrar` (desde aquí la voz sigue la perilla) | Un cambio que el guion cuenta en prosa |
 | `ancla` | un nombre del escenario (`tela`) | Lo que señala el indicador en un `pedir:` de texto libre |
+| `sonido` | `tono-referencia`, `rodilla` | Qué sonido del taller toca un `sonido:` que el guion describe en prosa |
 | `foco` | `ninguno` | Apaga el foco de lo último que se mostró |
 
 - Las líneas `# …` son títulos de sección, solo para leer.
-- `mostrar:`, `anotar:`, `pausa:` y `marca:` no necesitan puesta: el guion ya los dice en forma de datos. Una marca apaga el foco de lo mostrado.
+- `mostrar:`, `anotar:`, `pausa:`, `marca:` y `esperar:` no necesitan puesta: el guion ya los dice en forma de datos. Tampoco un `pedir:` que nombra su ancla (`clic en parlante.silencio`, `control parlante.volumen`). Una marca apaga el foco de lo mostrado y las anotaciones.
 
 ## Comprobación
 

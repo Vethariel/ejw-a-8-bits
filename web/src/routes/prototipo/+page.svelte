@@ -2,37 +2,43 @@
   import '#lib/prototipo/taller.css';
   import { onMount } from 'svelte';
   import { audioTaller } from '#lib/prototipo/audio.ts';
-  import Banco from '#lib/prototipo/Banco.svelte';
+  import Escena from '#lib/prototipo/Escena.svelte';
   import { cargarEscena } from '#lib/prototipo/escenas.ts';
+  import { ESCENAS } from '#lib/prototipo/escenarios.ts';
   import Expresiones from '#lib/prototipo/Expresiones.svelte';
   import Inicio from '#lib/prototipo/Inicio.svelte';
   import Mesa from '#lib/prototipo/Mesa.svelte';
 
   // Prototipo de la interfaz del taller (diseno.md, pendientes: «Prototipo del
-  // taller steampunk»). Inicio, el banco de M0-E01, la primera mesa y la
-  // hoja de los ojos de Stereo. La barra de revisión de arriba está fuera de la ficción.
-  type Pantalla = 'inicio' | 'banco' | 'mesa-e05' | 'mesa-e11' | 'ojos';
+  // taller steampunk»). Inicio, las escenas del guion en orden (cada una sale
+  // de su .md y su puesta en escena), la primera mesa y la hoja de los ojos de
+  // Stereo. La barra de revisión de arriba está fuera de la ficción.
+  type Pantalla = 'inicio' | 'mesa-e05' | 'mesa-e11' | 'ojos' | (typeof ESCENAS)[number]['id'];
   let pantalla = $state<Pantalla>('inicio');
+
+  const escena = $derived(ESCENAS.find((e) => e.id === pantalla));
+  const siguiente = $derived(escena ? ESCENAS[ESCENAS.indexOf(escena) + 1] : undefined);
 
   async function ir(p: Pantalla) {
     if (p !== 'inicio') await audioTaller.iniciar();
     pantalla = p;
   }
 
-  // Enlace directo para revisar: /prototipo/?pantalla=banco (o mesa-e05, mesa-e11, ojos).
-  // Sin el gesto de «Pulsa para empezar», la voz no suena hasta el primer clic.
-  onMount(() => {
-    const pedida = new URLSearchParams(location.search).get('pantalla');
-    if (pedida === 'banco' || pedida === 'mesa-e05' || pedida === 'mesa-e11' || pedida === 'ojos') pantalla = pedida;
-  });
-
   const OPCIONES: [Pantalla, string][] = [
     ['inicio', 'Inicio'],
-    ['banco', 'Banco · M0-E01'],
+    ...ESCENAS.map((e): [Pantalla, string] => [e.id, e.id]),
     ['mesa-e05', 'Mesa · M0-E05'],
     ['mesa-e11', 'Mesa · M0-E11'],
     ['ojos', 'Ojos de Stereo'],
   ];
+
+  // Enlace directo para revisar: /prototipo/?pantalla=M0-E02 (o mesa-e05, mesa-e11, ojos).
+  // Sin el gesto de «Pulsa para empezar», la voz no suena hasta el primer clic.
+  onMount(() => {
+    const pedida = new URLSearchParams(location.search).get('pantalla');
+    const opcion = OPCIONES.find(([id]) => id === pedida || (pedida === 'banco' && id === 'M0-E01'));
+    if (opcion) pantalla = opcion[0];
+  });
 </script>
 
 <svelte:head>
@@ -42,13 +48,13 @@
 <div class="taller">
   {#key pantalla}
     {#if pantalla === 'inicio'}
-      <Inicio onempezar={() => (pantalla = 'banco')} />
-    {:else if pantalla === 'banco'}
-      <!-- La escena sale de docs/guion/m0/M0-E01.md y su puesta en escena. -->
-      {#await cargarEscena('M0-E01') then pasos}
-        <Banco {pasos} onfin={() => ir('mesa-e05')} />
+      <Inicio onempezar={() => (pantalla = ESCENAS[0].id)} />
+    {:else if escena}
+      <!-- La escena sale de docs/guion/<módulo>/<escena>.md y su puesta en escena. -->
+      {#await cargarEscena(escena.id) then pasos}
+        <Escena {pasos} escenario={escena.escenario} id={escena.id} {siguiente} onfin={() => ir(siguiente?.id ?? 'mesa-e05')} />
       {:catch error}
-        <p class="falla">No se pudo cargar M0-E01: {error.message}</p>
+        <p class="falla">No se pudo cargar {escena.id}: {error.message}</p>
       {/await}
     {:else if pantalla === 'ojos'}
       <Expresiones />

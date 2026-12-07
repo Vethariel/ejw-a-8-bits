@@ -307,3 +307,33 @@ export function dibujarMesa(p: Pincel): void {
   p.caja(308, 32, 72, 36, T.latonOscuro, T.laton);
   p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
 }
+
+/**
+ * Junto al televisor de pruebas (M0-E02): el televisor grande, con su pantalla
+ * apagada y, a la derecha, el hueco del panel del parlante (lo pone el HTML).
+ * Panel en píxeles 186–286 × 44–158 (×4 en el escenario).
+ */
+export function dibujarTelevisorCerca(p: Pincel): void {
+  pared(p);
+  tuberia(p);
+  engranajes(p, 18, 36);
+  clavosCuerda(p);
+  piso(p);
+  // Mueble del televisor.
+  p.caja(52, 162, 252, 10, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(62, 172, 10, 8, T.maderaOscura);
+  p.rect(284, 172, 10, 8, T.maderaOscura);
+  // Caja del televisor.
+  p.caja(40, 34, 264, 130, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(44, 38, 256, 122, '#5e3820', T.madera);
+  // Pantalla apagada, con su brillo.
+  p.rect(50, 44, 130, 108, T.contorno);
+  p.rect(52, 46, 126, 104, T.vidrio);
+  p.linea(58, 58, 74, 50, T.vidrioBrillo);
+  p.linea(58, 64, 86, 50, T.vidrioBrillo);
+  p.linea(60, 70, 66, 67, T.vidrioBrillo);
+  // Rejilla del parlante, bajo la pantalla del panel.
+  p.caja(184, 42, 112, 118, T.latonOscuro, T.laton);
+  // Patas y un cable que baja.
+  p.linea(296, 150, 316, 186, T.contorno);
+}

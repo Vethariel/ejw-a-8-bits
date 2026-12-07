@@ -27,7 +27,7 @@ describe('M0-E01 desde el guion y su puesta', () => {
   });
 
   it('pide la tela y aplica los efectos en orden', () => {
-    const ids = pasos.map((p) => `${p.t}:${'que' in p ? p.que : ''}`);
+    const ids = pasos.map((p) => `${p.t}:${'que' in p ? p.que : 'ancla' in p ? p.ancla : ''}`);
     const pedir = ids.indexOf('pedir:tela');
     expect(pedir).toBeGreaterThan(-1);
     expect(ids.indexOf('accion:quitar-tela')).toBeGreaterThan(pedir);

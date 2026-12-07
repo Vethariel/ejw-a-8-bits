@@ -15,7 +15,23 @@
 /** Volumen inicial medio bajo de la voz, antes de calibrar. Provisional: diseno.md, pendientes. */
 export const VOLUMEN_INICIAL_DB = -12;
 
+/** Rango de la perilla del parlante: del mínimo (un susurro) al máximo. */
+export const PERILLA_MIN_DB = -40;
+
+/**
+ * Tras calibrar, la voz sigue la perilla con este ajuste: la voz está
+ * normalizada a −24,5 dB RMS y el tono de referencia ronda los −13,5 dB RMS,
+ * así que sin ajuste sonaría unos 11 dB más baja que el tono. Provisional.
+ */
+export const AJUSTE_VOZ_DB = 11;
+
+/** Tono de referencia (M0-E02): siempre igual, para medir con calma. */
+export const TONO_REFERENCIA = { f: 1000, a: 0.3 };
+
 const db = (v: number) => Math.pow(10, v / 20);
+
+/** Ganancia del parlante para una posición de la perilla (0 a 1). */
+export const gananciaPerilla = (v: number) => db(PERILLA_MIN_DB * (1 - v));
 
 function limitador(ctx: AudioContext): DynamicsCompressorNode {
   return new DynamicsCompressorNode(ctx, { threshold: -6, knee: 0, ratio: 20, attack: 0.002, release: 0.1 });
@@ -34,6 +50,12 @@ class AudioTaller {
   private muestras = new Float32Array(2048);
   silencio = false;
   vozActiva = true;
+  /** Posición de la perilla del parlante, de 0 a 1; se conserva entre pantallas. */
+  perilla = 0.6;
+  /** Si el estudiante ya calibró el parlante (M0-E02): la voz sigue la perilla. */
+  calibrado = false;
+  /** Qué suena ahora por el televisor, si algo. */
+  fuente: 'generador' | 'referencia' | null = null;
 
   /** Se llama en el gesto de «Pulsa para empezar». */
   async iniciar(): Promise<void> {
@@ -43,12 +65,12 @@ class AudioTaller {
       this.general = new GainNode(ctx, { gain: 1 });
       this.general.connect(ctx.destination);
 
-      this.tvVolumen = new GainNode(ctx, { gain: 0.5 });
+      this.tvVolumen = new GainNode(ctx, { gain: gananciaPerilla(this.perilla) });
       this.tvLimitador = limitador(ctx);
       this.tvAnalizador = new AnalyserNode(ctx, { fftSize: 2048 });
       this.tvVolumen.connect(this.tvLimitador).connect(this.tvAnalizador).connect(this.general);
 
-      this.stereoVolumen = new GainNode(ctx, { gain: db(VOLUMEN_INICIAL_DB) });
+      this.stereoVolumen = new GainNode(ctx, { gain: this.gananciaVoz() });
       this.stereoVolumen.connect(limitador(ctx)).connect(this.general);
 
       this.interfazVolumen = new GainNode(ctx, { gain: db(-20) });
@@ -131,6 +153,7 @@ class AudioTaller {
     osc.connect(g).connect(this.tvVolumen);
     osc.start();
     this.tono = { osc, g };
+    this.fuente = 'generador';
   }
 
   ajustarTono(f: number, a: number): void {
@@ -146,10 +169,64 @@ class AudioTaller {
     g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.03);
     osc.stop(this.ctx.currentTime + 0.2);
     this.tono = null;
+    this.fuente = null;
   }
 
-  volumenParlante(v: number): void {
-    if (this.ctx) this.tvVolumen.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
+  /** Mueve la perilla del parlante (0 a 1). Tras calibrar, la voz la sigue. */
+  fijarPerilla(v: number): void {
+    this.perilla = Math.min(1, Math.max(0, v));
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.tvVolumen.gain.setTargetAtTime(gananciaPerilla(this.perilla), t, 0.03);
+    if (this.calibrado) this.stereoVolumen.gain.setTargetAtTime(this.gananciaVoz(), t, 0.03);
+  }
+
+  private gananciaVoz(): number {
+    return this.calibrado ? Math.min(1, gananciaPerilla(this.perilla) * db(AJUSTE_VOZ_DB)) : db(VOLUMEN_INICIAL_DB);
+  }
+
+  /** El estudiante confirmó su volumen (M0-E02-22): desde aquí, todo sale a su volumen. */
+  calibrar(): void {
+    this.calibrado = true;
+    if (this.ctx) this.stereoVolumen.gain.setTargetAtTime(this.gananciaVoz(), this.ctx.currentTime, 0.05);
+  }
+
+  /** El tono de referencia, por el televisor. Si ya suena, no hace nada. */
+  tonoReferencia(): void {
+    if (this.fuente === 'referencia') return;
+    this.pararTono();
+    this.tocarTono(TONO_REFERENCIA.f, TONO_REFERENCIA.a);
+    this.fuente = 'referencia';
+  }
+
+  /** El botón de silencio del parlante: calla al instante lo que suena por el televisor. */
+  callarParlante(): void {
+    this.pararTono();
+  }
+
+  /** El chirrido de la rodilla de Stereo: por su salida, no mueve el medidor (M0-E02). */
+  rodilla(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = new OscillatorNode(ctx, { type: 'sawtooth', frequency: 1500 });
+    osc.frequency.setValueAtTime(1500, t);
+    osc.frequency.linearRampToValueAtTime(2300, t + 0.12);
+    osc.frequency.linearRampToValueAtTime(1700, t + 0.3);
+    const vibrato = new OscillatorNode(ctx, { frequency: 38 });
+    const prof = new GainNode(ctx, { gain: 90 });
+    vibrato.connect(prof).connect(osc.frequency);
+    const filtro = new BiquadFilterNode(ctx, { type: 'bandpass', frequency: 2000, Q: 6 });
+    const g = new GainNode(ctx, { gain: 0 });
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.5, t + 0.02);
+    g.gain.setValueAtTime(0.5, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+    osc.connect(filtro).connect(g).connect(this.stereoVolumen);
+    osc.start(t);
+    vibrato.start(t);
+    osc.stop(t + 0.4);
+    vibrato.stop(t + 0.4);
   }
 
   /** Nivel de lo que sale por el parlante, en dBFS (valor RMS). */

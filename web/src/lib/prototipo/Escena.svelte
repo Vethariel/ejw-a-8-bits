@@ -1,24 +1,41 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import { urlVoz } from '#lib/voz/url.ts';
   import { audioTaller } from './audio';
   import Cuerda from './Cuerda.svelte';
   import Dialogo from './Dialogo.svelte';
-  import type { Momento, Paso } from './pasos';
+  import type { Escenario, Rect } from './escenario';
   import Lienzo from './Lienzo.svelte';
+  import type { Momento, Paso } from './pasos';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
-  import { dibujarBanco, type EstadoBanco } from './taller';
 
-  // El banco de M0-E01, «La consola muda», guiado por su guion real: los
-  // pasos salen de docs/guion/m0/M0-E01.md y de su puesta en escena.
-  let { pasos: PASOS, onfin }: { pasos: Paso[]; onfin: () => void } = $props();
+  // Motor de escenas del prototipo: corre los pasos de una escena del guion
+  // (docs/guion/<módulo>/<escena>.md con su puesta en escena) sobre un
+  // escenario del taller. Lo propio de cada lugar lo pone el escenario.
+  let {
+    pasos: PASOS,
+    escenario,
+    id,
+    siguiente,
+    onfin,
+  }: {
+    pasos: Paso[];
+    escenario: Escenario;
+    id: string;
+    /** La escena que sigue, para el cartel final. */
+    siguiente?: { id: string; titulo: string };
+    onfin: () => void;
+  } = $props();
 
   // svelte-ignore state_referenced_locally
   const INDICES_MARCA = PASOS.flatMap((p, i) => (p.t === 'marca' ? [i] : []));
 
-  const inicial = (): EstadoBanco => ({ tela: true, tapa: false, placa: false, foco: null });
-  let escena = $state(inicial());
+  // svelte-ignore state_referenced_locally
+  let estado = $state(escenario.estadoInicial());
+  let raiz: HTMLDivElement;
+
+  // ── Stereo ────────────────────────────────────────────────────────────
   let pose = $state<Pose>('quieto');
   let ojos = $state<Ojos>('normal');
   let mirada = $state<Mirada>('frente');
@@ -35,16 +52,17 @@
     if (mej !== undefined) mejillas = mej;
   }
 
-  // Cambios pendientes dentro de la línea actual, según su avance.
+  // Cambios pendientes dentro de la línea o el gesto actual, según su avance.
   let momentos: Momento[] = [];
   let lineaActual: Extract<Paso, { t: 'dialogo' }> | null = null;
   const prepararLinea = (l: Extract<Paso, { t: 'dialogo' }>) => {
     lineaActual = l;
+    if (l.pose) pose = l.pose;
     mirar(l.ojos, l.mira);
     momentos = [...(l.momentos ?? [])].sort((a, b) => a.en - b.en);
   };
   let inicioLinea = 0;
-  let duracionEstimada = 0;
+  let duracionEstimada = 1;
   let progresoCongelado = 0;
   function terminarLinea() {
     hablando = false;
@@ -58,14 +76,16 @@
     return Math.min(1, (ahora - inicioLinea) / duracionEstimada);
   }
 
+  // ── Estado del guion ─────────────────────────────────────────────────
   let i = 0;
   let idDialogo = $state('');
   let texto = $state('');
   let esperando = $state(false);
+  let botones = $state<string[]>([]);
   let hablando = $state(false);
   let pausado = $state(false);
-  let pidiendo = $state(false);
-  let anotacion = $state<string | null>(null);
+  let pidiendo = $state<Extract<Paso, { t: 'pedir' }> | null>(null);
+  let anotaciones = $state<{ ancla: string; texto: string }[]>([]);
   let seccion = $state(0);
   let visitadas = $state(new Set<number>([0]));
   let terminado = $state(false);
@@ -82,6 +102,14 @@
     temporizador = null;
   }
 
+  /** Efectos que valen en cualquier lugar del taller. */
+  function efectoDelTaller(nombre: string): boolean {
+    if (nombre === 'volumen-minimo') audioTaller.fijarPerilla(0);
+    else if (nombre === 'calibrar') audioTaller.calibrar();
+    else return false;
+    return true;
+  }
+
   function aplicar(paso: Paso, silencioso = false) {
     switch (paso.t) {
       case 'gesto':
@@ -92,27 +120,25 @@
       case 'dialogo':
         // Al saltar a una banderita, cada línea pasada deja los ojos como terminó.
         if (silencioso) {
+          if (paso.pose) pose = paso.pose;
           mirar(paso.ojos, paso.mira);
           for (const m of paso.momentos ?? []) mirar(m.ojos, m.mira, m.mejillas);
         }
         break;
       case 'accion':
-        // Efectos del escenario del banco (puesta en escena de M0-E01).
-        if (paso.que === 'quitar-tela') escena.tela = false;
-        else if (paso.que === 'abrir-tapa') escena.tapa = true;
+        if (!efectoDelTaller(paso.que)) escenario.efecto?.(paso.que, estado);
         if (!silencioso) audioTaller.clic();
         break;
       case 'mostrar':
-        escena.placa = paso.que === 'placa';
-        escena.foco = paso.que === 'tablero' || paso.que === 'foto' ? paso.que : null;
-        if (paso.que !== 'placa') anotacion = null;
+        escenario.mostrar?.(paso.que, estado);
+        anotaciones = [];
         break;
       case 'anotar':
-        anotacion = paso.texto;
+        anotaciones = [...anotaciones, { ancla: paso.ancla, texto: paso.texto }];
         break;
       case 'marca':
-        // Al cerrar una sección se apaga el foco de lo mostrado.
-        escena.foco = null;
+        escenario.marca?.(estado);
+        anotaciones = [];
         break;
     }
   }
@@ -141,8 +167,18 @@
           return;
         case 'pedir':
           esperando = false;
-          pidiendo = true;
+          pidiendo = paso;
           return;
+        case 'esperar':
+          if (paso.rotulos.length) {
+            esperando = false;
+            botones = paso.rotulos;
+          } else esperando = true;
+          return;
+        case 'sonido':
+          if (paso.nombre === 'tono-referencia') audioTaller.tonoReferencia();
+          else if (paso.nombre === 'rodilla') audioTaller.rodilla();
+          break;
         case 'pausa':
           esperando = false;
           programar(paso.s * 1000, ejecutar);
@@ -160,28 +196,29 @@
   }
 
   function decir(paso: Extract<Paso, { t: 'dialogo' }>) {
-    const id = paso.id;
-    idDialogo = id;
+    idDialogo = paso.id;
     texto = paso.texto;
     esperando = true;
     inicioLinea = performance.now();
     duracionEstimada = Math.max(1800, texto.length * 62);
-    // Si el paso siguiente pide una acción, el indicador sale con la frase
-    // que la pide («Anda, destápalo tú»), como en Ponder.
-    if (PASOS[i]?.t === 'pedir') {
+    // Si el paso siguiente pide algo, el indicador sale con la frase que lo
+    // pide («Anda, destápalo tú»), como en Ponder. Un «esperar» sin botones
+    // es lo mismo que esperar el clic del cuadro.
+    const sigue = PASOS[i];
+    if (sigue?.t === 'pedir') {
       i++;
       esperando = false;
-      pidiendo = true;
-    }
+      pidiendo = sigue;
+    } else if (sigue?.t === 'esperar' && !sigue.rotulos.length) i++;
     hablando = false;
     if (voz) {
       hablando = true;
-      audioTaller.hablar(urlVoz(id), terminarLinea);
+      audioTaller.hablar(urlVoz(paso.id), terminarLinea);
     }
   }
 
   function avanzar() {
-    if (pausado || pidiendo || terminado || !esperando) return;
+    if (pausado || pidiendo || botones.length || terminado || !esperando) return;
     audioTaller.callar();
     hablando = false;
     esperando = false;
@@ -190,9 +227,17 @@
     ejecutar();
   }
 
-  function destapar() {
-    if (!pidiendo || pausado) return;
-    pidiendo = false;
+  /** Un instrumento o un ancla del lienzo avisa qué tocó el estudiante. */
+  function accion(ancla: string) {
+    if (!pidiendo || pausado || pidiendo.ancla !== ancla) return;
+    pidiendo = null;
+    ejecutar();
+  }
+
+  function pulsarBoton() {
+    if (pausado) return;
+    botones = [];
+    audioTaller.clic(true);
     ejecutar();
   }
 
@@ -228,14 +273,15 @@
     cancelar();
     audioTaller.callar();
     audioTaller.clic(true);
-    escena = inicial();
+    estado = escenario.estadoInicial();
     pose = 'quieto';
     ojos = 'normal';
     mirada = 'frente';
     momentos = [];
     mejillas = false;
-    anotacion = null;
-    pidiendo = false;
+    anotaciones = [];
+    pidiendo = null;
+    botones = [];
     pausado = false;
     terminado = false;
     hablando = false;
@@ -259,7 +305,8 @@
 
   function teclado(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target instanceof HTMLElement && e.target.closest('[role="slider"]')) return;
+    // Una perilla con el foco se queda con las flechas; Intro y Espacio siguen siendo de la escena.
+    if (e.target instanceof HTMLElement && e.target.closest('[role="slider"]') && e.key.startsWith('Arrow')) return;
     switch (e.key) {
       case 'Enter':
         if (e.target instanceof HTMLButtonElement && !e.target.closest('.dialogo')) return;
@@ -295,6 +342,29 @@
     audioTaller.callar();
   });
 
+  // ── Anclas: las del lienzo vienen del escenario; las del HTML, de data-ancla ──
+  function rectDe(ancla: string): Rect | null {
+    const fija = escenario.anclas?.[ancla];
+    if (fija) return fija;
+    const el = raiz?.querySelector<HTMLElement>(`[data-ancla="${ancla}"]`);
+    if (!el) return null;
+    const r = raiz.getBoundingClientRect();
+    const e = el.getBoundingClientRect();
+    const escala = r.width / 1600;
+    const lado = el.dataset.lado as Rect['lado'];
+    return { x: (e.left - r.left) / escala, y: (e.top - r.top) / escala, w: e.width / escala, h: e.height / escala, lado };
+  }
+  let rectPedido = $state<Rect | null>(null);
+  let rectsAnotacion = $state<(Rect | null)[]>([]);
+  $effect(() => {
+    const p = pidiendo;
+    const a = anotaciones;
+    void tick().then(() => {
+      rectPedido = p ? rectDe(p.ancla) : null;
+      rectsAnotacion = a.map((x) => rectDe(x.ancla));
+    });
+  });
+
   function dibujar(p: Pincel, t: number) {
     if (momentos.length && !pausado) {
       const avance = progresoLinea(t);
@@ -303,27 +373,22 @@
         mirar(m.ojos, m.mira, m.mejillas);
       }
     }
-    dibujarBanco(p, escena);
-    dibujarStereo(p, 100, 117, { pose, ojos, mirada, cambio, mejillas, hablando: hablando && !pausado, t: pausado ? 0 : t });
+    escenario.dibujar(p, t, estado);
+    dibujarStereo(p, escenario.stereo.x, escenario.stereo.y, { pose, ojos, mirada, cambio, mejillas, hablando: hablando && !pausado, t: pausado ? 0 : t });
   }
 
-  // Lo que se identifica en pausa (Ponder: pausar e identificar).
-  const COSAS = [
-    { nombre: 'Stereo, el robot del taller', x: 400, y: 468, w: 170, h: 252 },
-    { nombre: 'El televisor de pruebas y su parlante', x: 64, y: 264, w: 320, h: 224 },
-    { nombre: 'La nota de la fábrica', x: 672, y: 128, w: 160, h: 184 },
-    { nombre: 'Una foto descolorida de la consola anterior', x: 864, y: 152, w: 152, h: 128 },
-    { nombre: 'La EJW-8, la consola nueva', x: 944, y: 424, w: 240, h: 88 },
-    { nombre: 'El osciloscopio y el analizador, apagados', x: 1224, y: 400, w: 288, h: 112 },
-    { nombre: 'El cable del suelo (cuidado: ya hizo tropezar a Stereo)', x: 240, y: 700, w: 340, h: 70 },
-  ];
   let senalada = $state<string | null>(null);
+  const Instrumentos = $derived(escenario.instrumentos);
 </script>
 
 <svelte:window onkeydown={teclado} />
 
-<div class="banco" class:pausado>
+<div class="escena" class:pausado bind:this={raiz}>
   <Lienzo {dibujar} />
+
+  {#if Instrumentos}
+    <Instrumentos onaccion={accion} />
+  {/if}
 
   <Cuerda
     marcas={INDICES_MARCA.map((idx, k) => ({ nombre: (PASOS[idx] as { nombre: string }).nombre, pasada: visitadas.has(k) }))}
@@ -331,22 +396,49 @@
     onir={irA}
   />
 
-  {#if pidiendo}
-    <button type="button" class="tela" onclick={destapar} aria-label="Destapar la consola">
-      <span class="indicador" aria-hidden="true">▼</span>
-      <span class="papelito pista">Clic en la tela</span>
-    </button>
-  {/if}
+  {#each anotaciones as a, k (a.ancla + a.texto)}
+    {@const r = rectsAnotacion[k]}
+    {#if r}
+      {@const lado = r.lado ?? 'arriba'}
+      {#if lado === 'izq' || lado === 'der'}
+        {@const y = r.y + r.h / 2}
+        <span class="anotacion-linea horizontal" style:left="{lado === 'izq' ? r.x - 56 : r.x + r.w}px" style:top="{y - 2}px"></span>
+        <span class="papelito anotacion {lado}" style:left="{lado === 'izq' ? r.x - 56 : r.x + r.w + 56}px" style:top="{y}px">{a.texto}</span>
+      {:else}
+        {@const abajo = lado === 'abajo'}
+        <span class="anotacion-linea" style:left="{r.x + r.w / 2 - 2}px" style:top="{abajo ? r.y + r.h : r.y - 56}px"></span>
+        <span class="papelito anotacion" style:left="{r.x + r.w / 2}px" style:top="{abajo ? r.y + r.h + 56 : r.y - 56}px" class:abajo>{a.texto}</span>
+      {/if}
+    {/if}
+  {/each}
 
-  {#if anotacion}
-    <div class="anotacion">
-      <span class="linea"></span>
-      <span class="papelito rotulo">{anotacion}</span>
-    </div>
+  {#if pidiendo && rectPedido}
+    {@const r = rectPedido}
+    {#if escenario.anclas?.[pidiendo.ancla]}
+      <button
+        type="button"
+        class="ancla-lienzo"
+        style:left="{r.x}px"
+        style:top="{r.y}px"
+        style:width="{r.w}px"
+        style:height="{r.h}px"
+        onclick={() => pidiendo && accion(pidiendo.ancla)}
+        aria-label={pidiendo.pista ?? pidiendo.ancla}
+      ></button>
+    {/if}
+    {#if escenario.anclas?.[pidiendo.ancla]}
+      <span class="indicador" style:left="{r.x + r.w / 2}px" style:top="{r.y - 44}px" aria-hidden="true">▼</span>
+    {:else}
+      <!-- Un control del HTML se resalta en su sitio: una flecha taparía a sus vecinos. -->
+      <span class="resalte" style:left="{r.x - 6}px" style:top="{r.y - 6}px" style:width="{r.w + 12}px" style:height="{r.h + 12}px" aria-hidden="true"></span>
+    {/if}
+    {#if pidiendo.pista}
+      <span class="papelito pista" style:left="{r.x + r.w / 2}px" style:top="{r.y - 92}px">{pidiendo.pista}</span>
+    {/if}
   {/if}
 
   {#if pausado}
-    {#each COSAS as c (c.nombre)}
+    {#each escenario.cosas as c (c.nombre)}
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
         class="cosa"
@@ -370,82 +462,119 @@
     {hablando}
     {pausado}
     {voz}
+    {botones}
+    onboton={pulsarBoton}
     onavanzar={avanzar}
     onvoz={alternarVoz}
   />
 
   {#if terminado}
     <div class="fin papel-laton escalon">
-      <p>Fin de M0-E01. Sigue en M0-E02, «El parlante de pruebas».</p>
-      <button type="button" class="boton-laton" onclick={onfin}>Ver la primera mesa</button>
+      {#if siguiente}
+        <p>Fin de {id}. Sigue en {siguiente.id}, «{siguiente.titulo}».</p>
+        <button type="button" class="boton-laton" onclick={onfin}>Seguir</button>
+      {:else}
+        <p>Fin de {id}.</p>
+        <button type="button" class="boton-laton" onclick={onfin}>Ver la primera mesa</button>
+      {/if}
     </div>
   {/if}
 </div>
 
 <style>
-  .banco {
+  .escena {
     position: absolute;
     inset: 0;
   }
   .pausado :global(canvas) {
     filter: saturate(0.55) brightness(0.9);
   }
-  .tela {
+  .ancla-lienzo {
     position: absolute;
-    left: 944px;
-    top: 424px;
-    width: 240px;
-    height: 88px;
-    border: 0;
     background: none;
     cursor: pointer;
   }
   .indicador {
     position: absolute;
-    left: 50%;
-    top: -64px;
     transform: translateX(-50%);
     font-size: 36px;
+    line-height: 1;
     color: var(--t-ambar-claro);
     text-shadow:
       3px 3px 0 #2a1a10,
       0 0 12px var(--t-ambar);
+    pointer-events: none;
     animation: rebote 0.8s steps(2) infinite;
+    z-index: 4;
+  }
+  .resalte {
+    position: absolute;
+    border: 4px solid var(--t-ambar-claro);
+    box-shadow:
+      0 0 0 2px #2a1a10,
+      0 0 16px var(--t-ambar);
+    pointer-events: none;
+    animation: latido 0.8s steps(2) infinite;
+    z-index: 4;
+  }
+  @keyframes latido {
+    50% {
+      border-color: var(--t-ambar);
+      box-shadow:
+        0 0 0 2px #2a1a10,
+        0 0 4px var(--t-ambar);
+    }
   }
   .pista {
     position: absolute;
-    left: 50%;
-    top: -112px;
     transform: translateX(-50%) rotate(-2deg);
     padding: 4px 10px;
     font-size: 16px;
     white-space: nowrap;
+    pointer-events: none;
+    z-index: 4;
   }
   @keyframes rebote {
     50% {
       transform: translate(-50%, 8px);
     }
   }
-  .anotacion .linea {
+  .anotacion-linea {
     position: absolute;
-    left: 1302px;
-    top: 306px;
     width: 4px;
-    height: 104px;
+    height: 56px;
     background: var(--t-ambar-claro);
     box-shadow: 0 0 0 2px #2a1a10;
+    pointer-events: none;
+    z-index: 3;
   }
-  .anotacion .rotulo {
+  .anotacion {
     position: absolute;
-    left: 1220px;
-    top: 410px;
+    transform: translate(-50%, -100%);
     padding: 4px 12px;
     font-size: 18px;
     font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .anotacion.abajo {
+    transform: translateX(-50%);
+  }
+  .anotacion-linea.horizontal {
+    width: 56px;
+    height: 4px;
+  }
+  .anotacion.izq {
+    transform: translate(-100%, -50%);
+  }
+  .anotacion.der {
+    transform: translate(0, -50%);
   }
   .cosa {
     position: absolute;
     cursor: help;
+    z-index: 5;
   }
   .cosa:hover {
     outline: 4px dashed var(--t-ambar-claro);
@@ -456,6 +585,7 @@
     left: 50%;
     top: 150px;
     transform: translateX(-50%);
+    z-index: 6;
   }
   .identifica {
     position: absolute;
@@ -465,6 +595,7 @@
     padding: 6px 14px;
     font-size: 20px;
     font-weight: 700;
+    z-index: 6;
   }
   .fin {
     position: absolute;
@@ -474,6 +605,7 @@
     padding: 36px 40px 32px;
     text-align: center;
     font-size: 22px;
+    z-index: 7;
   }
   .fin p {
     margin: 0 0 20px;

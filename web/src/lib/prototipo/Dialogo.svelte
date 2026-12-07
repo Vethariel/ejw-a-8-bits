@@ -9,6 +9,8 @@
     pausado,
     voz,
     sinVoz = false,
+    botones = [],
+    onboton,
     onavanzar,
     onvoz,
     x = 600,
@@ -21,6 +23,9 @@
     pausado: boolean;
     voz: boolean;
     sinVoz?: boolean;
+    /** Botones de un `esperar:` con rótulo («listo»). */
+    botones?: string[];
+    onboton?: (rotulo: string) => void;
     onavanzar: () => void;
     onvoz: () => void;
     x?: number;
@@ -41,6 +46,9 @@
       {:else if hablando}
         <span class="estado">habla…</span>
       {/if}
+      {#each botones as b (b)}
+        <button type="button" class="boton-laton respuesta" onclick={() => onboton?.(b)} disabled={pausado}>{b.charAt(0).toUpperCase() + b.slice(1)}</button>
+      {/each}
       <button type="button" class="voz" onclick={onvoz} aria-pressed={voz} disabled={sinVoz} title={sinVoz ? 'Esta escena todavía no tiene voz generada' : 'Voz de Stereo'}>
         {sinVoz ? 'Sin voz' : voz ? 'Voz: sí' : 'Voz: no'}
       </button>
@@ -79,6 +87,9 @@
   .estado {
     margin-right: auto;
     opacity: 0.7;
+  }
+  .respuesta {
+    font-size: 11px;
   }
   .voz {
     border: 0;

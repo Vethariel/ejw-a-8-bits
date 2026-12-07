@@ -6,6 +6,7 @@
  * aprobada tal cual, sin copiarla.
  */
 import { leerEscena } from '#lib/guion/lector.ts';
+import { clasificarPedido } from '#lib/guion/validar.ts';
 import { leerPuesta, type Directiva, type Mirada, type Ojos, type Pose, type PuestaPaso } from '#lib/guion/puesta.ts';
 
 /** Un cambio de los ojos en un punto del paso (en: fracción de 0 a 1). */
@@ -24,9 +25,13 @@ export interface Expresion {
 }
 
 export type Paso =
-  | ({ id: string; t: 'dialogo'; texto: string } & Expresion)
+  | ({ id: string; t: 'dialogo'; texto: string; pose?: Pose } & Expresion)
   | ({ id: string; t: 'gesto'; pose?: Pose; mejillas?: boolean } & Expresion)
-  | { id: string; t: 'pedir'; que: string }
+  /** Espera a que el estudiante toque un ancla (clic) o mueva un control. */
+  | { id: string; t: 'pedir'; modo: 'clic' | 'control'; ancla: string; pista?: string }
+  /** Espera un clic para seguir, o uno de los botones con rótulo («listo»). */
+  | { id: string; t: 'esperar'; rotulos: string[] }
+  | { id: string; t: 'sonido'; nombre: string }
   | { id: string; t: 'accion'; que: string }
   | { id: string; t: 'mostrar'; que: string }
   | { id: string; t: 'anotar'; ancla: string; texto: string }
@@ -66,7 +71,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
     switch (p.tipo) {
       case 'dialogo':
         // Las variantes («segun …») llegan con el motor de retos.
-        if (p.citado) pasos.push({ id: p.id, t: 'dialogo', texto: p.valor, ...expresion });
+        if (p.citado) pasos.push({ id: p.id, t: 'dialogo', texto: p.valor, pose: cuerpo.pose, ...expresion });
         break;
       case 'gesto':
         pasos.push({ id: p.id, t: 'gesto', ...cuerpo });
@@ -74,8 +79,22 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
       case 'accion':
         if (tieneCuerpo) pasos.push({ id: p.id, t: 'gesto', ...cuerpo });
         break;
-      case 'pedir':
-        if (inicio.ancla) pasos.push({ id: p.id, t: 'pedir', que: inicio.ancla });
+      case 'pedir': {
+        // La puesta manda: da el ancla de un pedido de texto libre.
+        if (inicio.ancla) {
+          const pista = p.valor.charAt(0).toUpperCase() + p.valor.slice(1);
+          pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: inicio.ancla, pista });
+          break;
+        }
+        for (const pedido of clasificarPedido(p.valor))
+          if (pedido.tipo === 'clic' || pedido.tipo === 'control') pasos.push({ id: p.id, t: 'pedir', modo: pedido.tipo, ancla: pedido.ancla });
+        break;
+      }
+      case 'esperar':
+        pasos.push({ id: p.id, t: 'esperar', rotulos: [...p.valor.matchAll(/«([^»]+)»/g)].map((m) => m[1]) });
+        break;
+      case 'sonido':
+        if (inicio.sonido) pasos.push({ id: p.id, t: 'sonido', nombre: inicio.sonido });
         break;
       case 'mostrar':
         pasos.push({ id: p.id, t: 'mostrar', que: p.valor });

@@ -229,6 +229,11 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - **La pantalla:** el título, «Pulsa para empezar», una línea que avisa que el taller tiene sonido y el interruptor de la voz.
     - **El volumen inicial:** se fija oyendo la voz ya filtrada y normalizada (−24,5 dB RMS) en un portátil y con audífonos. Se elige el nivel más bajo que todavía se entiende en un cuarto silencioso.
     - **La voz durante la calibración:** se queda en el volumen inicial hasta que el estudiante confirma la calibración. Desde entonces sigue la perilla del parlante, de modo que la voz nunca se apaga por tener la perilla al mínimo.
+  - *En el prototipo (provisional, en [`audio.ts`](../web/src/lib/prototipo/audio.ts)):*
+    - **Voz antes de calibrar:** −12 dB.
+    - **Perilla del parlante:** de −40 dB (el mínimo, un susurro) a 0 dB. En M0-E02 arranca al mínimo y se conserva entre mesas.
+    - **Tono de referencia:** 1 kHz, amplitud 0,3.
+    - **Voz tras calibrar** (al pulsar «listo» en M0-E02-22): sigue la perilla con +11 dB, porque la voz está normalizada a −24,5 dB RMS y el tono de referencia ronda los −13,5 dB RMS. Sin ese ajuste sonaría mucho más baja que el tono.
   - *Listo cuando:* el valor está en dB en este documento y en el código, y Andrew entiende M0-E01 con voz sin tocar el volumen de su equipo.
   - *Quién:* Daniel; Andrew prueba.
 
@@ -280,11 +285,13 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - **Validador** ([`validar.ts`](../web/src/lib/guion/validar.ts)): comprueba identificadores únicos y crecientes, la lista cerrada de instrucciones y de mecánicas, los cuadros de 140 caracteres (con las variables a su largo máximo), que cada `retro:`, `reaccion:` y `segun reto` apunte a un reto con esas opciones, las marcas y las pausas. Clasifica cada `pedir:` (clic en un ancla, control, botones con rótulo, el reto en curso, A/B, marcar) y avisa del texto libre.
     - **Comprobación:** `npm run guion` en `web/` (con `-- --avisos` y `-- --anclas`). Las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan sin errores y sin cambios de contenido; las pruebas de `npm test` lo exigen para cada escena.
     - **Puesta en escena** ([`docs/guion/puesta/`](guion/puesta/README.md)): el guion cuenta los gestos y las acciones en prosa; la puesta los traduce a datos con los mismos identificadores (pose y ojos de Stereo, efectos del escenario, anclas de los pedidos), sin tocar el texto aprobado.
-    - **El prototipo juega M0-E01** desde su `.md` y su puesta, sin copia en TypeScript.
+    - **El prototipo juega M0-E01 y M0-E02** desde su `.md` y su puesta, sin copia en TypeScript. El motor ([`Escena.svelte`](../web/src/lib/prototipo/Escena.svelte)) es el mismo para todas las escenas; cada lugar del taller es un escenario ([`escenarios.ts`](../web/src/lib/prototipo/escenarios.ts)) con su dibujo, sus anclas y sus efectos.
+    - **Anclas del HTML:** un control declara `data-ancla="parlante.volumen"` y el motor lo encuentra para resaltarlo cuando se pide o para anotarlo; `data-lado` dice hacia dónde va la etiqueta. Un `pedir:` sobre un control del HTML lo resalta con un marco que late; sobre algo dibujado en el lienzo, pone la flecha.
+    - **`esperar:`** sin rótulo es el clic del cuadro; con rótulo («listo») pone ese botón en el cuadro. **`sonido:`** toca el sonido que nombra la puesta.
   - *Falta:*
     - **22 `pedir:` en texto libre** (arrastrar el lápiz, clasificar las ventanitas, el barrido…): cada uno necesita su ancla o su mecánica en la puesta de su escena.
     - **Registro de anclas:** `npm run guion -- --anclas` lista 84 anclas en 13 grupos (generador, osciloscopio, fasorscopio…). Cada herramienta tiene que declarar las suyas para que el validador compruebe que existen.
-    - **El motor de retos y variantes** (`reto:`, `retro:`, `reaccion:`, `segun`), y `sonido:` y `esperar:`, que M0-E01 no usa.
+    - **El motor de retos y variantes** (`reto:`, `retro:`, `reaccion:`, `segun`), que llegan desde M0-E05 y M0-E08.
 
 ### Antes del módulo 1 jugable
 
