@@ -1,0 +1,247 @@
+# Herramientas
+
+*Borrador. Falta la revisión del equipo.*
+
+Este documento sirve para revisar **qué herramientas tendrá cada módulo** y para qué sirve cada una. Una herramienta es un instrumento del taller: el osciloscopio, el analizador de espectro, el muestreador… Cada una debe cumplir cuatro papeles:
+
+1. **Aprender:** hace visible o audible un objetivo de aprendizaje durante las escenas guiadas.
+2. **Retar:** permite plantear y comprobar un reto: predecir, marcar, ajustar o reconocer.
+3. **Explorar:** después del módulo, el estudiante puede usarla libremente con cualquier señal.
+4. **Construir el chip:** con ella el estudiante diseña o comprueba un bloque del chip de la consola, y lo que decide queda en el chip (ver [Construcción del chip](#construcción-del-chip)).
+
+Una herramienta que no apoya ningún objetivo sobra (regla de nada decorativo). Los objetivos se citan como *módulo.número*; por ejemplo, 5.2 es el objetivo 2 del módulo de muestreo (ver [modulos.md](modulos.md)).
+
+## Principios
+
+- **Se acumulan.** Una herramienta aparece en el módulo donde se enseña y queda disponible en los siguientes. En la historia, el taller gana un instrumento por módulo (ver [narrativa.md](narrativa.md)).
+- **Controles según el momento.** En una escena guiada solo está activo el control que pide el guion; en un reto, los que el reto necesita; en la exploración libre, todos.
+- **Puntos de anclaje.** Cada herramienta nombra sus partes (una raya del espectro, un control, un término de la ecuación) para que las anotaciones y los retos puedan apuntarles.
+- **Fórmula en vivo.** Cada herramienta muestra la ecuación que la gobierna con los valores actuales de sus controles.
+- **Siempre se oye con seguridad.** Todo sonido pasa por el parlante del taller: limitador y avisos de audibilidad (ver [diseno.md](diseno.md#sonido)).
+
+## Mecánicas de reto
+
+Las herramientas habilitan estas formas de reto, además de la opción múltiple:
+
+| Mecánica | Qué hace el estudiante | Ejemplo |
+|---|---|---|
+| **Marcar** | Pone un marcador en la gráfica donde predice que aparecerá algo, y después se revela | Marcar en el espectro dónde caerá el alias |
+| **Ajustar** | Lleva un control al valor que cumple una condición | Encontrar el escalón E que equilibra los dos ruidos |
+| **Comparar A/B** | Oye o ve dos versiones y dice cuál es cuál | ¿Cuál tiene 8 bits y cuál 4? |
+| **Reconocer** | Oye un sonido y lo clasifica | ¿Es aliasing o ruido de cuantización? |
+| **Construir** | Arma una señal o una configuración que cumpla una meta | Sumar armónicos hasta parecerse a una cuadrada |
+| **Detectar el error** | Decide si Stereo tiene razón antes de que Stereo consulte su manual | «¿Stereo subió una octava?» (ver [narrativa.md](narrativa.md#las-equivocaciones-de-stereo)) |
+
+Toda respuesta se comprueba en la propia herramienta y se explica con la causa (Pedagogía 2).
+
+## Herramientas comunes
+
+Están desde el módulo 0 y se usan en todo el recorrido.
+
+### Parlante del taller
+
+- **Qué muestra:** el nivel de salida en dBFS, el limitador y los avisos de audibilidad.
+- **Controles:** volumen general, silencio y ajuste con el tono de referencia.
+- **Aprender:** 0.3 (relación entre dB y volumen) y 0.6 (límites del oído).
+- **Retar:** *comparar A/B* y *reconocer*, en todos los módulos.
+- **Explorar:** probar cualquier señal y descubrir qué no se puede oír y por qué.
+- **Construir el chip:** es la salida final de la consola: todo bloque se prueba oyéndolo aquí. Calibrarlo es la primera tarea del taller, en el módulo 0.
+
+### Generador de señales
+
+- **Qué muestra:** la señal elegida y su ecuación.
+- **Controles:** forma (tono, pulso, cuadrada, triangular, sierra, ruido), amplitud, frecuencia, fase y ciclo de trabajo; barrido de frecuencia; desplazar, escalar e invertir en el tiempo.
+- **Aprender:** 0.2, 0.5 y 0.6. Es la fuente de las señales simples con las que empieza cada módulo (Pedagogía 7).
+- **Retar:** *ajustar* (por ejemplo, encontrar la frecuencia a la que deja de oírse).
+- **Explorar:** es la entrada de todas las demás herramientas.
+- **Construir el chip:** es el banco de pruebas: produce las señales con que se mide cada bloque antes de conectarlo. No forma parte del chip.
+- **Por decidir:** si el estudiante puede escribir su propia función, como pedía la propuesta.
+
+### Osciloscopio
+
+- **Qué muestra:** la señal en el tiempo; opcionalmente |x(t)|², sus muestras y sus niveles.
+- **Controles:** escala de tiempo y de amplitud, disparo y congelar.
+- **Aprender:** 0.2 a 0.5; luego 5.3, 6.1, 7.1 y 8.1, que se ven en el tiempo.
+- **Retar:** *marcar* (dónde cruzará, dónde se saturará) y *comparar*.
+- **Explorar:** mirar cualquier señal del taller, incluida la canción y el micrófono.
+- **Construir el chip:** diagnóstico en el tiempo: comprueba que cada bloque produce la forma esperada antes de darlo por bueno.
+
+### Analizador de espectro
+
+- **Qué muestra:** las rayas o el espectro de magnitud y de fase, en eje lineal o logarítmico, unilateral o bilateral, con las notas marcadas.
+- **Controles:** escala, rango y modo bilateral.
+- **Aprender:** 1.2, 2.2, 2.3 y 2.4; después 4.1, 5.1, 5.2, 6.3 y 8.2.
+- **Retar:** *marcar* dónde aparecerá una raya.
+- **Explorar:** ver el espectro de cualquier señal.
+- **Construir el chip:** diagnóstico en frecuencia: comprueba el contenido armónico de cada canal y delata alias y ruido dentro del chip.
+- **Nota:** en los módulos 0 a 2 muestra el resultado sin explicar cómo se calcula; el módulo 3 abre la caja y lo convierte en DFT.
+
+### Editor de partituras
+
+- **Qué muestra:** la canción del estudiante en una cuadrícula de tiempo y altura, con tres voces: melodía, bajo y percusión.
+- **Controles:** dibujar, mover, alargar y borrar notas; elegir una partitura sugerida; tempo; vista previa.
+- **Aprender:** 1.5 (eje de altura logarítmico, notas como frecuencias).
+- **Retar:** pocos; su papel es dar la canción.
+- **Explorar:** es el centro del taller libre: oír la canción con todo lo construido.
+- **Construir el chip:** escribe lo que el chip va a tocar. La partitura es el programa de la consola: desde el módulo 1, cada nota se traduce en el valor que recibe el registro del oscilador.
+
+### Esquema del chip
+
+- **Qué muestra:** el mapa del chip y el recorrido de la señal: partitura, osciladores, canales, filtros, muestras y cinta. Cada módulo agrega un bloque.
+- **Controles:** escuchar o mirar la señal en cualquier punto del recorrido, y activar o desactivar bloques.
+- **Aprender:** 0.1 (bloques de un sistema de comunicación y dónde entra el ruido).
+- **Retar:** *reconocer* en qué etapa se produjo una distorsión.
+- **Explorar:** recorrer la canción etapa por etapa.
+- **Construir el chip:** es el chip mismo. Cada módulo coloca y conecta un bloque, y el esquema muestra qué falta y qué parámetros eligió el estudiante en cada bloque.
+
+## Herramientas por módulo
+
+### Módulo 1 — Fasorscopio
+
+- **Qué muestra:** uno o varios fasores girando en el plano complejo, su proyección sobre el eje real (la onda) y el par conjugado.
+- **Controles:** frecuencia, amplitud y fase de cada fasor; sumar fasores; mostrar u ocultar el conjugado; cámara lenta.
+- **Aprender:** 1.1 a 1.5.
+- **Retar:** *marcar* dónde estará el fasor suma; *ajustar* la fase para cancelar dos tonos; *reconocer* la octava.
+- **Explorar:** armar acordes, batidos e interferencias con varios fasores.
+- **Construir el chip:** diseña el **oscilador**: el estudiante fija cuánto avanza la fase por ciclo de reloj para cada nota y arma la tabla de afinación del chip.
+
+### Módulo 2 — Mezclador de armónicos
+
+- **Qué muestra:** la suma parcial de una serie de Fourier, cada armónico como un fasor o una sinusoide, las barras de los coeficientes y la potencia acumulada (Parseval).
+- **Controles:** número de armónicos, amplitud y fase de cada uno, apagar armónicos sueltos, forma objetivo y ciclo de trabajo del pulso.
+- **Aprender:** 2.1 a 2.6.
+- **Retar:** *construir* una forma con el menor número de armónicos; *marcar* los armónicos que faltarán con un ciclo de 25 %; *reconocer* timbres.
+- **Explorar:** inventar timbres y oírlos en la melodía de la canción.
+- **Construir el chip:** diseña los **canales de pulso, triangular y de ruido**: el estudiante elige qué ciclos de trabajo ofrece el chip (y descubre por qué el de 75 % sobra, porque suena igual que el de 25 %), la forma del canal triangular y el ruido de la percusión.
+
+### Módulo 3 — Mesa de la DFT y espectrograma
+
+- **Qué muestra:**
+  - el paso de la serie a la transformada al alargar el periodo;
+  - el pulso y su sinc al estirarlo o desplazarlo;
+  - los bins de la DFT con su frecuencia y la fuga espectral;
+  - el espectrograma en vivo.
+- **Controles:** periodo, ancho y posición del pulso, tamaño N de la ventana, frecuencia del tono de prueba y fuente del espectrograma (canción, generador o micrófono).
+- **Aprender:** 3.1 a 3.5.
+- **Retar:** *marcar* en qué bin caerá un tono; *ajustar* N para separar dos notas cercanas; *reconocer* eventos en un espectrograma.
+- **Explorar:** el espectrograma del micrófono: cantar, silbar o hablar y mirar.
+- **Construir el chip:** no agrega un bloque: es el analizador del taller. Con él el estudiante revisa la canción canal por canal y descubre el problema de la salida al televisor, que abre el módulo 4.
+
+### Módulo 4 — Banco de filtros
+
+- **Qué muestra:** la curva |H(f)| sobre el espectro de entrada y el de salida, la respuesta al impulso h(t), la convolución animada y el efecto sobre un pulso.
+- **Controles:** tipo de filtro (pasa bajas, pasa altas, pasa banda, ecualizador), frecuencia de corte, orden, ideal o práctico.
+- **Aprender:** 4.1 a 4.5.
+- **Retar:** *marcar* el espectro de salida antes de aplicar el filtro; *ajustar* el corte para quitar una voz de la canción; *comparar* ideal y práctico.
+- **Explorar:** ecualizar la canción a gusto.
+- **Construir el chip:** diseña los **filtros de salida** entre el chip y el parlante del televisor: el corte que quita el chillido de los agudos sin apagar la melodía.
+
+### Módulo 5 — Muestreador
+
+- **Qué muestra:** la señal y sus muestras en el tiempo, el espectro con sus copias cada f_s, el pliegue sobre f_s/2 y la señal reconstruida.
+- **Controles:** f_s, filtro antialiasing (encendido o apagado), filtro de reconstrucción y frecuencia del tono de prueba.
+- **Aprender:** 5.1 a 5.5.
+- **Retar:** *marcar* dónde caerá el alias; *ajustar* la f_s mínima sin aliasing; *reconocer* notas dobladas en la canción.
+- **Explorar:** muestrear la canción o la voz a distintas f_s.
+- **Construir el chip:** diseña el **canal de muestras**: el estudiante elige la f_s del sonido grabado según la memoria del cartucho, y si lleva filtro antialiasing.
+
+### Módulo 6 — Cuantizador
+
+- **Qué muestra:** la señal cuantizada en escalones, la señal de error por separado, el piso de ruido en el espectro y la curva del cuantizador (uniforme o no uniforme).
+- **Controles:** bits por muestra, nivel de la señal y tipo de cuantizador.
+- **Aprender:** 6.1 a 6.5 (6.5 usa también el muestreador).
+- **Retar:** *marcar* dónde quedará el piso de ruido con un bit menos; *comparar A/B* entre 8 y 4 bits; *reconocer* si es cuantización o aliasing.
+- **Explorar:** bajar los bits de la canción o de la voz y escuchar solo el error.
+- **Construir el chip:** fija los **bits por muestra** del canal de muestras, para que el sonido grabado quepa en el cartucho con una calidad aceptable.
+
+### Módulo 7 — Modulador delta
+
+- **Qué muestra:** la señal original y la escalera reconstruida, el tren de bits debajo, y las zonas de sobrecarga y de ruido granular resaltadas.
+- **Controles:** escalón E, f_s y la fuente (tono, voz o muestra con ataque fuerte).
+- **Aprender:** 7.1 a 7.5.
+- **Retar:** *marcar* dónde habrá sobrecarga; *ajustar* E para equilibrar los dos ruidos; *comparar* el tren de bits con el de PCM.
+- **Explorar:** codificar la voz propia con un bit por muestra.
+- **Construir el chip:** diseña el **canal delta** de 1 bit: el escalón E y la tasa con que la consola reproduce el sonido grabado.
+
+### Módulo 8 — Codificador de línea y cinta
+
+- **Qué muestra:** la secuencia de bits y su forma de onda en cada código, la DEP de cada uno, las rachas sin transiciones y las violaciones bipolares.
+- **Controles:** código, NRZ o RZ, tasa de bits audible, secuencia (la partitura del estudiante convertida en bits, o una escrita a mano) y error inyectado.
+- **Aprender:** 8.1 a 8.5.
+- **Retar:** *construir* la forma de onda de una secuencia; *marcar* el primer nulo de la DEP; *reconocer* un código de oído.
+- **Explorar:** grabar la canción en la cinta y oírla cargar con distintos códigos.
+- **Construir el chip:** diseña la **interfaz de cinta**: el código con que la consola guarda y carga la partitura del estudiante.
+
+## Construcción del chip
+
+Cada herramienta de módulo diseña un bloque del chip. Lo que el estudiante decide en ella **queda en el chip** y se oye en su canción desde ese momento hasta el final.
+
+| Bloque del chip | Se diseña con | Lo que decide el estudiante | Cómo se comprueba que funciona |
+|---|---|---|---|
+| Oscilador | Fasorscopio (módulo 1) | Paso de fase por nota; tabla de afinación | La melodía de su canción suena afinada |
+| Canales de pulso, triangular y ruido | Mezclador de armónicos (módulo 2) | Ciclos de trabajo, forma del triangular, ruido de percusión | Cada voz de la canción tiene su timbre |
+| Filtros de salida | Banco de filtros (módulo 4) | Tipo y frecuencia de corte | La canción suena limpia en el televisor |
+| Canal de muestras | Muestreador (módulo 5) | f_s y filtro antialiasing | El sonido grabado cabe en el cartucho y se reconoce |
+| Cuantizador del canal de muestras | Cuantizador (módulo 6) | Bits por muestra | El sonido grabado cabe con calidad aceptable |
+| Canal delta | Modulador delta (módulo 7) | Escalón E y tasa | El ataque del sonido grabado no se borra |
+| Interfaz de cinta | Codificador de línea (módulo 8) | Código de línea y tasa de bits | La canción se carga desde la cinta sin errores |
+
+Reglas:
+
+- **Las decisiones tienen consecuencias audibles.** Si el estudiante elige una f_s que produce aliasing, su canción sonará con aliasing en los módulos siguientes. Stereo lo comenta, pero no lo corrige por él.
+- **Todo se puede rediseñar.** El estudiante puede volver a un bloque, cambiar sus parámetros y oír de inmediato el efecto sobre la canción completa.
+- **Un bloque funciona aunque no sea óptimo.** No hay una única respuesta correcta: la comprobación pide que cumpla su función (que la canción suene afinada, que quepa en el cartucho), no un valor exacto.
+- **El esquema documenta el diseño.** Al final, el esquema del chip muestra todos los parámetros elegidos: es la ficha técnica de la consola que diseñó el estudiante.
+
+## Matriz: herramientas por módulo
+
+**N** = aparece por primera vez; **●** = se usa; vacío = disponible, pero el módulo no la necesita.
+
+| Herramienta | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Parlante del taller | N | ● | ● | ● | ● | ● | ● | ● | ● |
+| Generador de señales | N | ● | ● | ● | ● | ● | ● | ● |  |
+| Osciloscopio | N | ● | ● |  | ● | ● | ● | ● | ● |
+| Analizador de espectro | N | ● | ● | ● | ● | ● | ● |  | ● |
+| Editor de partituras | N | ● |  |  |  |  |  |  | ● |
+| Esquema del chip | N | ● | ● | ● | ● | ● | ● | ● | ● |
+| Fasorscopio |  | N | ● |  |  |  |  |  |  |
+| Mezclador de armónicos |  |  | N |  |  |  |  |  |  |
+| Mesa de la DFT y espectrograma |  |  |  | N | ● | ● | ● |  | ● |
+| Banco de filtros |  |  |  |  | N | ● |  |  |  |
+| Muestreador |  |  |  |  |  | N | ● |  |  |
+| Cuantizador |  |  |  |  |  |  | N | ● |  |
+| Modulador delta |  |  |  |  |  |  |  | N |  |
+| Codificador de línea y cinta |  |  |  |  |  |  |  |  | N |
+
+## Exploración libre
+
+Al terminar un módulo, sus herramientas quedan abiertas en el **banco libre**, sin guion ni retos:
+
+- **Todos los controles** están activos, dentro de los límites de seguridad del parlante.
+- **Cualquier fuente:** el generador, la canción del estudiante, el micrófono y las muestras libres.
+- **Herramientas encadenables:** la salida de una puede entrar a otra; por ejemplo, la canción pasa por el filtro, luego por el muestreador y luego por el cuantizador. Es la cadena de comunicación armada por el propio estudiante.
+- **Preguntas abiertas de Stereo:** sugerencias para explorar, sin respuesta correcta, como «¿qué pasa si muestreas la canción a 4 kHz sin filtro?».
+- **Nada se pierde:** volver a un módulo no borra lo explorado.
+
+El banco libre del módulo 8 es el **taller libre** del final de la narrativa: todas las herramientas encadenadas sobre la canción.
+
+## Lista de revisión por módulo
+
+Para dar por especificado un módulo:
+
+- [ ] Cada objetivo tiene al menos una herramienta que lo hace visible o audible.
+- [ ] Cada herramienta nueva apoya al menos un objetivo del módulo.
+- [ ] Está claro qué bloque del chip diseña o comprueba el módulo, qué decide el estudiante y cómo se comprueba que funciona.
+- [ ] Cada reto usa una mecánica que la herramienta permite comprobar.
+- [ ] Hay al menos una pregunta abierta para la exploración libre.
+- [ ] Los puntos de anclaje que nombra el guion existen en la herramienta.
+- [ ] El usuario cero pudo usar la herramienta sin ayuda fuera de la escena guiada.
+
+## Pendientes
+
+- [ ] Decidir si el generador acepta funciones escritas por el estudiante.
+- [ ] Bocetos de cada herramienta con su aspecto de instrumento del taller.
+- [ ] Revisar con el usuario cero si el número de herramientas por pantalla es manejable.
+- [ ] Definir cómo se encadenan las herramientas en el banco libre.
+- [ ] Definir los criterios de «funciona» de cada bloque del chip (por ejemplo, cuánta memoria tiene el cartucho).

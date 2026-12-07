@@ -10,6 +10,7 @@ La propuesta entregada (`propuesta/`) queda congelada como está. Estos document
 | [diseno.md](diseno.md) | Reglas de diseño pedagógico, visual y sonoro que comparten todos los módulos. |
 | [narrativa.md](narrativa.md) | La historia que une los módulos: el taller, la consola, el chip de sonido y el guion de las escenas. |
 | [modulos.md](modulos.md) | Especificación de cada módulo: secciones de Lathi, intuición, experimento, retos y verificación. |
+| [herramientas.md](herramientas.md) | Los instrumentos del taller por módulo: qué muestran y cómo apoyan el aprendizaje, los retos y la exploración libre. |
 | [registro-uso-ia.md](registro-uso-ia.md) | Registro de uso de IA para la declaración del artículo. |
 
 ## Convenciones

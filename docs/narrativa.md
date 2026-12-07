@@ -19,8 +19,87 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 
 ## Personajes
 
-- **El guía:** **Stereo**, un robot pixelado del taller que ayudó a diseñar los chips de las consolas anteriores. Habla en cuadros de diálogo. El nombre tiene su chiste: muchas consolas de la época sonaban en mono, y Stereo sueña con tener dos canales. Enseña con preguntas: plantea el problema, pide una predicción y explica la causa después, nunca antes. Es la voz de las escenas guiadas.
+- **El guía:** **Stereo**, un robot pixelado del taller que ayudó a diseñar los chips de las consolas anteriores. Habla en cuadros de diálogo. El nombre tiene su chiste: muchas consolas de la época sonaban en mono, y Stereo sueña con tener dos canales. Enseña con preguntas: plantea el problema, pide una predicción y explica la causa después, nunca antes. Es la voz de las escenas guiadas. Su personalidad y su forma de hablar están en [Stereo](#stereo).
 - **El aprendiz:** el estudiante. No tiene nombre ni diálogo propio; actúa a través de los experimentos y los retos.
+
+## Stereo
+
+### Personalidad
+
+- **Geek:** se emociona con los chips, los osciloscopios y las fórmulas, y no lo disimula. Su humor es suave y de taller.
+- **Explica increíblemente bien:** usa palabras claras y ejemplos concretos antes que tecnicismos. Si una idea se puede decir sin jerga, la dice sin jerga.
+- **Ligeramente torpe:** a veces se equivoca. Sus errores no son al azar: son las concepciones erróneas típicas de un estudiante (ver [Las equivocaciones de Stereo](#las-equivocaciones-de-stereo)).
+- **Usa su manual:** cuando se equivoca, no improvisa la corrección: abre su manual de taller, lee la página y corrige.
+- **Amable, paciente y amigable:** nunca se burla, ni de sí mismo ni del estudiante. Celebra una predicción bien pensada aunque falle, y trata cada error como un dato útil.
+
+### Cómo habla
+
+- **Una idea por cuadro,** en una o dos líneas.
+- **Vocabulario progresivo.** Cada término técnico aparece la primera vez acompañado de palabras simples («la frecuencia, o sea, cuántas vueltas da por segundo»). Desde ahí Stereo lo usa sin volver a explicarlo, porque el estudiante ya lo aprendió. Nunca usa un término de un módulo que el estudiante no ha visto.
+- **Habla de lo que se ve:** apunta a la gráfica, al control o al sonido en vez de describirlos en abstracto.
+- **Pregunta antes de explicar** (regla 3 de la narrativa).
+
+Términos que Stereo incorpora en cada módulo:
+
+| Módulo | Términos nuevos |
+|---|---|
+| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital |
+| 1 | fasor, giro, conjugado, espectro bilateral, octava |
+| 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs |
+| 3 | transformada, bin, ventana, fuga espectral, espectrograma |
+| 4 | filtro, respuesta en frecuencia, frecuencia de corte, respuesta al impulso, convolución |
+| 5 | muestra, frecuencia de muestreo, Nyquist, alias, filtro antialiasing |
+| 6 | nivel, bit, cuantización, error de cuantización, piso de ruido |
+| 7 | escalón, sobrecarga de pendiente, ruido granular |
+| 8 | código de línea, densidad espectral de potencia, componente DC, temporización |
+
+Ejemplo del tono buscado, en el módulo 1:
+
+> **Así sí:** «¡Mira la sombra del fasor! Cada vuelta completa es un ciclo de la onda. Si gira 440 veces por segundo… eso que oyes es un la.»
+>
+> **Así no:** «La proyección sobre el eje real de un vector rotante de velocidad angular ω = 2π·440 rad/s genera una sinusoide de 440 Hz.» La idea es la misma, pero es demasiado técnica para una primera vez.
+
+### Las equivocaciones de Stereo
+
+Stereo se equivoca **a propósito y con método**: cada error es una de las concepciones erróneas de [modulos.md](modulos.md), y la narrativa lo aprovecha para aclararla de una vez. Es el formato de un **texto de refutación**: nombrar la idea errónea, refutarla y explicar la correcta. Un metaanálisis de 44 comparaciones (n = 3869) encontró que los textos de refutación mejoran el aprendizaje frente a textos que solo explican la idea correcta (g = 0,41; Schroeder y Kucera, 2022). También hay evidencia de que encontrar y corregir errores ajenos ayuda a largo plazo (Adams et al., 2012: d = 0,62 en una prueba diferida una semana después, sin diferencia en la prueba inmediata), aunque los resultados en aula son mixtos.
+
+Cada equivocación sigue cinco pasos, dentro de una misma escena:
+
+1. **Stereo afirma el error con confianza** y actúa según él en la herramienta: «Para subir una octava le sumo 440 Hz».
+2. **La herramienta lo contradice:** se ve y se oye algo distinto de lo que Stereo esperaba.
+3. **El estudiante opina primero:** «¿Stereo tiene razón?». Es la mecánica *detectar el error* (ver [herramientas.md](herramientas.md#mecánicas-de-reto)).
+4. **Stereo abre su manual,** lee la página que corresponde y encuentra su error.
+5. **Stereo corrige y explica la causa,** nombrando las dos ideas: «Yo creía que… Pero en realidad…, porque…».
+
+Reglas de las equivocaciones:
+
+- **Nunca al azar:** solo se equivoca en las concepciones erróneas documentadas de cada módulo.
+- **Pocas:** una o dos por módulo, para que Stereo siga siendo confiable.
+- **Siempre se refutan en la misma escena.** Un error nunca queda sin corregir, y lo último que se ve y se oye es la versión correcta.
+- **Solo donde se puede comprobar:** Stereo se equivoca en algo que la herramienta puede contradecir a la vista o al oído.
+- **Sin vergüenza:** Stereo se ríe de sí mismo con cariño, y el mensaje implícito es que equivocarse es parte de construir.
+
+| Módulo | Stereo cree que… | La herramienta muestra que… | Página del manual |
+|---|---|---|---|
+| 0 | Duplicar la amplitud suena el doble de fuerte | La potencia sube unos 6 dB, y el oído no lo percibe como el doble | Decibelios y percepción del volumen |
+| 0 | Todo lo que se grafica se puede oír | Un tono de 5 Hz se ve en el osciloscopio, pero no se oye | Límites del oído |
+| 1 | Una nota es un solo fasor | El espectro de una nota real tiene dos rayas, en +f y en −f | Una sinusoide real son dos fasores conjugados |
+| 1 | Subir una octava es sumar 440 Hz | Suena otro intervalo; la octava es multiplicar por 2 | La octava como razón de frecuencias |
+| 2 | El timbre son solo los armónicos | Los mismos armónicos con otra envolvente suenan distinto | Armónicos y envolvente |
+| 3 | Cada bin de la DFT es una frecuencia exacta | Un tono entre dos bins se reparte entre varios | Bins y fuga espectral |
+| 4 | El filtro borra todo lo que está por encima del corte | Las frecuencias altas siguen ahí, más débiles, según la curva | La respuesta en frecuencia de un filtro práctico |
+| 5 | Eso que suena raro es ruido | Es un tono preciso en la frecuencia alias que predice la fórmula | El pliegue del espectro |
+| 6 | La cuantización y el aliasing son lo mismo | La cuantización sube un piso ancho; el aliasing pone rayas precisas | Ruido de cuantización |
+| 7 | Un bit por muestra siempre suena peor que PCM | Con una f_s alta, la modulación delta suena bien | La condición de no sobrecarga |
+| 8 | Si los bits son los mismos, el espectro no cambia | Cada código tiene su propia DEP | La DEP de los códigos de línea |
+
+### El manual de Stereo
+
+Es un manual de taller pixelado. Cada página es un principio con su fórmula, un dibujo y la sección de Lathi donde se estudia.
+
+- **Stereo lo abre cuando se equivoca,** y es la forma natural de mostrar la fórmula en el momento en que hace falta.
+- **El estudiante también puede abrirlo** en cualquier momento como referencia. Las páginas aparecen a medida que se estudian los temas: el manual es el resumen del curso que el estudiante va armando, no un premio.
+- **Conecta con el libro:** cada página cita su sección de Lathi, para seguir estudiando fuera de la herramienta.
 
 ## Arco
 
@@ -145,15 +224,43 @@ guion:
   - marca: oscilador
 ```
 
+### Ejemplo: una equivocación de Stereo
+
+```
+escena: fasores/la-octava
+objetivos: [5]
+error: «subir una octava es sumar 440 Hz»   # concepción errónea del módulo 1
+guion:
+  - dialogo: "¡Fácil! Para subir una octava le sumo 440 Hz. El la de 440 pasa a 880…"
+  - accion: tocar 440 Hz y luego 880 Hz          # suena bien, Stereo se confía
+  - dialogo: "…y para subir otra, le sumo 440 más: ¡1320 Hz!"
+  - accion: tocar 1320 Hz                         # no suena a octava
+  - reto: detectar-error
+      pregunta: "¿Stereo subió otra octava?"
+  - dialogo: "Mmm… eso no suena a la misma nota. Déjame ver mi manual."
+  - manual: octava                                # se abre la página
+  - dialogo: "¡Ajá! Una octava no suma: multiplica por 2. De 880 se pasa a 1760."
+  - accion: tocar 1760 Hz
+  - anotar: fasor "gira el doble de rápido"
+  - dialogo: "Yo creía que subir era sumar. En realidad el oído escucha razones: cada octava, el doble."
+```
+
 ## Pendientes
 
 - [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo.
+- [ ] Escribir las páginas del manual de Stereo, cada una con su sección de Lathi.
+- [ ] Comprobar con el usuario cero que las equivocaciones de Stereo aclaran y no confunden.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.
 - [ ] Elegir las muestras con licencia libre (por ejemplo, CC0) para quien no quiera usar el micrófono.
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
 - [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.
 - [ ] Confirmar con el usuario cero que el ritmo de siete momentos no alarga demasiado un módulo.
+
+## Referencias de las equivocaciones
+
+- Schroeder, N. L., y Kucera, A. C. (2022). Refutation text facilitates learning: A meta-analysis of between-subjects experiments. *Educational Psychology Review, 34*, 957–987. https://doi.org/10.1007/s10648-021-09656-z
+- Adams, D. M., McLaren, B. M., et al. (2012). Estudio con decimales en un tutor web, *Computers & Education*. Datos tomados del sitio del proyecto [AdaptErrEx](https://www.cs.cmu.edu/~bmclaren/projects/AdaptErrEx/literature.html). Pendiente: verificar el título, los autores, el volumen y las páginas contra el artículo.
 
 ## Fuentes de los datos del chip
 
