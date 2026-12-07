@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E08. La próxima es M0-E09.
+**Última escena aprobada:** M0-E09. La próxima es M0-E10.
 
 ## Términos presentados
 
@@ -97,6 +97,18 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - **El manual del estudiante:** Stereo le dio un librito propio, con una sola página, copia de «Decibelios y percepción del volumen». Se abre desde cualquier mesa y gana páginas «mesa a mesa».
 - Stereo volvió a doblar la esquina «por si se me olvida otra vez», guardó el manual y se agachó bajo la mesa a buscar «un sonido que se pueda estirar».
 
+**M0-E09:**
+- Stereo encontró bajo la mesa, detrás de la caja de los tornillos, una plaquita con una etiqueta escrita a mano: «pip». El estudiante calló el tono de M0-E08 antes de enchufarla.
+- Con la plaquita, el generador tiene tres controles más: mover, apretar o estirar (de 0,5 a 2) y dar vuelta. El osciloscopio muestra de −1 s a +1 s, con la línea del cero en el centro, «la línea que corre» mientras suena y una lupa que amplía las vueltas.
+- El pip dura 0,4 s y va de 300 a 1200 Hz, de grave a agudo («fiuuí»); arranca de golpe y se va apagando. En la fórmula se llama x(t).
+- Mover, x(t − 0,5): el pip arranca medio segundo más tarde y suena igual. Stereo lo comparó con la fase del tono.
+- Apretar, x(2t): dura la mitad y suena más agudo, de 600 a 2400 Hz («un pip con prisa»). Estirar, x(0,5t): dura el doble y suena más grave, de 150 a 600 Hz («un pip con sueño»).
+- Dar vuelta, x(−t): el pip queda como en un espejo al otro lado de la línea del cero y suena de agudo a grave («iuuuf»).
+- El estudiante jugó libremente con los tres controles.
+- El manual del estudiante tiene una segunda página: «Mover, apretar y dar vuelta» (x(t − t₀), x(at), x(−t); la cita de Lathi, sec. 2.3, va impresa).
+- Stereo se quedó la plaquita del pip en la tapita del costado, junto a su manual.
+- Stereo le pasó el trapito a la pantalla del analizador apagado: «ya le toca».
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -131,7 +143,9 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | La fase va a importar, «y mucho», cuando suenen dos tonos juntos | M0-E06 | M1-E08 | abierta |
 | Stereo quiere probar con el medidor «algo que tiene en la cabeza» y pide la perilla de la amplitud | M0-E07 | M0-E08 | cumplida en M0-E08 |
 | El manual del estudiante se irá llenando «mesa a mesa» | M0-E08 | cada equivocación y cada tema | abierta |
-| Jugar con un sonido como plastilina; Stereo busca «un sonido que se pueda estirar» | M0-E04 (recordada en M0-E08) | M0-E09 | abierta |
+| Jugar con un sonido como plastilina; Stereo busca «un sonido que se pueda estirar» | M0-E04 (recordada en M0-E08) | M0-E09 | cumplida en M0-E09 |
+| Apretar un sonido «le hace algo más, por dentro», que se destapará en otra mesa | M0-E09 | M3-E05 | abierta |
+| Encender el analizador («ya le toca») | M0-E09 | M0-E10 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -162,7 +176,13 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | «La dejo doblada. Por si se me olvida otra vez.» | M0-E08 |
 | Stereo celebra antes de tiempo y casi se le escapa la perilla | M0-E08 |
 | Guiño a la rodilla al agacharse (sin chirrido) | M0-E08 |
+| Stereo sale de debajo de la mesa a gatas y casi se da con el borde | M0-E09 |
+| La plaquita del pip, perdida «hace mucho» detrás de la caja de los tornillos | M0-E09 |
+| «Fiuuí» y «iuuuf»: Stereo pone voz al pip y al pip al revés | M0-E09 |
+| «Un pip con prisa» y «un pip con sueño» | M0-E09 |
+| «Como si alguien se arrepintiera muy rápido de algo» | M0-E09 |
+| «Me la quedo, por si algún día nos aburrimos» | M0-E09 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E08):** simpatía: Stereo se equivocó con toda confianza, se rió de sí mismo y lo corrigió con su manual; el estudiante tiene su propio manual con su primera página.
+**Emoción al final de la última escena (M0-E09):** juego: el estudiante movió, apretó, estiró y dio vuelta el pip a su gusto; queda el analizador apagado, a punto de encenderse.

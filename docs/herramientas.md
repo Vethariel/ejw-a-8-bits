@@ -66,6 +66,7 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* (dónde cruzará, dónde se saturará) y *comparar*.
 - **Explorar:** mirar cualquier señal del taller, incluida la canción y el micrófono.
 - **Nota de implementación (M0-E06):** para que la fase se vea, el eje de tiempo debe ir atado al reloj del generador, no al disparo, con una línea en el instante cero y una sombra de la onda como referencia. Un disparo normal volvería a encuadrar la onda y ocultaría el desplazamiento.
+- **Nota de implementación (M0-E09):** para señales cortas, cada clic reproduce la ventana completa de la pantalla (de −1 a +1 s) con una línea que corre, para que «más tarde» y «antes» se oigan. Una lupa amplía trozos de la señal cuando sus vueltas no se distinguen a la escala de la pantalla.
 - **Construir el chip:** diagnóstico en el tiempo: comprueba que cada bloque produce la forma esperada antes de darlo por bueno.
 
 ### Analizador de espectro

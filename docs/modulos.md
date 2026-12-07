@@ -60,7 +60,7 @@ Es la llegada al taller. Tiene dos partes: el **entorno**, que prepara al estudi
   - *Predecir:* si duplicas la amplitud, ¿cuántos dB sube la potencia?
   - *Observar:* haz un barrido de 20 Hz a 20 kHz. ¿Dónde dejas de oírlo?
   - *Explicar:* ¿por qué cambiar la fase de un tono aislado no cambia lo que oyes?
-  - *Predecir:* si reproduces una señal al doble de velocidad, ¿qué pasa con su altura?
+  - *Predecir:* si reproduces una señal al doble de velocidad, ¿qué le pasa a su sonido? (No «su altura»: «alto» se reserva para la onda.)
 - **Concepciones erróneas:**
   - Confundir la amplitud con el volumen percibido: la sensación crece de forma aproximadamente logarítmica y depende de la frecuencia.
   - Creer que todo lo que se grafica se puede oír.
