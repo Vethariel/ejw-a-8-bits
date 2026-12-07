@@ -2,7 +2,7 @@
   import Parlante from './Parlante.svelte';
 
   // El panel del parlante, en el hueco del televisor de pruebas (M0-E02).
-  let { onaccion }: { onaccion: (ancla: string) => void } = $props();
+  let { onaccion }: { onaccion: (ancla: string) => void; estado?: unknown } = $props();
 </script>
 
 <div class="panel">

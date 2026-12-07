@@ -86,8 +86,12 @@
   let pausado = $state(false);
   let pidiendo = $state<Extract<Paso, { t: 'pedir' }> | null>(null);
   let anotaciones = $state<{ ancla: string; texto: string }[]>([]);
-  let seccion = $state(0);
-  let visitadas = $state(new Set<number>([0]));
+  /** La última banderita alcanzada; −1 antes de la primera. */
+  let seccion = $state(-1);
+  let visitadas = $state(new Set<number>());
+  /** Retos de entorno ya cumplidos (pausar, volver a una banderita): no se repiten. */
+  const cumplidos = new Set<string>();
+  let cuerdaResaltada = $state(false);
   let terminado = $state(false);
   let voz = $state(audioTaller.vozActiva);
 
@@ -130,7 +134,9 @@
         if (!silencioso) audioTaller.clic();
         break;
       case 'mostrar':
-        escenario.mostrar?.(paso.que, estado);
+        // La cuerda de banderitas es del motor; lo demás, del escenario.
+        if (paso.que === 'pasos') cuerdaResaltada = true;
+        else escenario.mostrar?.(paso.que, estado);
         anotaciones = [];
         break;
       case 'anotar':
@@ -139,6 +145,7 @@
       case 'marca':
         escenario.marca?.(estado);
         anotaciones = [];
+        cuerdaResaltada = false;
         break;
     }
   }
@@ -166,6 +173,7 @@
           programar(400, ejecutar);
           return;
         case 'pedir':
+          if (cumplidos.has(paso.id)) break;
           esperando = false;
           pidiendo = paso;
           return;
@@ -184,8 +192,7 @@
           programar(paso.s * 1000, ejecutar);
           return;
         case 'marca': {
-          const k = INDICES_MARCA.indexOf(i - 1) + 1;
-          seccion = Math.min(k, INDICES_MARCA.length - 1);
+          seccion = INDICES_MARCA.indexOf(i - 1);
           visitadas = new Set([...visitadas, seccion]);
           break;
         }
@@ -205,7 +212,7 @@
     // pide («Anda, destápalo tú»), como en Ponder. Un «esperar» sin botones
     // es lo mismo que esperar el clic del cuadro.
     const sigue = PASOS[i];
-    if (sigue?.t === 'pedir') {
+    if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id)) {
       i++;
       esperando = false;
       pidiendo = sigue;
@@ -251,6 +258,14 @@
         clearTimeout(temporizador.id);
         temporizador.restante = Math.max(0, temporizador.fin - performance.now());
       }
+      // «Primero, pausa la escena» (M0-E03-16): pausar era justo lo pedido, y
+      // la escena sigue en pausa hasta lo siguiente que pide.
+      if (pidiendo?.modo === 'pausa') {
+        cumplidos.add(pidiendo.id);
+        pidiendo = null;
+        temporizador = null;
+        ejecutar();
+      }
     } else {
       inicioLinea = performance.now() - progresoCongelado * duracionEstimada;
       if (hablando) audioTaller.reanudarVoz();
@@ -269,7 +284,12 @@
     audioTaller.hablar(urlVoz(idDialogo), terminarLinea);
   }
 
+  /**
+   * Volver a una banderita sigue justo después de su marca (M0-E03-21);
+   * k = −1 vuelve al inicio de la escena.
+   */
   function irA(k: number) {
+    if (pidiendo?.modo === 'marca-anterior' && k <= seccion) cumplidos.add(pidiendo.id);
     cancelar();
     audioTaller.callar();
     audioTaller.clic(true);
@@ -286,12 +306,20 @@
     terminado = false;
     hablando = false;
     texto = '';
-    const desde = k === 0 ? 0 : INDICES_MARCA[k - 1] + 1;
+    cuerdaResaltada = false;
+    const desde = k < 0 ? 0 : INDICES_MARCA[k] + 1;
     for (let j = 0; j < desde; j++) aplicar(PASOS[j], true);
     i = desde;
     seccion = k;
-    visitadas = new Set([...visitadas, k]);
+    if (k >= 0) visitadas = new Set([...visitadas, k]);
     ejecutar();
+  }
+
+  /** La banderita de atrás: la última alcanzada si ya se avanzó desde ella; si no, la anterior. */
+  function anterior() {
+    if (seccion < 0) irA(-1);
+    else if (i > INDICES_MARCA[seccion] + 2) irA(seccion);
+    else irA(seccion - 1);
   }
 
   function alternarVoz() {
@@ -327,7 +355,7 @@
         break;
       case 'ArrowLeft':
         e.preventDefault();
-        irA(Math.max(seccion - 1, 0));
+        anterior();
         break;
       case 'm':
       case 'M':
@@ -387,14 +415,24 @@
   <Lienzo {dibujar} />
 
   {#if Instrumentos}
-    <Instrumentos onaccion={accion} />
+    <Instrumentos onaccion={accion} {estado} />
   {/if}
 
   <Cuerda
     marcas={INDICES_MARCA.map((idx, k) => ({ nombre: (PASOS[idx] as { nombre: string }).nombre, pasada: visitadas.has(k) }))}
     actual={seccion}
+    resaltada={cuerdaResaltada}
     onir={irA}
   />
+  <button
+    type="button"
+    class="boton-laton boton-pausa"
+    data-ancla="pasos.pausa"
+    aria-pressed={pausado}
+    onclick={alternarPausa}
+    title="Pausar (Espacio)"
+    aria-label={pausado ? 'Seguir (Espacio)' : 'Pausar (Espacio)'}>{pausado ? '▶' : '❚❚'}</button
+  >
 
   {#each anotaciones as a, k (a.ancla + a.texto)}
     {@const r = rectsAnotacion[k]}
@@ -488,6 +526,15 @@
   }
   .pausado :global(canvas) {
     filter: saturate(0.55) brightness(0.9);
+  }
+  .boton-pausa {
+    position: absolute;
+    left: 36px;
+    top: 60px;
+    min-width: 52px;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 6;
   }
   .ancla-lienzo {
     position: absolute;
@@ -583,14 +630,14 @@
   .aviso-pausa {
     position: absolute;
     left: 50%;
-    top: 150px;
+    top: 250px;
     transform: translateX(-50%);
     z-index: 6;
   }
   .identifica {
     position: absolute;
     left: 50%;
-    top: 192px;
+    top: 292px;
     transform: translateX(-50%);
     padding: 6px 14px;
     font-size: 20px;

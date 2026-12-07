@@ -28,7 +28,12 @@ export type Paso =
   | ({ id: string; t: 'dialogo'; texto: string; pose?: Pose } & Expresion)
   | ({ id: string; t: 'gesto'; pose?: Pose; mejillas?: boolean } & Expresion)
   /** Espera a que el estudiante toque un ancla (clic) o mueva un control. */
-  | { id: string; t: 'pedir'; modo: 'clic' | 'control'; ancla: string; pista?: string }
+  /**
+   * Espera a que el estudiante toque un ancla (clic), mueva un control, pause
+   * la escena o vuelva a la banderita anterior. Los dos últimos son retos de
+   * entorno: cumplidos una vez, no se vuelven a pedir (M0-E03, observación 4).
+   */
+  | { id: string; t: 'pedir'; modo: 'clic' | 'control' | 'pausa' | 'marca-anterior'; ancla: string; pista?: string }
   /** Espera un clic para seguir, o uno de los botones con rótulo («listo»). */
   | { id: string; t: 'esperar'; rotulos: string[] }
   | { id: string; t: 'sonido'; nombre: string }
@@ -44,10 +49,19 @@ function momento(en: number, d: Directiva): Momento {
   return { en, ojos: d.ojos as Ojos | undefined, mira: d.mira as Mirada | undefined, mejillas: mejillasDe(d) };
 }
 
-/** El nombre de una banderita: el título de su sección, sin paréntesis ni subtítulo. */
-function nombreDeMarca(seccion: string | undefined, valor: string): string {
-  if (!seccion) return valor;
-  return seccion.split(/\s+\(|:/)[0].trim();
+/** Un título de sección sin paréntesis ni subtítulo. */
+const tituloCorto = (seccion: string) => seccion.split(/\s+\(|:/)[0].trim();
+
+/**
+ * El nombre de una banderita. Volver a una banderita sigue justo después de
+ * su marca (M0-E03-21), así que se nombra por lo que viene: el título de la
+ * sección siguiente si la marca cierra la suya; si no, su propio nombre.
+ */
+function nombreDeMarca(valor: string, actual: string | undefined, siguiente: string | undefined, ultima: boolean): string {
+  if (ultima) return 'Final';
+  if (siguiente && siguiente !== actual) return tituloCorto(siguiente);
+  const nombre = valor.replace(/-/g, ' ');
+  return nombre.charAt(0).toUpperCase() + nombre.slice(1);
 }
 
 export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
@@ -55,7 +69,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
   const puesta: Map<string, PuestaPaso> = puestaMd ? leerPuesta(puestaMd).pasos : new Map();
   const pasos: Paso[] = [];
 
-  for (const p of escena.pasos) {
+  escena.pasos.forEach((p, k) => {
     const tramos = puesta.get(p.id)?.tramos ?? [];
     const inicio: Directiva = Object.assign({}, ...tramos.filter((t) => t.en === 0).map((t) => t.directiva));
     const expresion: Expresion = {
@@ -80,7 +94,13 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         if (tieneCuerpo) pasos.push({ id: p.id, t: 'gesto', ...cuerpo });
         break;
       case 'pedir': {
-        // La puesta manda: da el ancla de un pedido de texto libre.
+        // La puesta manda: da el ancla de un pedido de texto libre, o dice
+        // que espera algo del motor.
+        if (inicio.espera === 'pausa' || inicio.espera === 'marca-anterior') {
+          const ancla = inicio.espera === 'pausa' ? 'pasos.pausa' : 'pasos.marca_anterior';
+          pasos.push({ id: p.id, t: 'pedir', modo: inicio.espera, ancla });
+          break;
+        }
         if (inicio.ancla) {
           const pista = p.valor.charAt(0).toUpperCase() + p.valor.slice(1);
           pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: inicio.ancla, pista });
@@ -108,11 +128,11 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         pasos.push({ id: p.id, t: 'pausa', s: Number.parseFloat(p.valor.replace(',', '.')) || 1 });
         break;
       case 'marca':
-        pasos.push({ id: p.id, t: 'marca', nombre: nombreDeMarca(p.seccion, p.valor) });
+        pasos.push({ id: p.id, t: 'marca', nombre: nombreDeMarca(p.valor, p.seccion, escena.pasos[k + 1]?.seccion, k === escena.pasos.length - 1) });
         break;
     }
 
     if (inicio.foco === 'ninguno') pasos.push({ id: `${p.id}:foco`, t: 'mostrar', que: 'nada' });
-  }
+  });
   return pasos;
 }

@@ -25,11 +25,13 @@ M0-E01-31  ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % 
 | `mejillas` | `sí`, `no` | Los píxeles rosados |
 | `efecto` | un nombre propio de la escena (`quitar-tela`, `abrir-tapa`), o uno del taller: `volumen-minimo` (la perilla del parlante al mínimo), `calibrar` (desde aquí la voz sigue la perilla) | Un cambio que el guion cuenta en prosa |
 | `ancla` | un nombre del escenario (`tela`) | Lo que señala el indicador en un `pedir:` de texto libre |
+| `espera` | `pausa`, `marca-anterior` | Un `pedir:` que espera algo del propio motor: que el estudiante pause la escena, o que vuelva a la banderita anterior. Son retos de entorno: cumplidos una vez, no se vuelven a pedir al volver a una banderita |
 | `sonido` | `tono-referencia`, `rodilla` | Qué sonido del taller toca un `sonido:` que el guion describe en prosa |
 | `foco` | `ninguno` | Apaga el foco de lo último que se mostró |
 
 - Las líneas `# …` son títulos de sección, solo para leer.
 - `mostrar:`, `anotar:`, `pausa:`, `marca:` y `esperar:` no necesitan puesta: el guion ya los dice en forma de datos. Tampoco un `pedir:` que nombra su ancla (`clic en parlante.silencio`, `control parlante.volumen`). Una marca apaga el foco de lo mostrado y las anotaciones.
+- **Banderitas:** volver a una banderita sigue justo después de su marca (M0-E03-21). Por eso cada banderita se nombra por lo que viene: el título de la sección siguiente, si la marca cierra la suya; si no, el nombre de la marca. La última de una escena es «Final».
 
 ## Comprobación
 

@@ -37,5 +37,5 @@ export interface Escenario<E extends EstadoEscenario = EstadoEscenario> {
   /** Al cerrar una sección. */
   marca?(estado: E): void;
   /** Instrumentos en HTML (paneles, perillas); avisan qué ancla tocó el estudiante. */
-  instrumentos?: Component<{ onaccion: (ancla: string) => void }>;
+  instrumentos?: Component<{ onaccion: (ancla: string) => void; estado: E }>;
 }

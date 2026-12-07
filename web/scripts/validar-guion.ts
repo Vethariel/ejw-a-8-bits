@@ -41,7 +41,7 @@ for (const archivo of archivos) {
     const md = readFileSync(puesta, 'utf8');
     problemas.push(...validarPuesta(escena, md));
     // Un `pedir:` de texto libre queda resuelto si la puesta le da su ancla.
-    const conAncla = new Set([...leerPuesta(md).pasos.values()].filter((p) => p.tramos.some((t) => t.directiva.ancla)).map((p) => p.id));
+    const conAncla = new Set([...leerPuesta(md).pasos.values()].filter((p) => p.tramos.some((t) => t.directiva.ancla || t.directiva.espera)).map((p) => p.id));
     problemas = problemas.filter((p) => !(p.nivel === 'aviso' && p.paso && conAncla.has(p.paso) && p.mensaje.includes('texto libre')));
     puestas++;
   }

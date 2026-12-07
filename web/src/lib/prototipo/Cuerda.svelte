@@ -4,10 +4,14 @@
   let {
     marcas,
     actual,
+    resaltada = false,
     onir,
   }: {
     marcas: { nombre: string; pasada: boolean }[];
+    /** La última banderita alcanzada; −1 antes de la primera. */
     actual: number;
+    /** Cuando el guion la muestra (`mostrar: pasos`, M0-E03). */
+    resaltada?: boolean;
     onir: (i: number) => void;
   } = $props();
 
@@ -18,7 +22,7 @@
   const comba = (x: number) => 78 + 14 * Math.sin((Math.PI * (x - x0)) / (x1 - x0));
 </script>
 
-<svg class="cuerda" width="1600" height="140" aria-hidden="true">
+<svg class="cuerda" class:resaltada width="1600" height="140" aria-hidden="true">
   <path
     d="M{x0} 78 Q 800 106 {x1} 78"
     fill="none"
@@ -42,6 +46,8 @@
       onclick={() => onir(i)}
       title={m.nombre}
       aria-current={i === actual ? 'step' : undefined}
+      data-ancla={i === actual ? 'pasos.marca_anterior' : undefined}
+      data-lado="abajo"
     >
       <span class="tela"></span>
       <span class="rotulo">{m.nombre}</span>
@@ -55,6 +61,18 @@
     left: 0;
     top: 0;
     pointer-events: none;
+  }
+  .cuerda.resaltada path:last-child {
+    stroke: var(--t-ambar-claro);
+    filter: drop-shadow(0 0 6px var(--t-ambar));
+  }
+  .cuerda.resaltada ~ .banderitas .tela::before {
+    animation: ondea 0.6s steps(2) infinite;
+  }
+  @keyframes ondea {
+    50% {
+      transform: translateY(2px);
+    }
   }
   .banderita {
     position: absolute;

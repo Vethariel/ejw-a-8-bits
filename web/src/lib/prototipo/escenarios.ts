@@ -2,8 +2,9 @@
  * Los lugares del taller del prototipo y qué escena ocurre en cada uno.
  */
 import type { Escenario } from './escenario';
+import MesasInstrumentos from './MesasInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarTelevisorCerca, type EstadoBanco } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoMesas } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -49,8 +50,37 @@ export const TELEVISOR: Escenario = {
   instrumentos: TelevisorInstrumentos,
 };
 
+/** La fila de mesas del taller (M0-E03). */
+export const MESAS: Escenario<EstadoMesas & Record<string, unknown>> = {
+  stereo: { x: 112, y: 117 },
+  estadoInicial: () => ({ iluminadas: null, atajos: false }),
+  dibujar: (p, t, e) => dibujarFilaDeMesas(p, t, e),
+  cosas: (() => {
+    // Las zonas salen de la misma geometría que el dibujo (píxeles ×4).
+    const m = mesasDeLaFila();
+    const zona = (k: number, alto: number) => ({ x: m[k].x * 4, y: (m[k].arriba - alto) * 4, w: m[k].ancho * 4, h: (m[k].suelo - m[k].arriba + alto) * 4 });
+    const tapadas = { x: m[2].x * 4, y: (m[7].arriba - 20) * 4, w: (m[7].x + m[7].ancho - m[2].x) * 4, h: (m[2].suelo - m[7].arriba + 20) * 4 };
+    return [
+      { nombre: 'La primera mesa: el osciloscopio y el analizador', ...zona(0, 28) },
+      { nombre: 'Stereo, el robot del taller', x: 448, y: 468, w: 160, h: 252 },
+      { nombre: 'Una pantalla redonda, apagada, con una cruz pintada', ...zona(1, 30) },
+      { nombre: 'Mesas tapadas con telas: cada una guarda su instrumento', ...tapadas },
+      { nombre: 'La mesa del fondo, la de los cables enredados', ...zona(8, 22) },
+      { nombre: 'La cuerda con banderitas: cada una es un paso', x: 120, y: 70, w: 1360, h: 60 },
+    ];
+  })(),
+  efecto(nombre, e) {
+    if (nombre === 'iluminar-mesas') e.iluminadas = performance.now();
+  },
+  mostrar(que, e) {
+    if (que === 'atajos') e.atajos = true;
+  },
+  instrumentos: MesasInstrumentos,
+};
+
 /** Dónde ocurre cada escena del prototipo, en orden. */
 export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
   { id: 'M0-E01', titulo: 'La consola muda', escenario: BANCO as unknown as Escenario },
   { id: 'M0-E02', titulo: 'El parlante de pruebas', escenario: TELEVISOR },
+  { id: 'M0-E03', titulo: 'Un paseo por el taller', escenario: MESAS as unknown as Escenario },
 ];

@@ -337,3 +337,107 @@ export function dibujarTelevisorCerca(p: Pincel): void {
   // Patas y un cable que baja.
   p.linea(296, 150, 316, 186, T.contorno);
 }
+
+export interface EstadoMesas {
+  /** Momento (ms) en que empezaron a iluminarse, una por una (M0-E03-05). */
+  iluminadas: number | null;
+  /** La etiqueta de los atajos, pegada en el borde de la primera mesa (M0-E03-26). */
+  atajos: boolean;
+}
+
+/** Geometría de la fila: cada mesa se achica hacia el fondo. */
+export function mesasDeLaFila(): { x: number; arriba: number; suelo: number; ancho: number; escala: number }[] {
+  const mesas = [{ x: 24, arriba: 132, suelo: 180, ancho: 84, escala: 1 }];
+  let x = 160;
+  for (let k = 1; k <= 8; k++) {
+    // Hacia el fondo, cada mesa es más pequeña y apoya más arriba: la del
+    // fondo, la de los cables enredados, cabe en cuadro antes de la bajante.
+    const escala = 1 - k * 0.075;
+    const ancho = Math.round(36 * escala);
+    const suelo = Math.round(180 - (1 - escala) * 55);
+    mesas.push({ x, arriba: Math.round(suelo - 40 * escala), suelo, ancho, escala });
+    x += ancho + Math.round(5 * escala);
+  }
+  return mesas;
+}
+
+const TELAS = ['#7d6e52', '#6a5a7a', '#5a6e52', '#8a5a4a', '#6e6e5a', '#5a5e7a'];
+
+/** La fila de mesas del taller (M0-E03). */
+export function dibujarFilaDeMesas(p: Pincel, t: number, e: EstadoMesas): void {
+  pared(p);
+  tuberia(p);
+  engranajes(p, 18, 36);
+  clavosCuerda(p);
+  piso(p);
+  lampara(p, 64, 132);
+  const mesas = mesasDeLaFila();
+  // De la del fondo a la primera, para que las cercanas tapen a las lejanas.
+  for (let k = mesas.length - 1; k >= 0; k--) {
+    const m = mesas[k];
+    const grueso = Math.max(3, Math.round(6 * m.escala));
+    const pata = Math.max(3, Math.round(6 * m.escala));
+    // Patas y tablero.
+    p.rect(m.x + 3, m.arriba + grueso, pata, m.suelo - m.arriba - grueso, T.maderaOscura);
+    p.rect(m.x + m.ancho - 3 - pata, m.arriba + grueso, pata, m.suelo - m.arriba - grueso, T.maderaOscura);
+    p.caja(m.x, m.arriba, m.ancho, grueso + 2, T.maderaClara, '#b8784a', T.madera);
+    const sobre = m.arriba; // lo que va encima apoya aquí
+    if (k === 0) {
+      // La primera: el osciloscopio y el analizador.
+      p.caja(m.x + 6, sobre - 26, 40, 26, T.laton, T.latonClaro, T.latonOscuro);
+      p.rect(m.x + 10, sobre - 22, 26, 16, T.contorno);
+      p.rect(m.x + 11, sobre - 21, 24, 14, T.vidrio);
+      p.caja(m.x + 50, sobre - 20, 30, 20, T.cobre, '#d77a48', T.cobreOscuro);
+      p.rect(m.x + 54, sobre - 16, 22, 10, T.vidrio);
+    } else if (k === 1) {
+      // La segunda: una pantalla redonda, apagada, con su cruz.
+      const r = Math.max(5, Math.round(12 * m.escala));
+      const cx = m.x + Math.round(m.ancho / 2);
+      const cy = sobre - r - 3;
+      p.disco(cx, cy, r + 2, T.contorno);
+      p.disco(cx, cy, r + 1, T.laton);
+      p.disco(cx, cy, r - 1, T.vidrio);
+      p.rect(cx - r + 2, cy, 2 * r - 3, 1, T.vidrioBrillo);
+      p.rect(cx, cy - r + 2, 1, 2 * r - 3, T.vidrioBrillo);
+    } else if (k < 8) {
+      // Las del medio: tapadas con una tela.
+      const alto = Math.round(22 * m.escala);
+      for (let j = 0; j < alto; j++) {
+        const media = Math.min(m.ancho / 2 - 1, Math.round(m.ancho * 0.22 + j * 0.9));
+        const cx = m.x + Math.round(m.ancho / 2);
+        p.rect(cx - media - 1, sobre - alto + j, media * 2 + 2, 1, T.contorno);
+        p.rect(cx - media, sobre - alto + j, media * 2, 1, TELAS[k % TELAS.length]);
+      }
+    } else {
+      // La del fondo: los cables enredados.
+      const colores = [T.sello, '#3a6ea8', T.laton, '#3a3a3a', '#5a9a4a'];
+      for (let c = 0; c < 9; c++) {
+        let x0 = m.x + 4 + ((c * 7) % (m.ancho - 8));
+        let y0 = sobre - 2;
+        for (let s = 0; s < 6; s++) {
+          const x1 = m.x + 3 + Math.floor(veta(c, s) * (m.ancho - 6));
+          const y1 = sobre - 2 - Math.floor(veta(s, c + 3) * 18);
+          p.linea(x0, y0, x1, y1, colores[c % colores.length]);
+          x0 = x1;
+          y0 = y1;
+        }
+      }
+    }
+    // Se iluminan una por una, de la primera a la última (M0-E03-05).
+    if (e.iluminadas !== null) {
+      const desde = t - e.iluminadas - k * 260;
+      if (desde > 0 && desde < 2600) {
+        p.ctx.save();
+        p.ctx.globalAlpha = desde < 300 ? desde / 300 : Math.max(0, 1 - (desde - 1800) / 800);
+        const arriba = k === 0 ? sobre - 30 : sobre - Math.round(32 * m.escala);
+        p.rect(m.x - 2, arriba, m.ancho + 4, 1, T.ambarClaro);
+        p.rect(m.x - 2, m.suelo, m.ancho + 4, 1, T.ambarClaro);
+        p.rect(m.x - 2, arriba, 1, m.suelo - arriba, T.ambarClaro);
+        p.rect(m.x + m.ancho + 1, arriba, 1, m.suelo - arriba, T.ambarClaro);
+        p.ctx.globalAlpha *= 0.25;
+        p.trama(m.x, arriba + 1, m.ancho, m.suelo - arriba - 1, T.ambar, k);
+        p.ctx.restore();
+      }
+    }
+  }
+}

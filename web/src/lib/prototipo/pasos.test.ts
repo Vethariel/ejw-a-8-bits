@@ -15,14 +15,14 @@ describe('M0-E01 desde el guion y su puesta', () => {
     for (const d of dialogos) expect(d.texto).toBe(voz.get(d.id));
   });
 
-  it('nombra las banderitas con el título de su sección', () => {
+  it('nombra cada banderita por lo que sigue después de ella', () => {
     expect(pasos.filter((p) => p.t === 'marca').map((p) => p.nombre)).toEqual([
-      'La bienvenida',
       'La EJW-8, terminada pero muda',
       'La fábrica y el lanzamiento',
       'Por qué se llama Stereo',
       'La consola anterior',
       'La pregunta',
+      'Final',
     ]);
   });
 

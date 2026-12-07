@@ -48,6 +48,8 @@ export const CLAVES = {
   efecto: (v: string) => /^[a-z0-9-]+$/.test(v),
   /** Lo que se señala con el indicador en un `pedir:` de texto libre. */
   ancla: (v: string) => /^[a-z0-9_.-]+$/.test(v),
+  /** Un `pedir:` que espera algo del propio motor: que el estudiante pause, o que vuelva a la banderita anterior. */
+  espera: (v: string) => v === 'pausa' || v === 'marca-anterior',
   /** Qué sonido del taller toca un `sonido:` (tono-referencia, rodilla…). */
   sonido: (v: string) => /^[a-z0-9-]+$/.test(v),
   /** Quita el foco de luz de lo último que se mostró. */
