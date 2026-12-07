@@ -54,6 +54,8 @@ class AudioTaller {
   perilla = 0.6;
   /** Si el estudiante ya calibró el parlante (M0-E02): la voz sigue la perilla. */
   calibrado = false;
+  /** La rayita de referencia del medidor, en dB (M0-E07-53); null si no hay. */
+  rayitaDb: number | null = null;
   /** Qué suena ahora por el televisor, si algo. */
   fuente: 'generador' | 'referencia' | null = null;
 

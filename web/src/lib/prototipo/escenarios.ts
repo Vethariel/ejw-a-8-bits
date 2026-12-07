@@ -1,6 +1,7 @@
 /**
  * Los lugares del taller del prototipo y qué escena ocurre en cada uno.
  */
+import { audioTaller } from './audio';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
@@ -130,10 +131,26 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
     else if (nombre === 'fase-cero') {
       c['generador.fase'] = 0;
       e.sombra = null;
+    } else if (nombre === 'media-cero') e.mediaCero = true;
+    else if (nombre === 'media-cuadrado') e.mediaCuadrado = true;
+    else if (nombre === 'formula-potencia') e.formulaPotencia = true;
+    else if (nombre === 'formula-rms-oculto') e.formulaRms = 'oculto';
+    else if (nombre === 'formula-rms') {
+      e.formulaRms = 'valor';
+      e.lineaRms = true;
+    } else if (nombre === 'formula-rms-completo') e.formulaRms = 'completo';
+    else if (nombre === 'formula-db') e.formulaDb = true;
+    else if (nombre === 'rayita') {
+      // La rayita del medidor y la potencia de referencia de la fórmula: el nivel de ahora.
+      const A = c['generador.amplitud'];
+      e.pRef = (A * A) / 2;
+      const nivel = audioTaller.nivelDb();
+      if (Number.isFinite(nivel) && nivel > -80) audioTaller.rayitaDb = nivel;
     }
   },
   mostrar(que, e) {
     if (que === 'formula') e.formula = true;
+    else if (que === 'osciloscopio.cuadrado') e.cuadrado = true;
   },
   instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
 };
@@ -168,6 +185,21 @@ export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
       e.controles['generador.frecuencia'] = 400;
       e.controles['generador.amplitud'] = 0.9;
       e.controles['generador.fase'] = 0;
+    }),
+  },
+  {
+    id: 'M0-E07',
+    titulo: 'Cuánta potencia lleva',
+    // M0-E06 termina con la fase destapada y de vuelta en cero, a 400 Hz y amplitud 0,9.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      e.osc = true;
+      e.formula = true;
+      e.verPeriodo = true;
+      e.faseDestapada = true;
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.9;
+      e.controles['generador.fase'] = 0;
+      e.controles['osciloscopio.cuadrado'] = 0.85;
     }),
   },
 ];

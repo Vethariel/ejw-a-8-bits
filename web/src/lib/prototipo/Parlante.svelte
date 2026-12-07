@@ -21,6 +21,7 @@
   let nivel = $state(-Infinity);
   let tope = $state(false);
   let referencia = $state(false);
+  let rayita = $state<number | null>(null);
   let raf = 0;
 
   onMount(() => {
@@ -29,6 +30,7 @@
       tope = audioTaller.limitando();
       referencia = audioTaller.fuente === 'referencia';
       perilla = audioTaller.perilla;
+      rayita = audioTaller.rayitaDb;
       raf = requestAnimationFrame(leer);
     };
     raf = requestAnimationFrame(leer);
@@ -56,6 +58,10 @@
       {#each { length: SEGMENTOS } as _, k (k)}
         <span class="segmento" class:on={SEGMENTOS - k <= encendidos} class:alto={k < 3}></span>
       {/each}
+      {#if rayita !== null}
+        <!-- La rayita de referencia: el nivel de «antes» (M0-E07-53). -->
+        <span class="rayita" data-ancla="parlante.medidor.rayita" data-lado="izq" style:bottom="{6 + Math.max(0, Math.min(1, (rayita + 48) / 48)) * (SEGMENTOS * 12 - 3)}px"></span>
+      {/if}
       <span class="db">{Number.isFinite(nivel) && nivel > -60 ? `${Math.round(nivel)} dB` : '—'}</span>
     </div>
     <div class="controles">
@@ -106,6 +112,14 @@
   .segmento.alto.on {
     background: #ff8a3d;
     box-shadow: 0 0 6px rgb(255 138 61 / 0.6);
+  }
+  .rayita {
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    height: 3px;
+    background: #ffd23f;
+    box-shadow: 0 0 0 1px #2a1a10;
   }
   .db {
     position: absolute;

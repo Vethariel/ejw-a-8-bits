@@ -313,6 +313,17 @@ export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false } 
     p.linea(226, 140, 216, 148, T.contorno); // cable al osciloscopio
   }
 
+  // La pizarra, encima del generador: ahí se escribe la fórmula en vivo
+  // (diseno.md, «Dónde vive la fórmula cuando crece»). La tiza la pone el HTML.
+  p.caja(224, 30, 79, 66, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(227, 33, 73, 58, T.contorno);
+  p.rect(228, 34, 71, 56, '#1f2b26');
+  p.trama(228, 34, 71, 56, '#25332d');
+  p.caja(226, 94, 75, 4, T.maderaClara, '#b8784a', T.madera); // la repisa de la tiza
+  p.rect(234, 92, 6, 2, T.papel);
+  p.rect(290, 92, 4, 2, '#e8c8c8');
+  p.px(263, 31, T.laton); // el clavo
+
   // Televisor de pruebas: arriba, el panel de avisos; abajo, el del parlante.
   p.caja(304, 28, 80, 122, T.madera, T.maderaClara, T.maderaOscura);
   p.caja(308, 32, 72, 36, T.latonOscuro, T.laton);
@@ -467,4 +478,20 @@ export interface EstadoOsciloscopio {
   lineaCero?: boolean;
   /** La sombra gris de referencia: la onda tal como estaba (M0-E06-10). */
   sombra?: { f: number; A: number; fase: number } | null;
+  /** M0-E07: la media de la onda en cero, con las dos mitades sombreadas. */
+  mediaCero?: boolean;
+  /** M0-E07: la onda al cuadrado, debajo de la onda y alineada en el tiempo. */
+  cuadrado?: boolean;
+  /** M0-E07: la franja plana de la media de |x(t)|², a la mitad del techo. */
+  mediaCuadrado?: boolean;
+  /** M0-E07: las líneas de la fórmula que se han ido mostrando. */
+  formulaPotencia?: boolean;
+  formulaRms?: 'oculto' | 'valor' | 'completo' | null;
+  formulaDb?: boolean;
+  /** M0-E07: la línea del valor RMS en la onda de arriba. */
+  lineaRms?: boolean;
+  /** M0-E07: la potencia de la rayita de referencia, P₂ en la fórmula de los dB. */
+  pRef?: number | null;
+  /** Lo que el motor pide ahora (un ancla), para que la gráfica muestre su marcador. */
+  pedido?: string | null;
 }

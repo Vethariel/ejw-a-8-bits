@@ -348,7 +348,8 @@
     // Un control con meta sigue solo cuando llega cerca de ella.
     if (pidiendo.modo === 'control' && pidiendo.meta !== undefined) {
       const v = valorDe(ancla);
-      const tolerancia = Math.max(Math.abs(pidiendo.meta) * 0.025, 0.02);
+      // 2,5 % de la meta, con un mínimo pequeño: con 0,285 de amplitud, P tiene que dar 0,04 como dice Stereo (M0-E07-58).
+      const tolerancia = Math.max(Math.abs(pidiendo.meta) * 0.025, 0.005);
       if (v === undefined || Math.abs(v - pidiendo.meta) > tolerancia) return;
     }
     pidiendo = null;
@@ -553,6 +554,10 @@
     rectsAnotacion = anotaciones.map((x) => rectDe(x.ancla));
     textosEnVivo = anotaciones.map((x) => textoEnVivo(x.ancla));
   }
+  // Los instrumentos saben qué se les pide: una gráfica muestra su marcador cuando toca marcar.
+  $effect(() => {
+    (estado as Record<string, unknown>).pedido = pidiendo?.ancla ?? null;
+  });
   $effect(() => {
     void [pidiendo, anotaciones];
     void tick().then(releerAnclas);

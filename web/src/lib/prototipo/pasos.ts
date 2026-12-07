@@ -209,10 +209,14 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         const salvoSonando = inicio.salvo === 'sonando' || undefined;
         for (const pedido of clasificarPedido(p.valor)) {
           if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla, salvoSonando });
+          else if (pedido.tipo === 'marcar' && ajuste?.valor.startsWith(`${pedido.herramienta}.`))
+            // Marcar en la gráfica y confirmar con «listo» (M0-E07-25).
+            pasos.push({ id: p.id, t: 'pedir', modo: 'ajuste', ancla: ajuste.valor, reto: ajuste.id });
           else if (pedido.tipo === 'control') {
-            const meta = metaDe(pedido.meta);
+            // La puesta manda si da la meta en número.
+            const meta = inicio.meta !== undefined ? Number(inicio.meta.replace(',', '.')) : metaDe(pedido.meta);
             // El control del último reto de ajustar, sin meta: se mueve y se confirma con «listo».
-            if (meta === undefined && !pedido.meta && ajuste?.valor === pedido.ancla)
+            if (meta === undefined && !pedido.meta && ajuste?.valor === pedido.ancla && inicio.meta === undefined)
               pasos.push({ id: p.id, t: 'pedir', modo: 'ajuste', ancla: pedido.ancla, reto: ajuste.id });
             else pasos.push({ id: p.id, t: 'pedir', modo: 'control', ancla: pedido.ancla, meta });
           }
