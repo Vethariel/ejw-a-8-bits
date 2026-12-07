@@ -17,11 +17,44 @@ export type Pose =
   | 'rascar'
   | 'dedo';
 
-export type Ojos = 'normal' | 'brillantes' | 'apagados';
+/**
+ * Expresiones de los ojos. Formas simples de 3 × 3 píxeles (la sorpresa,
+ * 4 × 4): lo expresivo está en la forma, la mirada y el ritmo, no en el detalle.
+ */
+export type Ojos =
+  | 'normal'
+  | 'brillantes' // orgullo, ilusión: más claros, con un punto de luz
+  | 'estrellas' // la emoción grande: dos destellos que laten, de punto a cruz grande
+  | 'feliz' // ^ ^
+  | 'tierno' // u u, ojos cerrados y contentos
+  | 'risa' // > <, saltan mientras habla
+  | 'sorpresa' // dos anillos
+  | 'duda' // un ojo a medio cerrar
+  | 'entornados' // concentrado, serio o cómplice
+  | 'guino' // uno abierto, uno cerrado
+  | 'triste' // caídos hacia afuera, más tenues
+  | 'apagados'; // bajan de brillo: la foto de la consola anterior (M0-E01)
+
+/** Hacia dónde mira, dentro del visor. */
+export type Mirada = 'frente' | 'izq' | 'der' | 'arriba' | 'abajo' | 'arribaDer' | 'abajoDer' | 'abajoIzq';
+
+const MIRADA: Record<Mirada, [number, number]> = {
+  frente: [0, 0],
+  izq: [-2, 0],
+  der: [2, 0],
+  arriba: [0, -1],
+  abajo: [0, 1],
+  arribaDer: [2, -1],
+  abajoDer: [2, 1],
+  abajoIzq: [-2, 1],
+};
 
 export interface AspectoStereo {
   pose: Pose;
   ojos: Ojos;
+  mirada?: Mirada;
+  /** Momento (ms) del último cambio de expresión: parpadea al cambiar. */
+  cambio?: number;
   mejillas: boolean;
   /** Habla por la rejilla del pecho: las ranuras se iluminan. */
   hablando: boolean;
@@ -85,22 +118,7 @@ export function dibujarStereo(p: Pincel, x: number, y: number, a: AspectoStereo)
   // Visor y ojos de píxeles.
   p.rect(b + 6, y + 8, 16, 8, T.contorno);
   p.rect(b + 7, y + 9, 14, 6, '#1e1410');
-  const parpadeo = a.t % 4200 < 140;
-  if (parpadeo) {
-    p.rect(b + 9, y + 12, 3, 1, T.ambar);
-    p.rect(b + 16, y + 12, 3, 1, T.ambar);
-  } else if (a.ojos === 'apagados') {
-    p.rect(b + 9, y + 11, 3, 2, '#7a4a1a');
-    p.rect(b + 16, y + 11, 3, 2, '#7a4a1a');
-  } else {
-    const c = a.ojos === 'brillantes' ? T.ambarClaro : T.ambar;
-    p.rect(b + 9, y + 10, 3, 3, c);
-    p.rect(b + 16, y + 10, 3, 3, c);
-    if (a.ojos === 'brillantes') {
-      p.px(b + 9, y + 10, '#ffffff');
-      p.px(b + 16, y + 10, '#ffffff');
-    }
-  }
+  dibujarOjos(p, b, y, a);
   if (a.mejillas) {
     p.rect(b + 8, y + 14, 2, 1, T.rosa);
     p.rect(b + 18, y + 14, 2, 1, T.rosa);
@@ -147,4 +165,115 @@ export function dibujarStereo(p: Pincel, x: number, y: number, a: AspectoStereo)
   const pose = BRAZOS[a.pose];
   brazo(p, b - 1, y + 24, b + pose.izq[0], y + pose.izq[1]);
   brazo(p, b + 28, y + 24, b + pose.der[0], y + pose.der[1]);
+}
+
+// ── Ojos ──────────────────────────────────────────────────────────────
+
+/** Formas de cada ojo: '#' es un píxel encendido. El ojo derecho va en espejo salvo que se indique. */
+const FORMAS: Record<string, string[]> = {
+  lleno: ['###', '###', '###'],
+  cerrado: ['...', '###', '...'],
+  arco: ['.#.', '#.#', '...'],
+  u: ['...', '#.#', '.#.'],
+  mayor: ['#..', '.#.', '#..'],
+  anillo: ['####', '#..#', '#..#', '####'],
+  medio: ['...', '###', '###'],
+  caido: ['...', '.##', '###'], // párpado bajo, caído hacia afuera
+  punto: ['#'],
+  mas: ['.#.', '###', '.#.'],
+  masGrande: ['..#..', '..#..', '#####', '..#..', '..#..'],
+};
+
+const espejo = (f: string[]) => f.map((fila) => [...fila].reverse().join(''));
+
+const COLOR_OJO: Partial<Record<Ojos, string>> = {
+  brillantes: T.ambarClaro,
+  estrellas: T.ambarClaro,
+  triste: '#d08a2e',
+  apagados: '#6e4418',
+};
+
+function dibujarOjos(p: Pincel, b: number, y: number, a: AspectoStereo): void {
+  const [mx, my] = MIRADA[a.mirada ?? 'frente'];
+  const color = COLOR_OJO[a.ojos] ?? T.ambar;
+
+  // Parpadeo: al cambiar de expresión y, de vez en cuando, en reposo.
+  const recien = a.cambio !== undefined && a.t - a.cambio >= 0 && a.t - a.cambio < 110;
+  // Sin parpadeo en reposo: los ojos cerrados (feliz, tierno, risa, guiño),
+  // los que ya se animan solos (estrellas) y la sorpresa.
+  const sinParpadeo = ['feliz', 'tierno', 'risa', 'guino', 'estrellas', 'sorpresa'].includes(a.ojos);
+  const parpadeo = recien || (!sinParpadeo && a.t % 4200 < 130);
+
+  let izq: string[];
+  let der: string[];
+  let dy = 0;
+  if (parpadeo) izq = der = FORMAS.cerrado;
+  else
+    switch (a.ojos) {
+      case 'feliz':
+        izq = der = FORMAS.arco;
+        break;
+      case 'tierno':
+        izq = der = FORMAS.u;
+        break;
+      case 'risa':
+        izq = FORMAS.mayor;
+        der = espejo(FORMAS.mayor);
+        dy = a.hablando && Math.floor(a.t / 160) % 2 === 0 ? -1 : 0;
+        break;
+      case 'sorpresa':
+        izq = der = FORMAS.anillo;
+        break;
+      case 'duda':
+        izq = FORMAS.lleno;
+        der = FORMAS.medio;
+        break;
+      case 'entornados':
+        izq = der = FORMAS.medio;
+        break;
+      case 'guino':
+        izq = FORMAS.lleno;
+        der = FORMAS.arco;
+        break;
+      case 'triste':
+        izq = FORMAS.caido;
+        der = espejo(FORMAS.caido);
+        break;
+      case 'apagados':
+        // «Bajan un poco de brillo» (M0-E01-48): la forma triste, con menos luz.
+        izq = FORMAS.caido;
+        der = espejo(FORMAS.caido);
+        dy = 1;
+        break;
+      case 'estrellas':
+        // Destello que late: punto, cruz, cruz grande, cruz.
+        izq = der = [FORMAS.punto, FORMAS.mas, FORMAS.masGrande, FORMAS.mas][Math.floor(a.t / 170) % 4];
+        break;
+      default:
+        izq = der = FORMAS.lleno;
+    }
+
+  // Recorta al visor (x de b+7 a b+20, y de y+9 a y+14).
+  const pintar = (forma: string[], x0: number, y0: number) => {
+    forma.forEach((fila, j) =>
+      [...fila].forEach((c, i) => {
+        const x = x0 + i;
+        const yy = y0 + j;
+        if (c === '#' && x >= b + 7 && x <= b + 20 && yy >= y + 9 && yy <= y + 14) p.px(x, yy, color);
+      }),
+    );
+  };
+  // Posiciones fijas de los ojos (izquierdo en x 9, derecho en x 16; la
+  // sorpresa, de 4 × 4, en x 8 y 16). La cruz grande se corre un píxel hacia
+  // arriba y a la izquierda, el punto uno hacia abajo y a la derecha, para
+  // quedar sobre el ojo de 3 × 3; lo que pase del visor lo recorta pintar().
+  const corrimiento = (f: string[]) => (f.length === 5 ? -1 : f.length === 1 ? 1 : 0);
+  const grande = izq.length === 4;
+  pintar(izq, b + (grande ? 8 : 9) + corrimiento(izq) + mx, y + (grande ? 9 : 10) + corrimiento(izq) + my + dy);
+  pintar(der, b + 16 + corrimiento(der) + mx, y + (der.length === 4 ? 9 : 10) + corrimiento(der) + my + dy);
+
+  if (a.ojos === 'brillantes' && !parpadeo) {
+    p.px(b + 9 + mx, y + 10 + my, '#ffffff');
+    p.px(b + 16 + mx, y + 10 + my, '#ffffff');
+  }
 }

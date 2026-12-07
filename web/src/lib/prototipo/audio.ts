@@ -77,6 +77,13 @@ class AudioTaller {
     void this.voz.play().catch(() => alTerminar());
   }
 
+  /** Avance de la línea que suena, de 0 a 1; null si no hay voz sonando. */
+  progresoVoz(): number | null {
+    const v = this.voz;
+    if (!v || !v.src || !Number.isFinite(v.duration) || v.duration === 0) return null;
+    return v.ended ? 1 : v.currentTime / v.duration;
+  }
+
   callar(): void {
     if (!this.voz) return;
     this.voz.onended = null;

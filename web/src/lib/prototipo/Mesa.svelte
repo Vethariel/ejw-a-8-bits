@@ -7,7 +7,8 @@
   import Lienzo from './Lienzo.svelte';
   import Perilla from './Perilla.svelte';
   import type { Pincel } from './pixel';
-  import { dibujarStereo } from './stereo';
+  import { dibujarStereo, type Mirada, type Ojos } from './stereo';
+  import type { Expresion, Momento } from './guion-m0e01';
   import { dibujarMesa } from './taller';
 
   // La primera mesa, en dos momentos de la historia (selector de revisión):
@@ -15,28 +16,62 @@
   // con la etiqueta «¿Y se oye?» en la esquina del osciloscopio.
   let { momento }: { momento: 'M0-E05' | 'M0-E11' } = $props();
 
-  const LINEAS: Record<string, { id: string; texto: string }[]> = {
+  const LINEAS: Record<string, ({ id: string; texto: string } & Expresion)[]> = {
     'M0-E05': [
-      { id: 'M0-E05-07', texto: '¡Mira este osciloscopio! Dibuja una señal, o sea, algo que cambia con el tiempo, como el sonido, mientras ocurre.' },
-      { id: 'M0-E05-08', texto: 'Ahora la línea está plana porque no suena nada. Podría pasarme horas mirándola igual.' },
-      { id: 'M0-E05-11', texto: 'Esta cajita es el generador: fabrica sonidos de prueba. Tiene tres perillas; la del papelito la dejamos para después.' },
-      { id: 'M0-E05-12', texto: 'Empecemos con un tono sencillo. Pulsa el botón del generador y mira la pantalla mientras lo oyes.' },
-      { id: 'M0-E05-21', texto: 'Fíjate en una sola subida con su bajada. Esa vuelta completa se repite una y otra vez, siempre igual.' },
-      { id: 'M0-E05-24', texto: 'Cuántas vueltas da por segundo es su frecuencia, y se mide en hercios (Hz). Este tono da 220 vueltas por segundo: 220 Hz.' },
-      { id: 'M0-E05-26', texto: 'Y cuánto se aleja la onda de la línea del centro, hacia arriba y hacia abajo, es su amplitud. Esa es la otra perilla.' },
-      { id: 'M0-E05-39', texto: 'Esto es lo que más me gusta de esta mesa. Lo que dibuja la pantalla y lo que oyes son la misma cosa.' },
+      { id: 'M0-E05-07', ojos: 'estrellas', mira: 'der', momentos: [{ en: 0.6, ojos: 'brillantes' }], texto: '¡Mira este osciloscopio! Dibuja una señal, o sea, algo que cambia con el tiempo, como el sonido, mientras ocurre.' },
+      { id: 'M0-E05-08', ojos: 'normal', mira: 'der', momentos: [{ en: 0.5, ojos: 'tierno' }], texto: 'Ahora la línea está plana porque no suena nada. Podría pasarme horas mirándola igual.' },
+      { id: 'M0-E05-11', ojos: 'normal', mira: 'abajoDer', momentos: [{ en: 0.7, ojos: 'guino', mira: 'frente' }], texto: 'Esta cajita es el generador: fabrica sonidos de prueba. Tiene tres perillas; la del papelito la dejamos para después.' },
+      { id: 'M0-E05-12', ojos: 'feliz', mira: 'frente', momentos: [{ en: 0.5, ojos: 'normal', mira: 'abajoDer' }], texto: 'Empecemos con un tono sencillo. Pulsa el botón del generador y mira la pantalla mientras lo oyes.' },
+      { id: 'M0-E05-21', ojos: 'entornados', mira: 'der', texto: 'Fíjate en una sola subida con su bajada. Esa vuelta completa se repite una y otra vez, siempre igual.' },
+      { id: 'M0-E05-24', ojos: 'normal', mira: 'frente', momentos: [{ en: 0.7, ojos: 'brillantes' }], texto: 'Cuántas vueltas da por segundo es su frecuencia, y se mide en hercios (Hz). Este tono da 220 vueltas por segundo: 220 Hz.' },
+      { id: 'M0-E05-26', ojos: 'normal', mira: 'der', momentos: [{ en: 0.75, mira: 'abajoDer' }], texto: 'Y cuánto se aleja la onda de la línea del centro, hacia arriba y hacia abajo, es su amplitud. Esa es la otra perilla.' },
+      { id: 'M0-E05-39', ojos: 'tierno', mira: 'frente', momentos: [{ en: 0.5, ojos: 'brillantes', mira: 'der' }], texto: 'Esto es lo que más me gusta de esta mesa. Lo que dibuja la pantalla y lo que oyes son la misma cosa.' },
     ],
     'M0-E11': [
-      { id: 'M0-E11-76', texto: 'Con cualquiera encendido, la pantalla sigue dibujando la señal. El del papelito es otro aviso: ese lo destapamos más adelante.' },
-      { id: 'M0-E11-87', texto: 'Así que te propongo un trato. Cuando algo se vea muy claro en una pantalla, te pregunto qué oyes antes de cantar victoria.' },
-      { id: 'M0-E11-88', texto: 'Y tú, si me ves con la perilla en la mano y los ojos brillantes, mira también los avisos y tu franja. No solo la gráfica.' },
+      { id: 'M0-E11-76', ojos: 'normal', mira: 'arribaDer', momentos: [{ en: 0.6, ojos: 'guino', mira: 'frente' }], texto: 'Con cualquiera encendido, la pantalla sigue dibujando la señal. El del papelito es otro aviso: ese lo destapamos más adelante.' },
+      { id: 'M0-E11-87', ojos: 'entornados', mira: 'frente', texto: 'Así que te propongo un trato. Cuando algo se vea muy claro en una pantalla, te pregunto qué oyes antes de cantar victoria.' },
+      { id: 'M0-E11-88', ojos: 'brillantes', mira: 'frente', momentos: [{ en: 0.75, ojos: 'guino' }], texto: 'Y tú, si me ves con la perilla en la mano y los ojos brillantes, mira también los avisos y tu franja. No solo la gráfica.' },
     ],
   };
   const MARCAS = ['Encendido', 'El tono', 'Las perillas', 'Lo mismo', 'El periodo', 'La amplitud', 'Reto', 'Tercera perilla'];
 
   let linea = $state(0);
+
+  // Los ojos de Stereo: la expresión de cada línea y sus cambios, según un
+  // avance estimado por la longitud del texto (estas líneas no tienen voz).
+  let ojos = $state<Ojos>('normal');
+  let mirada = $state<Mirada>('frente');
+  let cambio = 0;
+  let momentos: Momento[] = [];
+  let inicioLinea = 0;
+  let duracion = 1;
+  let reaccionHasta = 0;
+  function mirar(o?: Ojos, m?: Mirada) {
+    if (o && o !== ojos) {
+      ojos = o;
+      cambio = performance.now();
+    }
+    if (m) mirada = m;
+  }
+  /** Una reacción breve a lo que hace el estudiante; luego vuelve a la línea. */
+  let previo: { o: Ojos; m: Mirada } | null = null;
+  function reaccionar(o: Ojos, m: Mirada, ms = 1600) {
+    if (!previo) previo = { o: ojos, m: mirada };
+    mirar(o, m);
+    reaccionHasta = performance.now() + ms;
+  }
   const lineas = $derived(LINEAS[momento]);
   const texto = $derived(linea < lineas.length ? lineas[linea].texto : '');
+
+  $effect(() => {
+    const l = lineas[linea];
+    if (!l) return;
+    previo = null;
+    mirar(l.ojos, l.mira);
+    momentos = [...(l.momentos ?? [])].sort((a, b) => a.en - b.en);
+    inicioLinea = performance.now();
+    duracion = Math.max(1800, l.texto.length * 62);
+  });
 
   // Generador: frecuencia en escala logarítmica de 5 Hz a 22 kHz.
   const F_MIN = 5;
@@ -83,6 +118,7 @@
       audioTaller.clic();
       audioTaller.tocarTono(f, A);
       sonando = true;
+      reaccionar('feliz', 'der');
     }
   }
 
@@ -91,6 +127,14 @@
     infra: sonando && f < 20,
     quizas: sonando && f >= 16_000 && f <= 20_000,
     ultra: sonando && f > 20_000,
+  });
+
+  // Cuando se enciende un aviso, Stereo mira el panel: enseña dónde mirar.
+  let avisoPrevio = false;
+  $effect(() => {
+    const hay = avisos.infra || avisos.quizas || avisos.ultra;
+    if (hay && !avisoPrevio) reaccionar('sorpresa', 'arribaDer', 2200);
+    avisoPrevio = hay;
   });
 
   // Barrita del parlante y lucecita del limitador.
@@ -172,10 +216,24 @@
   }
 
   function dibujar(p: Pincel, t: number) {
+    if (previo && t > reaccionHasta) {
+      mirar(previo.o, previo.m);
+      previo = null;
+    }
+    const avance = (t - inicioLinea) / duracion;
+    while (momentos.length && momentos[0].en <= avance) {
+      const m = momentos.shift()!;
+      if (previo) previo = { o: m.ojos ?? previo.o, m: m.mira ?? previo.m };
+      else mirar(m.ojos, m.mira);
+    }
     dibujarMesa(p);
     dibujarStereo(p, 2, 117, {
       pose: 'quieto',
-      ojos: 'normal', // los ojos brillantes son la señal del trato «¿Y se oye?» (M0-E11): no se gastan de adorno
+      // Los ojos brillantes con la perilla en la mano son la señal del trato
+      // «¿Y se oye?» (M0-E11): las reacciones no los usan.
+      ojos,
+      mirada,
+      cambio,
       mejillas: false,
       hablando: false,
       t,

@@ -5,10 +5,10 @@
   import { audioTaller } from './audio';
   import Cuerda from './Cuerda.svelte';
   import Dialogo from './Dialogo.svelte';
-  import { GUION_M0E01 as PASOS, type Paso } from './guion-m0e01';
+  import { GUION_M0E01 as PASOS, type Momento, type Paso } from './guion-m0e01';
   import Lienzo from './Lienzo.svelte';
   import type { Pincel } from './pixel';
-  import { dibujarStereo, type Ojos, type Pose } from './stereo';
+  import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
   import { dibujarBanco, type EstadoBanco } from './taller';
 
   // El banco de M0-E01, «La consola muda», guiado por su guion real.
@@ -21,7 +21,42 @@
   let escena = $state(inicial());
   let pose = $state<Pose>('quieto');
   let ojos = $state<Ojos>('normal');
+  let mirada = $state<Mirada>('frente');
+  let cambio = 0;
   let mejillas = $state(false);
+
+  // Los ojos siguen la línea: cada cambio parpadea al entrar.
+  function mirar(o?: Ojos, m?: Mirada, mej?: boolean) {
+    if (o && o !== ojos) {
+      ojos = o;
+      cambio = performance.now();
+    }
+    if (m) mirada = m;
+    if (mej !== undefined) mejillas = mej;
+  }
+
+  // Cambios pendientes dentro de la línea actual, según su avance.
+  let momentos: Momento[] = [];
+  let lineaActual: Extract<Paso, { t: 'dialogo' }> | null = null;
+  const prepararLinea = (l: Extract<Paso, { t: 'dialogo' }>) => {
+    lineaActual = l;
+    mirar(l.ojos, l.mira);
+    momentos = [...(l.momentos ?? [])].sort((a, b) => a.en - b.en);
+  };
+  let inicioLinea = 0;
+  let duracionEstimada = 0;
+  let progresoCongelado = 0;
+  function terminarLinea() {
+    hablando = false;
+    for (const m of momentos) mirar(m.ojos, m.mira, m.mejillas);
+    momentos = [];
+  }
+  function progresoLinea(ahora: number): number {
+    const voz = audioTaller.progresoVoz();
+    if (hablando && voz !== null) return voz;
+    if (pausado) return progresoCongelado;
+    return Math.min(1, (ahora - inicioLinea) / duracionEstimada);
+  }
 
   let i = 0;
   let idDialogo = $state('');
@@ -51,8 +86,14 @@
     switch (paso.t) {
       case 'gesto':
         if (paso.pose) pose = paso.pose;
-        if (paso.ojos) ojos = paso.ojos;
-        if (paso.mejillas !== undefined) mejillas = paso.mejillas;
+        mirar(paso.ojos, paso.mira, paso.mejillas);
+        break;
+      case 'dialogo':
+        // Al saltar a una banderita, cada línea pasada deja los ojos como terminó.
+        if (silencioso) {
+          mirar(paso.ojos, paso.mira);
+          for (const m of paso.momentos ?? []) mirar(m.ojos, m.mira, m.mejillas);
+        }
         break;
       case 'accion':
         if (paso.que === 'quitar-tela') escena.tela = false;
@@ -79,6 +120,7 @@
       aplicar(paso);
       switch (paso.t) {
         case 'dialogo':
+          prepararLinea(paso);
           decir(paso.id);
           return;
         case 'gesto':
@@ -112,6 +154,8 @@
     idDialogo = id;
     texto = TEXTOS.get(id) ?? '';
     esperando = true;
+    inicioLinea = performance.now();
+    duracionEstimada = Math.max(1800, texto.length * 62);
     // Si el paso siguiente pide una acción, el indicador sale con la frase
     // que la pide («Anda, destápalo tú»), como en Ponder.
     if (PASOS[i]?.t === 'pedir') {
@@ -122,7 +166,7 @@
     hablando = false;
     if (voz) {
       hablando = true;
-      audioTaller.hablar(urlVoz(id), () => (hablando = false));
+      audioTaller.hablar(urlVoz(id), terminarLinea);
     }
   }
 
@@ -131,6 +175,8 @@
     audioTaller.callar();
     hablando = false;
     esperando = false;
+    for (const m of momentos) mirar(m.ojos, m.mira, m.mejillas);
+    momentos = [];
     ejecutar();
   }
 
@@ -144,12 +190,14 @@
     if (terminado) return;
     pausado = !pausado;
     if (pausado) {
+      progresoCongelado = progresoLinea(performance.now());
       audioTaller.pausarVoz();
       if (temporizador) {
         clearTimeout(temporizador.id);
         temporizador.restante = Math.max(0, temporizador.fin - performance.now());
       }
     } else {
+      inicioLinea = performance.now() - progresoCongelado * duracionEstimada;
       if (hablando) audioTaller.reanudarVoz();
       if (temporizador) {
         const { fn, restante } = temporizador;
@@ -160,8 +208,10 @@
 
   function repetir() {
     if (!idDialogo || pausado || !voz) return;
+    if (lineaActual) prepararLinea(lineaActual);
+    inicioLinea = performance.now();
     hablando = true;
-    audioTaller.hablar(urlVoz(idDialogo), () => (hablando = false));
+    audioTaller.hablar(urlVoz(idDialogo), terminarLinea);
   }
 
   function irA(k: number) {
@@ -171,6 +221,8 @@
     escena = inicial();
     pose = 'quieto';
     ojos = 'normal';
+    mirada = 'frente';
+    momentos = [];
     mejillas = false;
     anotacion = null;
     pidiendo = false;
@@ -234,8 +286,15 @@
   });
 
   function dibujar(p: Pincel, t: number) {
+    if (momentos.length && !pausado) {
+      const avance = progresoLinea(t);
+      while (momentos.length && momentos[0].en <= avance) {
+        const m = momentos.shift()!;
+        mirar(m.ojos, m.mira, m.mejillas);
+      }
+    }
     dibujarBanco(p, escena);
-    dibujarStereo(p, 100, 117, { pose, ojos, mejillas, hablando: hablando && !pausado, t: pausado ? 0 : t });
+    dibujarStereo(p, 100, 117, { pose, ojos, mirada, cambio, mejillas, hablando: hablando && !pausado, t: pausado ? 0 : t });
   }
 
   // Lo que se identifica en pausa (Ponder: pausar e identificar).

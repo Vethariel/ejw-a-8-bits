@@ -127,6 +127,31 @@ Con el estilo steampunk, Stereo es una pieza más del taller, del mismo latón y
 - **El texto siempre está.** El cuadro muestra la línea aunque la voz esté apagada; la voz dice exactamente lo que dice el cuadro (ver [docs/guion/voz/README.md](guion/voz/README.md)).
 - **Los gestos se ven:** Stereo se mueve como dice el guion (`gesto:`), sin animaciones de relleno mientras el estudiante mira una gráfica.
 
+#### Los ojos de Stereo
+
+Stereo no tiene boca ni cejas: lo que siente se ve en los ojos. Son formas simples de 3 × 3 píxeles dentro del visor. Lo expresivo está en la forma, en hacia dónde miran y en cuándo cambian, no en el detalle. El prototipo los muestra todos en la pantalla de revisión «Ojos de Stereo».
+
+| Expresión | Forma | Cuándo |
+|---|---|---|
+| Normal | ■ ■ | Escucha, explica |
+| Brillantes | ■ ■ más claros, con un punto de luz | Ilusión, orgullo. Con la perilla en la mano, es la señal del trato «¿Y se oye?» (M0-E11) |
+| Estrellas | ✚ ✚ que laten: de un punto a una cruz grande y de vuelta | La emoción grande: «lo mejor», el sueño de los dos canales |
+| Feliz | ^ ^ | Saluda, celebra, se avergüenza con cariño |
+| Tierno | u u | Ternura, nostalgia dulce |
+| Risa | > < que saltan mientras habla | Se ríe de sí mismo |
+| Sorpresa | dos anillos | Se le escapa algo, se da cuenta, espera una respuesta |
+| Duda | un ojo a medio cerrar | Algo no cuadra; antes de abrir el manual |
+| Entornados | párpados planos a media altura | Concentrado, serio o cómplice |
+| Guiño | uno abierto, uno ^ | Un secreto, «eso lo dejamos para después» |
+| Triste | párpados bajos, caídos hacia afuera | Una pena pequeña |
+| Apagados | la forma triste, con menos luz | Solo para la consola anterior: «sus ojos bajan un poco de brillo» (M0-E01) |
+
+- **Mirada.** Los ojos se corren dentro del visor hacia lo que nombra la frase: la consola, la foto, el televisor, el estudiante. Así enseñan dónde mirar sin un rótulo. Por ejemplo, en la mesa, cuando se enciende un aviso, Stereo mira el panel de avisos.
+- **Cambian dentro de la frase.** Cada cuadro empieza con una expresión y puede cambiar en un punto de la línea, sincronizado con la voz. Por ejemplo, en «uno que suena a tu izquierda y otro a tu derecha» la mirada va de un lado al otro, y al terminar aparecen las estrellas.
+- **Parpadean al cambiar** y, de vez en cuando, en reposo. No parpadean en reposo los ojos cerrados (feliz, tierno, risa, guiño), las estrellas, que ya laten solas, ni la sorpresa.
+- **Los ojos brillantes no se gastan de adorno.** Con la perilla en la mano son la señal del trato «¿Y se oye?»; una reacción a lo que hace el estudiante usa otra expresión.
+- **Las equivocaciones tienen su secuencia:** confianza (brillantes o feliz), duda cuando la herramienta lo contradice, sorpresa al abrir el manual y feliz o risa al corregirse, nunca triste. Equivocarse no es una pena (narrativa, «Sin vergüenza»).
+
 ### Reglas
 
 1. **Nada decorativo en la zona de estudio** (sec. 4). Junto a la gráfica y la ecuación solo va lo que enseña. El estilo 8-bit se aplica también a los objetos que enseñan: la señal, el espectro, el fasor.
@@ -253,6 +278,7 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
   - *Propuesta:*
     - **Instrucciones:** se toman las de [narrativa.md](narrativa.md#instrucciones-del-guion) como lista cerrada. Cada una lleva su identificador (`M0-E01-03`) y su comentario después de `#`, como en las escenas aprobadas.
     - **Anclajes:** se nombran `herramienta.parte`; por ejemplo, `generador.frecuencia`, `osciloscopio.traza` o `ecuacion.omega`.
+    - **Ojos:** cada `dialogo:` lleva su expresión y su mirada, con los cambios dentro de la línea. Por ejemplo, `ojos: brillantes, mira: frente; 35 % mira: izq; 60 % mira: der; 82 % ojos: estrellas`. Los anota el escritor al escribir la escena y los revisa el evaluador. Las escenas ya aprobadas los reciben en una pasada aparte, como hizo el prototipo con M0-E01.
     - **Comprobación:** un script revisa que los identificadores sean únicos y que ningún cuadro pase de 140 caracteres. También revisa que cada anclaje exista en su herramienta y que cada `retro:` y `reaccion:` apunte a un reto existente.
   - *Listo cuando:* las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan el script sin cambios de contenido.
   - *Quién:* quien programe el motor; Daniel aprueba.

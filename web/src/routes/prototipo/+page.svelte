@@ -3,13 +3,14 @@
   import { onMount } from 'svelte';
   import { audioTaller } from '#lib/prototipo/audio.ts';
   import Banco from '#lib/prototipo/Banco.svelte';
+  import Expresiones from '#lib/prototipo/Expresiones.svelte';
   import Inicio from '#lib/prototipo/Inicio.svelte';
   import Mesa from '#lib/prototipo/Mesa.svelte';
 
   // Prototipo de la interfaz del taller (diseno.md, pendientes: «Prototipo del
-  // taller steampunk»). Tres pantallas: inicio, el banco de M0-E01 y la
-  // primera mesa. La barra de revisión de arriba está fuera de la ficción.
-  type Pantalla = 'inicio' | 'banco' | 'mesa-e05' | 'mesa-e11';
+  // taller steampunk»). Inicio, el banco de M0-E01, la primera mesa y la
+  // hoja de los ojos de Stereo. La barra de revisión de arriba está fuera de la ficción.
+  type Pantalla = 'inicio' | 'banco' | 'mesa-e05' | 'mesa-e11' | 'ojos';
   let pantalla = $state<Pantalla>('inicio');
 
   async function ir(p: Pantalla) {
@@ -17,11 +18,11 @@
     pantalla = p;
   }
 
-  // Enlace directo para revisar: /prototipo/?pantalla=banco (o mesa-e05, mesa-e11).
+  // Enlace directo para revisar: /prototipo/?pantalla=banco (o mesa-e05, mesa-e11, ojos).
   // Sin el gesto de «Pulsa para empezar», la voz no suena hasta el primer clic.
   onMount(() => {
     const pedida = new URLSearchParams(location.search).get('pantalla');
-    if (pedida === 'banco' || pedida === 'mesa-e05' || pedida === 'mesa-e11') pantalla = pedida;
+    if (pedida === 'banco' || pedida === 'mesa-e05' || pedida === 'mesa-e11' || pedida === 'ojos') pantalla = pedida;
   });
 
   const OPCIONES: [Pantalla, string][] = [
@@ -29,6 +30,7 @@
     ['banco', 'Banco · M0-E01'],
     ['mesa-e05', 'Mesa · M0-E05'],
     ['mesa-e11', 'Mesa · M0-E11'],
+    ['ojos', 'Ojos de Stereo'],
   ];
 </script>
 
@@ -42,6 +44,8 @@
       <Inicio onempezar={() => (pantalla = 'banco')} />
     {:else if pantalla === 'banco'}
       <Banco onfin={() => ir('mesa-e05')} />
+    {:else if pantalla === 'ojos'}
+      <Expresiones />
     {:else}
       <Mesa momento={pantalla === 'mesa-e05' ? 'M0-E05' : 'M0-E11'} />
     {/if}
