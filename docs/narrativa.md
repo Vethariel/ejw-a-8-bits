@@ -313,7 +313,8 @@ guion:
 
 ## Pendientes
 
-- [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo.
+- [ ] Nombre definitivo de la consola y del chip, y el aspecto de Stereo. Ya establecido en M0-E01: habla por un solo parlante en la rejilla del pecho.
+- [ ] Voz de audio de Stereo: decidir si sus diálogos tendrán sonido (voz o efectos) y cómo convive con la regla de que los sonidos de interfaz callan mientras suena un experimento.
 - [ ] Escribir las páginas del manual de Stereo, cada una con su sección de Lathi.
 - [ ] Comprobar con el usuario cero que las equivocaciones de Stereo aclaran y no confunden.
 - [ ] Transcribir las partituras sugeridas y decidir qué capa de la canción gana cada módulo.
