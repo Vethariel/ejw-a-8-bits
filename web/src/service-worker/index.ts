@@ -10,7 +10,9 @@ import { asset, resolve } from '$app/paths';
 const CACHE = `ejw-${version}`;
 
 // Los navegadores actuales usan WOFF2: no hace falta guardar TTF ni WOFF.
-const omitir = (ruta: string) => /\.(ttf|woff)$/.test(ruta);
+// La voz de Stereo (static/voz/) pesa varios megas: no se descarga al instalar,
+// sino al reproducir cada línea (y desde ahí queda en la caché).
+const omitir = (ruta: string) => /\.(ttf|woff)$/.test(ruta) || ruta.includes('/voz/');
 
 const ARCHIVOS = [
   ...immutable.map(({ path }) => resolve(path)),
