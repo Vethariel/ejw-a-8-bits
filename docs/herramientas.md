@@ -28,7 +28,7 @@ Las herramientas habilitan estas formas de reto, además de la opción múltiple
 | **Marcar** | Pone un marcador en la gráfica donde predice que aparecerá algo, y después se revela | Marcar en el espectro dónde caerá el alias |
 | **Ajustar** | Lleva un control al valor que cumple una condición | Encontrar el escalón E que equilibra los dos ruidos |
 | **Comparar A/B** | Oye o ve dos versiones y dice cuál es cuál | ¿Cuál tiene 8 bits y cuál 4? |
-| **Reconocer** | Oye un sonido y lo clasifica | ¿Es aliasing o ruido de cuantización? |
+| **Reconocer** | Oye un sonido o mira una gráfica y lo clasifica | ¿Es aliasing o ruido de cuantización? |
 | **Construir** | Arma una señal o una configuración que cumpla una meta | Sumar armónicos hasta parecerse a una cuadrada |
 | **Detectar el error** | Decide si Stereo tiene razón antes de que Stereo consulte su manual | «¿Stereo subió una octava?» (ver [narrativa.md](narrativa.md#las-equivocaciones-de-stereo)) |
 

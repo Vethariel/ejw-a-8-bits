@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E11. La próxima es M0-E12.
+**Última escena aprobada:** M0-E12. La próxima es M0-E13.
 
 ## Términos presentados
 
@@ -17,6 +17,10 @@
 | valor RMS | M0-E07 | «La raíz de la potencia» (M0-E07-36); «la altura que tendría una señal quieta, plana, que llevara la misma potencia que el tono» (M0-E07-37); «raíz de la media del cuadrado» (M0-E07-38). En un tono, la amplitud por 0,707 (M0-E07-47) |
 | decibelio (dB) | M0-E07 | «Compara dos potencias: dice cuántas veces es mayor una que la otra, en una escala que encoge los números grandes» (M0-E07-51); 100 veces más potencia, 20 dB más (M0-E07-55); 10 dB, diez veces (M0-E07-58, 68) |
 | espectro | M0-E10 | «El mapa de las frecuencias de una señal»; a lo largo va la frecuencia, de lo grave a lo agudo (M0-E10-22); un tono es una sola raya (M0-E10-23); la altura dice cuánta amplitud lleva esa frecuencia (M0-E10-28). Unidad nueva: kHz, «mil hercios» (M0-E10-36) |
+| continua | M0-E12 | «Una señal así, que existe en todo instante» (M0-E12-12) |
+| discreta | M0-E12 | «Una señal que solo existe en instantes separados»; «continua o discreta habla del tiempo: del cuándo» (M0-E12-19) |
+| digital | M0-E12 | «Si solo puede tomar unos pocos valores permitidos» (M0-E12-26) |
+| analógica | M0-E12 | «Si puede tomar cualquiera, como la curva lisa»; «analógica o digital habla de los valores: del cuánto» (M0-E12-26, 27) |
 | periodo | M0-E05 | «Cuánto tarda una sola vuelta»; a 440 Hz, 1/440 de segundo (M0-E05-46, 47) |
 
 Ninguno todavía. «Mono», «estéreo» y «canal de salida» se usaron en su sentido cotidiano, no como términos del curso; el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
@@ -136,6 +140,16 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - El tono se calló; osciloscopio en sus escalas de siempre, frecuencia en 400 Hz, amplitud 0,3.
 - El osciloscopio tiene dos botoncitos nunca usados, con dibujos de puntitos y de escaloncitos. Stereo señaló el cuarto objetivo («el viaje que hará tu canción») y preguntó qué dibujan.
 
+**M0-E12:**
+- El osciloscopio puede congelar la pantalla: el dibujo se queda aunque el tono se calle.
+- Los dos botoncitos cambian cómo mira la pantalla, no lo que recibe el parlante. Puntitos: la curva solo en instantes separados (ocho por vuelta). Escaloncitos: siete rayitas tenues de valores permitidos (de −0,3 a 0,3) y la curva pegada a la más cercana, como una escalera.
+- El tiempo («el cuándo») y los valores («el cuánto») se preguntan por separado: hay cuatro combinaciones. El estudiante clasificó cuatro ventanitas. La favorita de Stereo es la de los puntitos libres: «tener huecos no la hace digital».
+- Trato es trato: con los escaloncitos encendidos, el tono sonó igual, porque al parlante le sigue llegando la curva lisa. Stereo prometió fabricar «una escalera de verdad» en otra mesa y volver a preguntar qué se oye.
+- Dentro de un chip todo son puntitos y escalones. En otras mesas convertirán sonidos de verdad en puntitos y escalones, y el estudiante decidirá cuántos de cada uno.
+- El manual del estudiante tiene una cuarta página: «Continua, discreta, analógica, digital».
+- La canción del estudiante todavía no existe: «Ni una nota». Stereo le preguntó si ya le suena algo.
+- Al final: tono callado, botoncitos apagados, 400 Hz, amplitud 0,3.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -190,7 +204,9 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | ¿Cómo se verá en el osciloscopio un tono más lento que el barrido? | M0-E10 | M0-E11 | cumplida en M0-E11 |
 | El aviso tapado con un papelito: «ese lo destapamos más adelante» | M0-E11 | módulo 5 (aviso de «se oirá plegada») | abierta |
 | El trato «¿Y se oye?» (etiqueta en el osciloscopio) | M0-E11 | puede volver en cualquier gráfica engañosa | abierta, sin escena fija |
-| Los dos botoncitos del osciloscopio (puntitos y escaloncitos) | M0-E11 | M0-E12 | abierta |
+| Los dos botoncitos del osciloscopio (puntitos y escaloncitos) | M0-E11 | M0-E12 | cumplida en M0-E12 |
+| Convertir sonidos de verdad en puntitos y escalones; el estudiante decidirá cuántos | M0-E12 | módulos 5 y 6 | abierta |
+| «Una escalera de verdad», que llegue al parlante, y volver a preguntar qué se oye | M0-E12 | M6-E04 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -236,7 +252,10 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | «Un trueno lejano. ¡Bum… bum… bum!»; «callar nuestro trueno… el que nunca llegó a sonar» | M0-E11 |
 | «Yo, que no tengo orejas, me fío de lo que veo»; «aquí las orejas las pones tú» | M0-E11 |
 | La etiqueta «¿Y se oye?», pegada torcida (objeto recurrente posible) | M0-E11 |
+| «Trato es trato»: primera vuelta de «¿Y se oye?» | M0-E12 |
+| «Como si la pantalla parpadeara» (los puntitos) | M0-E12 |
+| «Y todavía no existe. Ni una nota.» | M0-E12 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E11):** complicidad: Stereo y el estudiante descubrieron que una gráfica clarísima puede no oírse e hicieron un trato («¿Y se oye?»); Stereo señala dos botoncitos del osciloscopio que nunca han usado.
+**Emoción al final de la última escena (M0-E12):** anticipación: el estudiante distingue el cuándo del cuánto, e imagina su canción, todavía sin escribir, hecha puntitos y escalones dentro de la EJW-8; Stereo le pregunta si ya le suena algo.
