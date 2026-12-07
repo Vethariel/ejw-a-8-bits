@@ -16,7 +16,9 @@ Cadena, en orden (cada etapa usa una idea del curso):
   3. Eco de 7 ms con realimentación de 0,45: la caja metálica (sistema LTI).
   4. Retención de muestra x2 y cuantización a 12 bits: textura de 8 bits
      (módulos 5 y 6).
-  5. Mezcla con un 20 % de la voz limpia y normalización a 0,9 de pico.
+  5. Mezcla con un 20 % de la voz limpia.
+  6. Volumen: cada línea se acerca a medias (50 %) a un volumen común de
+     -24,5 dB RMS, con un tope de pico de 0,95.
 """
 
 import subprocess
@@ -37,6 +39,9 @@ ECO_MS = 7
 ECO_REALIMENTACION = 0.45
 BITS = 12
 DIEZMO = 2
+PICO_MAX = 0.95      # tope de pico de la salida, por seguridad
+REFERENCIA_DB = -24.5  # volumen RMS típico de las líneas de Matheus (mediana de M0-E01 a M0-E03)
+ACERCAMIENTO = 0.5   # 1: conserva el volumen original; 0: todas las líneas igual
 
 
 def leer(ruta: Path) -> np.ndarray:
@@ -67,7 +72,24 @@ def filtrar(x: np.ndarray, fs: int = FS) -> np.ndarray:
     y = np.round(y * q) / q
     # 5. Mezcla con la voz limpia.
     salida = SECO * x / np.abs(x).max() + (1 - SECO) * y
-    return 0.9 * salida / np.abs(salida).max()
+    # 6. Volumen: la línea se acerca a medias a un volumen común. Una línea
+    #    [whispers] 6 dB por debajo de lo normal queda 3 dB por debajo: sigue
+    #    sonando más baja, pero el salto con la línea siguiente es la mitad.
+    #    (Normalizar cada línea a su pico subía las suaves de 7 a 10 dB; copiar
+    #    su volumen tal cual dejaba saltos bruscos entre líneas.)
+    original_db = 20 * np.log10(rms(x / 32768))
+    objetivo_db = REFERENCIA_DB + ACERCAMIENTO * (original_db - REFERENCIA_DB)
+    salida *= 10 ** (objetivo_db / 20) / rms(salida)
+    pico = np.abs(salida).max()
+    if pico > PICO_MAX:
+        salida *= PICO_MAX / pico
+    return salida
+
+
+def rms(x: np.ndarray) -> float:
+    """Valor RMS de las partes con voz (ignora los silencios)."""
+    voz = x[np.abs(x) > 1e-3]
+    return float(np.sqrt(np.mean((voz if voz.size else x) ** 2)))
 
 
 def escribir(ruta: Path, y: np.ndarray, fs: int = FS) -> None:
