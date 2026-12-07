@@ -54,7 +54,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 - [narrativa.md](narrativa.md): sobre todo las secciones **Stereo** (personalidad, cómo habla, términos por módulo, equivocaciones y manual), **Conflicto y emoción** y **Reglas de la narrativa**.
 - [modulos.md](modulos.md): los objetivos, las fórmulas y las concepciones erróneas del módulo de la tarea.
 - [herramientas.md](herramientas.md): qué muestra cada herramienta y sus mecánicas de reto.
-- `guion/stereo-lineas.md`: las líneas aprobadas son el ejemplo de la voz.
+- `guion/stereo-lineas.md`: las líneas marcadas «excelente» y «valido» son el ejemplo de la voz; las que tienen un comentario muestran lo que no se hace.
 - `guion/escaleta.md` y `guion/bitacora.md`, cuando la tarea es una escena: qué escena toca, y todo lo que ya pasó antes de ella.
 
 **Voz de Stereo:**
@@ -84,6 +84,13 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 18. No contradigas la bitácora. Si algo nuevo se anuncia, regístralo como promesa abierta; si se cumple una promesa, márcala como cumplida.
 19. Al final de la entrega incluye una sección «Cambios a la bitácora» con lo que la escena agrega.
 
+**Naturalidad y emoción** (de la evaluación del equipo a las líneas de referencia):
+20. **Los momentos clave no se comprimen.** Una revelación, el sueño de Stereo, terminar un bloque o un cabo suelto con carga emocional ocupan los cuadros que necesiten, con pausas y reacciones. Un momento así resumido en un cuadro es un defecto, aunque quepa en 140 caracteres. La regla 6 dice una idea por cuadro, no un cuadro por momento.
+21. **Nada de cierres típicos de IA:** eslóganes («…nunca falla»), antítesis de remate («una curva, no un muro»), moralejas («así se trabaja en el taller») ni frases que resumen lo que ya se vio. Termina con algo concreto: un gesto, una pregunta o lo que pasa a continuación.
+22. **Que el final de un cuadro tenga personalidad.** No cierres con pura información de presentación («…el robot que ayudó a diseñar los chips»); deja la exposición en medio y termina con algo vivo.
+23. **Después de un error, nada que pueda leerse como sarcasmo.** Nada de exclamaciones de elogio («¡qué buena apuesta!»). Reconoce el razonamiento con calma y concreción: qué tenía de sensato la idea.
+24. **Stereo habla dentro del mundo.** Sin etiquetas de la interfaz al inicio de una frase («Banco libre:»); lo que la pantalla ya dice, Stereo no lo anuncia como un rótulo.
+
 ## Rúbrica de evaluación
 
 El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple todos los puntos que aplican al nivel.
@@ -99,6 +106,8 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 - [ ] Cada término nuevo aparece con su explicación simple la primera vez.
 - [ ] No hay marcas de género hacia el estudiante ni para Stereo.
 - [ ] El tono es amable y claro; ninguna línea es burlona, condescendiente o puro tecnicismo.
+- [ ] Ningún momento clave está comprimido en un solo cuadro (regla 20).
+- [ ] No hay cierres típicos de IA, finales planos, elogios que suenen a sarcasmo ni etiquetas de la interfaz en el diálogo (reglas 21 a 24).
 
 **Pedagogía (niveles 2 y 3):**
 - [ ] Cada objetivo del módulo tiene al menos un reto, y cada reto apunta a un objetivo.
