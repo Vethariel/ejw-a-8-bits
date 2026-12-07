@@ -213,7 +213,7 @@ Convención: en las escenas que completan un bloque, «Qué pasa» numera los ci
 - **Reto:** —
 - **Equivocación:** —
 - **Decisión:** —
-- **Términos nuevos:** —
+- **Términos nuevos:** oscilador
 - **Emoción:** Expectativa → expectativa concreta (el primer bloque es el oscilador)
 - **Anuncia / cumple:** Recuerda M0-E15.
 
@@ -243,13 +243,13 @@ Convención: en las escenas que completan un bloque, «Qué pasa» numera los ci
 
 ### M1-E04. La flecha que gira
 - **Momento:** 4. El concepto
-- **Qué pasa:** En el fasorscopio aparece una flecha quieta y su sombra sobre el eje real. Stereo pregunta cuántas veces sube y baja la sombra si la flecha da una vuelta por segundo, y la hace girar. Luego el estudiante la lleva a 440 vueltas por segundo y se oye un la.
+- **Qué pasa:** En el fasorscopio aparece una flecha quieta y su sombra sobre el eje real. Stereo pregunta cuántas veces va y viene la sombra si la flecha da una vuelta por segundo, y la hace girar. Luego el estudiante la lleva a 440 vueltas por segundo y se oye un la.
 - **Herramientas:** Fasorscopio; Parlante del taller
 - **Objetivos:** 1.1
-- **Reto:** Opción múltiple: «una vuelta por segundo, ¿cuántas veces sube y baja la sombra?»; ajustar el giro a 440 Hz
+- **Reto:** Opción múltiple: «una vuelta por segundo, ¿cuántas veces va y viene la sombra?»; ajustar el giro a 440 Hz
 - **Equivocación:** —
 - **Decisión:** —
-- **Términos nuevos:** fasor, giro
+- **Términos nuevos:** fasor, giro, radián, eje real, eje imaginario, j, número complejo (y la fórmula de Euler, e^{jωt} = cos ωt + j sen ωt)
 - **Emoción:** Confianza → maravilla (la primera nota sale de una flecha)
 - **Anuncia / cumple:** Recuerda la frecuencia y el periodo del módulo 0.
 
@@ -261,7 +261,7 @@ Convención: en las escenas que completan un bloque, «Qué pasa» numera los ci
 - **Reto:** Detectar el error: «¿la nota tiene una sola raya, como dice Stereo?»
 - **Equivocación:** Una nota es un solo fasor. (1) Stereo lo afirma y muestra un solo fasor. (2) El espectro de la nota tiene dos rayas, en +f y en −f. (3) El estudiante opina. (4) Manual: «Una sinusoide real son dos fasores conjugados». (5) «Yo creía que… pero en realidad…, porque…».
 - **Decisión:** —
-- **Términos nuevos:** conjugado, espectro bilateral
+- **Términos nuevos:** conjugado, espectro bilateral, sinusoide
 - **Emoción:** Maravilla → sorpresa (hay una raya escondida)
 - **Anuncia / cumple:** Recuerda la página doblada del manual (M0-E08).
 

@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E15 (fin del módulo 0). La próxima es M1-E01, después del punto de control con Andrew.
+**Última escena aprobada:** M1-E05 (tanda A del módulo 1). La próxima es M1-E06. El punto de control del módulo 0 con Andrew sigue pendiente.
 
 ## Términos presentados
 
@@ -30,6 +30,17 @@
 | canal | M0-E14 | «El camino por donde viaja la señal, del transmisor al receptor»; la cuerda (M0-E14-21). En la EJW-8: el cable del suelo, de la consola al televisor. Distinto de los «canales de salida» del sueño de Stereo, «por dónde sale el sonido, uno a cada lado» (M0-E14-23, 24) |
 | distorsión | M0-E14 | «La señal cambia de forma por el camino. Nadie le agrega nada, pero ya no es la que salió»; la cuerda floja o que roza (M0-E14-37, 38) |
 | ruido | M0-E14 | «Algo ajeno, casi siempre al azar, que se le suma»; golpecitos en la cuerda (M0-E14-39) |
+| oscilador | M1-E01 | «La pieza que hace girar ese algo, vuelta tras vuelta, a la medida de cada nota» (M1-E01-28); es la primera silueta del chip |
+| fasor | M1-E04 | «Esta flecha que gira se llama fasor» (27); su largo es la amplitud (29); «un número complejo que gira» (37); cada tono «se puede mirar así: como la sombra de una flecha que gira» (25) |
+| giro | M1-E04 | «Lo rápido que gira un fasor» (40); ω = 2πf = 2π/T, «las vueltas de cada segundo, en radianes» (44) |
+| radián (unidad) | M1-E04 | «Una vuelta entera son 2π radianes, poco más de seis» (41); el 2π del generador «era una vuelta entera» (43) |
+| eje real | M1-E04 | La línea horizontal, la de la sombra: «lo único que le llega al parlante» (33) |
+| eje imaginario | M1-E04 | «La que va de arriba abajo» (35) |
+| j | M1-E04 | Marca del eje imaginario: «lo que se mide hacia arriba lleva una j delante» (35) |
+| número complejo | M1-E04 | La pareja «cuánto hacia el lado y cuánto hacia arriba, con su j» (36, 37) |
+| espectro bilateral | M1-E05 | «El mapa con sus dos lados, a la izquierda y a la derecha del cero» (15); eje parejo de −1000 a +1000 Hz |
+| conjugado | M1-E05 | «La gemela en espejo de la primera, reflejada en el eje real» (51); «mismo largo y mismo ritmo, pero gira al revés» (52) |
+| sinusoide | M1-E05 | «El nombre de manual para la onda lisa de un tono» (M1-E05-47); «real» quiere decir «que vive en el eje real. La que suena» (M1-E05-48) |
 
 «Mono», «estéreo» y «canal de salida» se usan en su sentido cotidiano, no como términos del curso. «Canal» ya tiene dos sentidos en la historia: el camino del viaje (M0-E14) y los canales de salida del sueño; el tercero, los canales del chip, llega en el módulo 2. Además, el sueño de Stereo se nombra siempre como «dos canales de salida» o «uno a cada lado», para no confundirlo con los canales del chip (módulo 2).
 
@@ -198,11 +209,52 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - **La EJW-8 se queda leyendo {cancion} en bucle, en silencio**, con la lucecita encendida: «No la pares. Que se la vaya aprendiendo». Stereo cerró la tapa.
 - El final pide al estudiante «Empezamos», que lleva a la próxima mesa; la consola sigue leyendo {cancion} en silencio.
 
+**M1-E01:**
+- La EJW-8 sigue leyendo {cancion} en bucle, en silencio, con la lucecita encendida; la barrita del televisor, quieta.
+- Stereo hizo notar que desde el primer tono habla de «vueltas» y nunca dijo qué da vueltas.
+- El pedido: cada nota que salga de la consola empieza por algo que gira, rapidísimo, cientos de vueltas por segundo, sin parar mientras dure la nota. Si nada gira, no hay nota; dentro de la EJW-8 no gira nada.
+- Stereo escribió «oscilador» en letra pequeña junto a la primera silueta, con un cabo de lápiz gastado de la caja de los tornillos; no usó el lápiz del estudiante ni tocó el «?».
+- El oscilador «no se compra hecho»: hay que construirlo y «enseñarle a girar con tus notas».
+- La segunda mesa, junto a la primera: una pantalla redonda, apagada, con una cruz pintada en el centro (su nombre todavía no se dice).
+- Stereo miró la nota de la fábrica y la tira de la partitura, sin hablar.
+
+**M1-E02:**
+- Bajo la pantalla redonda de la segunda mesa hay una perilla grande y un botón con un parlantito dibujado.
+- Los cinco objetivos del módulo 1 quedaron en una hoja de taller colgada en el borde de la segunda mesa. Textos: (1) relacionar qué tan rápido gira una flecha con la frecuencia y el periodo de la onda que dibuja; (2) armar con flechas que giran la onda de una nota de verdad y encontrar en el analizador la huella que deja; (3) predecir, sumando flechas, cuándo dos tonos de la misma frecuencia se ayudan y cuándo se estorban, y comprobarlo de oído; (4) explicar, con una flecha en cámara lenta, una rareza del mapa de frecuencias de esta mesa; (5) reconocer en el giro y de oído cuándo una nota sube hasta la misma nota, más aguda, y ubicar en el mapa las notas de {cancion}.
+- Stereo recordó que la fase iba a importar con dos tonos juntos (M0-E06): «es aquí donde importa».
+- Cada nota de {cancion} ocupa un sitio en el mapa de frecuencias; el oscilador girará «a esa medida. A la tuya».
+- Stereo tapó la pantalla del osciloscopio con el trapito para una pregunta de memoria; el generador sigue callado en 400 Hz, amplitud 0,3.
+
+**M1-E03:**
+- Reto de memoria (osciloscopio tapado, manual cerrado): si la frecuencia se duplica, ¿qué pasa con el periodo? Opciones: se duplica / se reduce a la mitad (correcta) / no cambia, depende de la amplitud / se reduce a la cuarta parte.
+- Comprobado en el osciloscopio: 400 Hz, vuelta en la marca de 2,5 ms; 800 Hz, vuelta de 1,25 ms, misma altura, más agudo.
+- Stereo tocó T = 1/f en la fórmula: «En la pantalla redonda te va a hacer falta enseguida».
+- Al final: tono callado, generador en 400 Hz y amplitud 0,3; trapito guardado; Stereo invitó al estudiante a encender la pantalla redonda («Enciéndela tú»).
+
+**M1-E04:**
+- La pantalla redonda es el **fasorscopio**: círculo, cruz, flecha desde el centro, lamparita encima que proyecta la sombra de la punta en el eje real, tira debajo que dibuja la sombra (gira un cuarto de vuelta para verse como el osciloscopio), segunda lamparita lateral para la sombra en el eje imaginario; perilla grande = giro; botón del parlantito = manda la sombra del eje real al parlante.
+- El fasor gira en sentido contrario a las agujas del reloj. Una vuelta por segundo: un viaje de ida y vuelta de la sombra, una vuelta de onda.
+- Fórmulas en pantalla: ω = 2πf = 2π/T; A·e^{jωt} = A cos ωt + j A sen ωt; e^{jωt} = cos ωt + j sen ωt. A cos ωt es la sombra en el eje real (lo que suena, la fórmula del generador); j A sen ωt, la del eje imaginario, no llega al parlante.
+- El estudiante llevó el giro a 440 vueltas por segundo (ω ≈ 2765 rad/s): la flecha es un disco de luz.
+- Primera nota que sale de un fasor: un la de 440 Hz, amplitud 0,3, cuando el estudiante pulsó el parlantito. La EJW-8 sigue muda.
+- Stereo dibujó fasores en cada esquema del taller.
+- Al final: tono apagado; el fasor gira a 440 en silencio (un solo fasor, sin conjugado); Stereo tiene la mano en el cable del analizador.
+
+**M1-E05:**
+- En el mapa de siempre, el la de 0,3 da una raya de 0,3. El analizador tiene un selector de modo bilateral (−1000 a +1000 Hz, 0 en el centro).
+- Tercera equivocación de Stereo: «una nota es un solo fasor»; predijo el lado izquierdo vacío. Salieron dos rayas, +440 y −440, de 0,15 cada una; Stereo dijo que la de la izquierda era «un reflejo». El estudiante opinó (detectar el error) y Stereo reaccionó sin resolver; al medir: «Entre las dos, 0,3: la nota entera. Un reflejo no se lleva la mitad de una nota».
+- El manual se abrió solo en la página de los decibelios («me la sé de memoria… casi»); Stereo pasó de largo «Límites del oído». La página «Una sinusoide real son dos fasores conjugados» tenía la esquina lisa: dibujo de dos flechas gemelas de largo A/2 que giran en sentidos opuestos, reflejadas en el eje real, y dos rayas de A/2 en ±f; Lathi, sec. 2.9 y 2.9.2. Sin la fórmula ½(e^{jωt} + e^{−jωt}) (→ M1-E06).
+- El fasorscopio tiene un botón del conjugado: a una vuelta por segundo, dos flechas de 0,15; la gemela gira en el sentido de las agujas del reloj; una sube cuando la otra baja; sus sombras coinciden en el eje real; la tira dibuja la misma onda. No se mostró la flecha suma ni la lamparita lateral (→ M1-E06).
+- Corrección: «Yo creía que una nota era un solo fasor… son dos fasores conjugados, de la mitad del largo… porque una flecha sola también tiene sombra en el eje imaginario, y la nota no. Su gemela en espejo la lleva al revés».
+- El la volvió a sonar a 440 con el par conjugado (dos rayas de 0,15); sigue sonando hasta que el estudiante lo apague.
+- Sexta página del manual del estudiante: «Una sinusoide real son dos fasores conjugados». Stereo dobló su esquina: «Ya van tres esquinas».
+- Stereo no dijo qué flecha va con qué raya ni usó «frecuencia negativa».
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
 |---|---|---|
-| Oscilador | vacío | — |
+| Oscilador | vacío; nombrado en el plano («oscilador», junto a la primera silueta, que conserva su «?») | M1-E01 |
 | Canales de pulso, triangular y ruido | vacío | — |
 | Filtros de salida | vacío | — |
 | Canal de muestras | vacío | — |
@@ -246,7 +298,7 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | Contar lo que se va a poder hacer en la primera mesa | M0-E03 | M0-E04 | cumplida en M0-E04 |
 | Encender el osciloscopio («¿Le damos al interruptor?») | M0-E03 | M0-E05 | cumplida en M0-E05 |
 | La tercera perilla, la del papelito, «hace algo muy raro con el dibujo» | M0-E05 | M0-E06 | cumplida en M0-E06 |
-| La fase va a importar, «y mucho», cuando suenen dos tonos juntos | M0-E06 | M1-E08 | abierta |
+| La fase va a importar, «y mucho», cuando suenen dos tonos juntos | M0-E06 (recordada en M1-E02) | M1-E08 | abierta |
 | Stereo quiere probar con el medidor «algo que tiene en la cabeza» y pide la perilla de la amplitud | M0-E07 | M0-E08 | cumplida en M0-E08 |
 | El manual del estudiante se irá llenando «mesa a mesa» | M0-E08 | cada equivocación y cada tema | abierta |
 | Jugar con un sonido como plastilina; Stereo busca «un sonido que se pueda estirar» | M0-E04 (recordada en M0-E08) | M0-E09 | cumplida en M0-E09 |
@@ -270,7 +322,11 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | Por la cinta o por el cable, la canción tiene que terminar sonando en el televisor | M0-E14 | M4-E11 y M8-E11 | abierta |
 | El botón de tocar de la EJW-8, que «todavía no ha pulsado nadie» | M0-E14 | M0-E15 | **cumplida en M0-E15** (se pulsó y no sonó nada) |
 | **Cabo suelto: la consola está muda.** {cancion} está cargada y la consola la lee, pero no suena ni una nota | M0-E15 | M1-E11 (la consola ya tiene voz); recordado en M1-E01 | abierta |
-| Empezar por la primera silueta, «la que le da voz a la consola»; lo que lleva dentro, «en la próxima mesa» | M0-E15 | M1-E01 | abierta |
+| Empezar por la primera silueta, «la que le da voz a la consola»; lo que lleva dentro, «en la próxima mesa» | M0-E15 | M1-E01 | cumplida en M1-E01 |
+| Construir el oscilador y «enseñarle a girar con tus notas» | M1-E01 | M1-E10 y M1-E11 | abierta |
+| El sitio de cada nota de {cancion} en el mapa; el oscilador girará «a esa medida. A la tuya» | M1-E02 | M1-E10 y M1-E11 | abierta |
+| Armar la nota con dos flechas | M1-E05 | M1-E06 | abierta |
+| Qué hace una raya en el lado del menos: «eso pide cámara lenta» (la rareza del mapa del objetivo 4) | M1-E02 (aparece en M1-E05) | M1-E07 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -336,7 +392,12 @@ Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 
 | Stereo pulsa el botón otra vez, despacio: «Por mucho cariño que le ponga al botón…» | M0-E15 |
 | Los dos golpecitos en el borde del zócalo vacío (segunda vuelta, de M0-E01) | M0-E15 |
 | «No la pares. Que se la vaya aprendiendo» (la consola leyendo la canción en silencio) | M0-E15 |
+| «Otra vuelta. Y otra… Vueltas.»; el cabo de lápiz («Ese no. Ese es tuyo»); «El nombre se lo puedo poner yo. El signo de interrogación, ni lo toco»; la cruz «como quien mira un reloj sin agujas». | M1-E01 |
+| «que me conozco: empiezo y te lo cuento todo»; el trapito colgado sobre el osciloscopio. | M1-E02 |
+| el trapito retirado de un tirón, «como quien destapa una sorpresa», colgado del hombro; «Eso ya no se te va». | M1-E03 |
+| la lamparita «derecho hacia abajo»; «¿Te suena esa forma?»; «Parece un jeroglífico, pero dice lo que ves»; «¡Ya no la veo girar! Es un disco de luz»; «todavía se me ponen los tornillos de punta»; «me pica la curiosidad: ¿qué dibujará mi viejo amigo?». | M1-E04 |
+| «Te presento a un fasor»; «será un reflejo de la pantalla» / «un reflejo no se lleva la mitad de una nota»; esquina doblada, tercera vuelta (decibelios «me la sé de memoria… casi», la nueva lisa: «la primera vez que me equivoco aquí… que yo recuerde»); «defendiendo un reflejo»; un dedo de cada mano siguiendo las flechas; «Ya van tres esquinas». Reconocimientos: a «Nos pasó igual…», b «Tú viste dos rayas y les creíste. Yo vi dos y me inventé un reflejo», c «Contaste bien: dos rayas…». | M1-E05 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E15):** ganas de oírla: la partitura está dentro de la EJW-8 y la consola la lee en bucle, pero no suena ni una nota; Stereo propone empezar por la primera silueta, la que le da voz, y espera la respuesta del estudiante con el lápiz junto a su «?».
+**Emoción al final de la última escena (M1-E05):** sorpresa: hay una raya escondida en −440; Stereo dobló su tercera esquina y pide que el estudiante arme la nota con sus dos flechas antes de mirar en cámara lenta la raya del lado del menos. La EJW-8 sigue muda, leyendo {cancion} en silencio.

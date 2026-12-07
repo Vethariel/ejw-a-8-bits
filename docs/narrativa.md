@@ -47,7 +47,7 @@ Términos que Stereo incorpora en cada módulo:
 | Módulo | Términos nuevos |
 |---|---|
 | 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, continua y discreta, espectro, sistema de comunicación (fuente, transmisor, canal, receptor y destino), ruido, distorsión |
-| 1 | fasor, giro, conjugado, espectro bilateral, frecuencia negativa, octava |
+| 1 | oscilador, fasor, giro, radián, eje real, eje imaginario, j, número complejo, sinusoide, conjugado, espectro bilateral, frecuencia negativa, octava |
 | 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs, Parseval, envolvente, ataque |
 | 3 | transformada, sinc, bin, ventana, fuga espectral, espectrograma |
 | 4 | filtro, respuesta en frecuencia, frecuencia de corte, respuesta al impulso, convolución, filtro ideal, filtro práctico, causal |
