@@ -3,9 +3,10 @@
  */
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
+import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
 import PrimeraMesaInstrumentos from './PrimeraMesaInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoMesas } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoMesas, type EstadoOsciloscopio } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -100,10 +101,40 @@ export const PRIMERA_MESA: Escenario = {
   instrumentos: PrimeraMesaInstrumentos as Escenario['instrumentos'],
 };
 
+/** La primera mesa en marcha: el osciloscopio y el generador (M0-E05). */
+export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown>> = {
+  stereo: { x: 2, y: 117 },
+  estadoInicial: () => ({
+    osc: false,
+    formula: false,
+    verPeriodo: false,
+    marcaPeriodo: false,
+    hoja: 'colgada',
+    controles: { 'generador.frecuencia': 220, 'generador.amplitud': 0.5 },
+  }),
+  dibujar: (p, _t, e) => dibujarMesa(p, { oscApagado: !e.osc }),
+  cosas: [
+    { nombre: 'El osciloscopio: dibuja la señal mientras ocurre', x: 200, y: 120, w: 688, h: 480 },
+    { nombre: 'El generador: fabrica sonidos de prueba', x: 904, y: 384, w: 296, h: 216 },
+    { nombre: 'El parlante del televisor de pruebas', x: 1232, y: 120, w: 296, h: 480 },
+    { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
+  ],
+  efecto(nombre, e) {
+    if (nombre === 'encender-osc') e.osc = true;
+    else if (nombre === 'ver-periodo') e.verPeriodo = true;
+    else if (nombre === 'marca-periodo') e.marcaPeriodo = true;
+  },
+  mostrar(que, e) {
+    if (que === 'formula') e.formula = true;
+  },
+  instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
+};
+
 /** Dónde ocurre cada escena del prototipo, en orden. */
 export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
   { id: 'M0-E01', titulo: 'La consola muda', escenario: BANCO as unknown as Escenario },
   { id: 'M0-E02', titulo: 'El parlante de pruebas', escenario: TELEVISOR },
   { id: 'M0-E03', titulo: 'Un paseo por el taller', escenario: MESAS as unknown as Escenario },
   { id: 'M0-E04', titulo: 'Lo que vas a poder hacer', escenario: PRIMERA_MESA },
+  { id: 'M0-E05', titulo: 'Un tono en el osciloscopio', escenario: OSCILOSCOPIO as unknown as Escenario },
 ];

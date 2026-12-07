@@ -7,7 +7,7 @@
   import Dialogo from './Dialogo.svelte';
   import type { Escenario, Rect } from './escenario';
   import Lienzo from './Lienzo.svelte';
-  import type { Momento, Paso } from './pasos';
+  import type { Momento, Opcion, Paso, Respuesta } from './pasos';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
 
@@ -93,6 +93,23 @@
   /** La última banderita alcanzada; −1 antes de la primera. */
   let seccion = $state(-1);
   let visitadas = $state(new Set<number>());
+  type Reto = Extract<Paso, { t: 'reto' }>;
+  // svelte-ignore state_referenced_locally
+  const RETOS = new Map(PASOS.filter((p): p is Reto => p.t === 'reto').map((r) => [r.id, r]));
+  /** Lo que respondió el estudiante en cada reto: la clave de la opción o del rango. */
+  const respuestas = new Map<string, string>();
+  /** El reto cuyas opciones se muestran ahora. */
+  let retoActivo = $state<Reto | null>(null);
+  /** Tras la retroalimentación de un ajuste no logrado, la escena vuelve a pedirlo aquí. */
+  let volverA: number | null = null;
+  const OPCIONES_ELEGIBLES = new Set(['opcion-multiple', 'predecir', 'detectar-error', 'reconocer']);
+
+  /** El valor actual de un control, tal como lo dejó el instrumento en el estado. */
+  const valorDe = (ancla: string) => (estado as { controles?: Record<string, number> }).controles?.[ancla];
+
+  /** La respuesta de Stereo a lo que eligió el estudiante. */
+  const respuestaPara = (lista: Respuesta[], clave: string | undefined) => (clave ? lista.find((r) => r.claves.includes(clave)) : undefined);
+
   /** Retos de entorno ya cumplidos (pausar, volver a una banderita): no se repiten. */
   const cumplidos = new Set<string>();
   let cuerdaResaltada = $state(false);
@@ -189,8 +206,34 @@
       switch (paso.t) {
         case 'dialogo':
           prepararLinea(paso);
-          decir(paso);
+          decir(paso.texto, paso.id);
           return;
+        case 'reto':
+          // Un reto ya respondido no se vuelve a pedir al volver a una banderita.
+          if (respuestas.has(paso.id) || !OPCIONES_ELEGIBLES.has(paso.mecanica) || !paso.opciones.length) break;
+          esperando = false;
+          retoActivo = paso;
+          return;
+        case 'retro': {
+          const reto = RETOS.get(paso.reto);
+          const clave = respuestas.get(paso.reto);
+          const r = reto && respuestaPara(paso.grupo === 'retro' ? reto.retro : reto.reaccion, clave);
+          if (!reto || !r) break;
+          const opcion = reto.opciones.find((o) => o.clave === clave);
+          const logrado = reto.rangos ? reto.rangos[0]?.clave === clave : opcion?.correcta;
+          prepararLinea({ ...paso, t: 'dialogo', texto: r.texto, ojos: paso.ojos ?? (logrado ? 'feliz' : 'tierno'), mira: paso.mira ?? 'frente' });
+          // Un ajuste no logrado se puede intentar otra vez.
+          if (reto.rangos && !logrado) volverA = PASOS.findIndex((p) => p.t === 'pedir' && p.modo === 'ajuste' && p.reto === reto.id);
+          decir(r.texto, r.voz);
+          return;
+        }
+        case 'variante': {
+          const r = respuestaPara(paso.variantes, respuestas.get(paso.reto));
+          if (!r) break;
+          prepararLinea({ ...paso, t: 'dialogo', texto: r.texto });
+          decir(r.texto, r.voz);
+          return;
+        }
         case 'gesto': {
           esperando = false;
           // Un gesto con cambios en el camino dura un poco más, para verlos.
@@ -206,8 +249,14 @@
           return;
         case 'pedir':
           if (cumplidos.has(paso.id)) break;
+          // Un ajuste ya logrado no se vuelve a pedir.
+          if (paso.modo === 'ajuste' && paso.reto) {
+            const reto = RETOS.get(paso.reto);
+            if (reto?.rangos && respuestas.get(reto.id) === reto.rangos[0]?.clave) break;
+          }
           esperando = false;
           pidiendo = paso;
+          if (paso.modo === 'ajuste') botones = ['listo'];
           return;
         case 'esperar':
           if (paso.rotulos.length) {
@@ -218,6 +267,10 @@
         case 'sonido':
           if (paso.nombre === 'tono-referencia') audioTaller.tonoReferencia();
           else if (paso.nombre === 'rodilla') audioTaller.rodilla();
+          else if (paso.nombre === 'tono-generador' && audioTaller.fuente !== 'generador') {
+            audioTaller.pararTono();
+            audioTaller.tocarTono(valorDe('generador.frecuencia') ?? 220, valorDe('generador.amplitud') ?? 0.5);
+          }
           break;
         case 'pausa':
           esperando = false;
@@ -234,9 +287,10 @@
     esperando = false;
   }
 
-  function decir(paso: Extract<Paso, { t: 'dialogo' }>) {
-    idDialogo = paso.id;
-    texto = paso.texto;
+  /** Stereo dice una línea: su texto y, si tiene audio, su voz. */
+  function decir(linea: string, vozId: string) {
+    idDialogo = vozId;
+    texto = linea;
     esperando = true;
     inicioLinea = performance.now();
     duracionEstimada = Math.max(1800, texto.length * 62);
@@ -244,31 +298,57 @@
     // pide («Anda, destápalo tú»), como en Ponder. Un «esperar» sin botones
     // es lo mismo que esperar el clic del cuadro.
     const sigue = PASOS[i];
-    if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id)) {
+    if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id) && sigue.modo !== 'ajuste') {
       i++;
       esperando = false;
       pidiendo = sigue;
+    } else if (sigue?.t === 'reto' && !respuestas.has(sigue.id) && OPCIONES_ELEGIBLES.has(sigue.mecanica) && sigue.opciones.length) {
+      // La pregunta y sus opciones salen con la línea que la hace.
+      i++;
+      esperando = false;
+      retoActivo = sigue;
     } else if (sigue?.t === 'esperar' && !sigue.rotulos.length) i++;
     hablando = false;
-    if (voz && CON_AUDIO.has(paso.id)) {
+    if (voz && CON_AUDIO.has(vozId)) {
       hablando = true;
-      audioTaller.hablar(urlVoz(paso.id), terminarLinea);
+      audioTaller.hablar(urlVoz(vozId), terminarLinea);
     }
   }
 
-  function avanzar() {
-    if (pausado || pidiendo || botones.length || terminado || !esperando) return;
+  /** El estudiante elige una opción del reto. */
+  function elegir(o: Opcion) {
+    if (!retoActivo || pausado) return;
+    respuestas.set(retoActivo.id, o.clave);
+    retoActivo = null;
+    audioTaller.clic(true);
     audioTaller.callar();
     hablando = false;
-    esperando = false;
     for (const m of momentos) mirar(m.ojos, m.mira, m.mejillas);
     momentos = [];
     ejecutar();
   }
 
+  function avanzar() {
+    if (pausado || pidiendo || retoActivo || botones.length || terminado || !esperando) return;
+    audioTaller.callar();
+    hablando = false;
+    esperando = false;
+    for (const m of momentos) mirar(m.ojos, m.mira, m.mejillas);
+    momentos = [];
+    if (volverA !== null && volverA >= 0) i = volverA;
+    volverA = null;
+    ejecutar();
+  }
+
   /** Un instrumento o un ancla del lienzo avisa qué tocó el estudiante. */
   function accion(ancla: string) {
-    if (!pidiendo || pausado || pidiendo.ancla !== ancla) return;
+    if (!pidiendo || pausado || pidiendo.ancla !== ancla || pidiendo.modo === 'ajuste') return;
+    // Un control con meta sigue solo cuando llega cerca de ella.
+    if (pidiendo.modo === 'control' && pidiendo.meta !== undefined) {
+      const v = valorDe(ancla);
+      const tolerancia = Math.max(Math.abs(pidiendo.meta) * 0.025, 0.02);
+      if (v === undefined || Math.abs(v - pidiendo.meta) > tolerancia) return;
+    }
     pidiendo = null;
     ejecutar();
   }
@@ -305,6 +385,14 @@
     if (pausado) return;
     botones = [];
     audioTaller.clic(true);
+    // «Listo» de un ajuste: se evalúa el control contra los rangos del reto.
+    if (pidiendo?.modo === 'ajuste' && pidiendo.reto) {
+      const reto = RETOS.get(pidiendo.reto);
+      const v = valorDe(pidiendo.ancla);
+      const rango = v === undefined ? undefined : reto?.rangos?.find((r) => v >= r.desde && v <= r.hasta);
+      if (reto && rango) respuestas.set(reto.id, rango.clave);
+      pidiendo = null;
+    }
     ejecutar();
   }
 
@@ -361,6 +449,8 @@
     mejillas = false;
     anotaciones = [];
     pidiendo = null;
+    retoActivo = null;
+    volverA = null;
     botones = [];
     pausado = false;
     terminado = false;
@@ -420,6 +510,15 @@
       case 'm':
       case 'M':
         audioTaller.alternarSilencio();
+        break;
+      case '1':
+      case '2':
+      case '3':
+      case '4':
+        if (retoActivo) {
+          const o = retoActivo.opciones[Number(e.key) - 1];
+          if (o) elegir(o);
+        }
         break;
     }
   }
@@ -554,6 +653,20 @@
     {/if}
   {/if}
 
+  {#if retoActivo}
+    <div class="reto papel-laton escalon" role="group" aria-label="Elige una opción">
+      {#if retoActivo.pregunta}<p class="pregunta">{retoActivo.pregunta}</p>{/if}
+      <div class="opciones">
+        {#each retoActivo.opciones as o, k (o.clave)}
+          <button type="button" class="opcion" onclick={() => elegir(o)} disabled={pausado}>
+            <span class="letra placa">{k + 1}</span>
+            <span>{o.texto}</span>
+          </button>
+        {/each}
+      </div>
+    </div>
+  {/if}
+
   <Dialogo
     {texto}
     {esperando}
@@ -589,6 +702,43 @@
   }
   .pausado :global(canvas) {
     filter: saturate(0.55) brightness(0.9);
+  }
+  .reto {
+    position: absolute;
+    left: 600px;
+    bottom: 176px;
+    width: 984px;
+    padding: 22px 26px 18px;
+    z-index: 6;
+  }
+  .pregunta {
+    margin: 0 0 12px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+  .opciones {
+    display: grid;
+    gap: 8px;
+  }
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
+    border: 0;
+    background: rgb(196 176 136 / 0.35);
+    color: var(--t-tinta);
+    font: inherit;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .opcion:hover {
+    background: rgb(201 160 58 / 0.4);
+  }
+  .letra {
+    flex: none;
+    font-size: 11px;
   }
   .boton-pausa {
     position: absolute;

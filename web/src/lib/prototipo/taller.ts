@@ -452,3 +452,13 @@ export function dibujarFilaDeMesas(p: Pincel, t: number, e: EstadoMesas): void {
     }
   }
 }
+
+/** La primera mesa en marcha (M0-E05): lo que el guion enciende y muestra, y el valor de cada control. */
+export interface EstadoOsciloscopio {
+  osc: boolean;
+  formula: boolean;
+  verPeriodo: boolean;
+  marcaPeriodo: boolean;
+  hoja: 'nada' | 'colgada';
+  controles: Record<string, number>;
+}

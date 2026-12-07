@@ -40,3 +40,36 @@ describe('M0-E01 desde el guion y su puesta', () => {
     expect(l31 && 'momentos' in l31 ? l31.momentos?.map((m) => m.en) : []).toEqual([0.35, 0.6, 0.82]);
   });
 });
+
+describe('M0-E05: retos', () => {
+  const e05 = pasosDeEscena(readFileSync(join(docs, 'm0', 'M0-E05.md'), 'utf8'), readFileSync(join(docs, 'puesta', 'M0-E05.md'), 'utf8'));
+  const buscar = (id: string) => e05.find((p) => p.id === id);
+
+  it('lee opciones, la correcta y la retroalimentación de cada una', () => {
+    const reto = buscar('M0-E05-29');
+    expect(reto?.t).toBe('reto');
+    if (reto?.t !== 'reto') return;
+    expect(reto.mecanica).toBe('opcion-multiple');
+    expect(reto.opciones.map((o) => [o.clave, o.correcta])).toEqual([
+      ['a', true],
+      ['b', false],
+      ['c', false],
+      ['d', false],
+    ]);
+    expect(reto.retro.map((r) => r.voz)).toEqual(['a', 'b', 'c', 'd'].map((c) => `M0-E05-29-retro-${c}`));
+  });
+
+  it('lee los rangos del ajuste desde la puesta y confirma con «listo»', () => {
+    const reto = buscar('M0-E05-59');
+    if (reto?.t !== 'reto') throw new Error('no es un reto');
+    expect(reto.valor).toBe('generador.frecuencia');
+    expect(reto.rangos?.[0]).toEqual({ clave: 'logrado', desde: 390, hasta: 410 });
+    expect(reto.retro.map((r) => r.claves[0])).toEqual(['logrado', 'cerca', 'lejos-vuelta-muy-larga', 'lejos-vuelta-muy-corta']);
+    expect(buscar('M0-E05-60')).toMatchObject({ t: 'pedir', modo: 'ajuste', ancla: 'generador.frecuencia', reto: 'M0-E05-59' });
+  });
+
+  it('pide un control hasta su meta', () => {
+    expect(buscar('M0-E05-30')).toMatchObject({ t: 'pedir', modo: 'control', ancla: 'generador.frecuencia', meta: 440 });
+    expect(buscar('M0-E05-51')).toMatchObject({ t: 'pedir', modo: 'control', ancla: 'generador.amplitud', meta: 0.9 });
+  });
+});

@@ -52,12 +52,24 @@ export const CLAVES = {
   espera: (v: string) => v === 'pausa' || v === 'marca-anterior',
   /** Qué sonido del taller toca un `sonido:` (tono-referencia, rodilla…). */
   sonido: (v: string) => /^[a-z0-9-]+$/.test(v),
+  /**
+   * El control que evalúa un reto de ajustar o marcar. Con él, las demás claves
+   * del tramo son las respuestas del reto con su rango, en orden: la primera
+   * que se cumpla gana (logrado: 390..410, cerca: 350..450, lejos: ..350).
+   */
+  valor: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+$/.test(v),
   /** Quita el foco de luz de lo último que se mostró. */
   foco: (v: string) => v === 'ninguno',
 } as const;
 export type Clave = keyof typeof CLAVES;
 
-export type Directiva = Partial<Record<Clave, string>>;
+export type Directiva = Partial<Record<Clave, string>> & {
+  /** Rangos de las respuestas de un reto con `valor` (de la clave de voz al rango). */
+  rangos?: { clave: string; desde: number; hasta: number }[];
+};
+
+const RE_RANGO = /^(-?\d+(?:[.,]\d+)?)?\.\.(-?\d+(?:[.,]\d+)?)?$/;
+const aNumero = (v: string | undefined, porDefecto: number) => (v === undefined ? porDefecto : Number(v.replace(',', '.')));
 
 export interface TramoPuesta {
   /** De 0 a 1; 0 es el inicio del paso. */
@@ -103,10 +115,16 @@ export function leerPuesta(markdown: string): { pasos: Map<string, PuestaPaso>; 
         tramo = pct[2];
       }
       const directiva: Directiva = {};
+      const conValor = /(^|,)\s*valor\s*:/.test(tramo);
       for (const par of tramo.split(',')) {
         const [clave, ...resto] = par.split(':');
         const c = clave.trim();
         const v = resto.join(':').trim();
+        const rango = conValor && !(c in CLAVES) ? v.match(RE_RANGO) : null;
+        if (rango) {
+          (directiva.rangos ??= []).push({ clave: c, desde: aNumero(rango[1], -Infinity), hasta: aNumero(rango[2], Infinity) });
+          continue;
+        }
         if (!(c in CLAVES)) problemas.push({ linea: numero, mensaje: `Clave desconocida «${c}» en ${m[1]}.` });
         else if (!CLAVES[c as Clave](v)) problemas.push({ linea: numero, mensaje: `Valor no válido para «${c}»: «${v}» en ${m[1]}.` });
         else directiva[c as Clave] = v;

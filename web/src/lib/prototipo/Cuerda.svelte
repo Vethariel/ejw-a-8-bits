@@ -34,7 +34,7 @@
 </svg>
 
 <nav class="banderitas" aria-label="Pasos de la escena">
-  {#each marcas as m, i (m.nombre)}
+  {#each marcas as m, i (i)}
     {@const x = posicion(i, marcas.length)}
     <button
       type="button"
