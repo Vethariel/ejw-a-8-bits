@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E03. La próxima es M0-E04.
+**Última escena aprobada:** M0-E04. La próxima es M0-E05.
 
 ## Términos presentados
 
@@ -47,6 +47,12 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - Lo que se hace en el taller (por qué mesa va y, cuando la escriba, la canción) se guarda solo en el navegador del estudiante y no viaja a ningún otro lado.
 - En tres mesas Stereo pedirá prestado el micrófono. Lo grabado se queda en el navegador solo si el estudiante decide usarlo en su canción, nunca se envía y se puede borrar cuando quiera. Quien prefiera no usar el micrófono tendrá otro sonido para elegir.
 
+**M0-E04:**
+- En la primera mesa, Stereo desplegó una hoja de taller con lo que el estudiante podrá hacer al terminar esa mesa (los seis objetivos del módulo 0, en lenguaje del taller). La hoja quedó colgada en el borde de la mesa, junto a la etiqueta de los atajos.
+- A Stereo le encantan dos de esos objetivos: apretar, estirar y poner al revés un sonido («como jugar con plastilina») y averiguar hasta dónde llega el oído de cada quien («esa medida va a ser solo tuya»).
+- Stereo no tiene orejas: se toca la cabeza «donde iría una oreja».
+- El osciloscopio está limpio y todavía apagado; Stereo tiene la mano en el interruptor.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -75,7 +81,8 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | Preparar el parlante del televisor de pruebas antes de oír nada | M0-E01 | M0-E02 | cumplida en M0-E02 |
 | Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | cumplida en M0-E03 |
 | El micrófono, en tres mesas (con otro sonido para quien no quiera usarlo) | M0-E03 | M3, M5 y M7 | abierta |
-| Contar lo que se va a poder hacer en la primera mesa, y encender el osciloscopio | M0-E03 | M0-E04 y M0-E05 | abierta |
+| Contar lo que se va a poder hacer en la primera mesa | M0-E03 | M0-E04 | cumplida en M0-E04 |
+| Encender el osciloscopio («¿Le damos al interruptor?») | M0-E03 | M0-E05 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -91,7 +98,8 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | «Me congelo a media frase, como en una foto» | M0-E03 |
 | «Hasta mis tornillos tienen nombre» | M0-E03 |
 | «Juraría que eso ya te lo había dicho…» al volver a la banderita | M0-E03 |
+| «¡Es como jugar con plastilina!» | M0-E04 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E03):** comodidad: sabe moverse por las mesas, pausar, repetir y volver, y sabe que sus datos y su micrófono se quedan en su navegador.
+**Emoción al final de la última escena (M0-E04):** curiosidad por lo que hay en el osciloscopio; Stereo tiene la mano en el interruptor.
