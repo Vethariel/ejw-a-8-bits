@@ -183,7 +183,7 @@ Cada herramienta de módulo diseña un bloque del chip. Lo que el estudiante dec
 | Filtros de salida | Banco de filtros (módulo 4) | Tipo y frecuencia de corte | La canción suena limpia en el televisor |
 | Canal de muestras | Muestreador (módulo 5) | f_s y filtro antialiasing | El sonido grabado cabe en el cartucho y se reconoce |
 | Cuantizador del canal de muestras | Cuantizador (módulo 6) | Bits por muestra | El sonido grabado cabe con calidad aceptable |
-| Canal delta | Modulador delta (módulo 7) | Escalón E y tasa | El ataque del sonido grabado no se borra |
+| Canal delta | Modulador delta (módulo 7) | Escalón E y tasa | El ataque del sonido grabado no se borra, y el canal gasta menos bits por segundo que el PCM elegido en el módulo 6 |
 | Interfaz de cinta | Codificador de línea (módulo 8) | Código de línea y tasa de bits | La canción se carga desde la cinta sin errores |
 
 Reglas:
@@ -191,6 +191,7 @@ Reglas:
 - **Las decisiones tienen consecuencias audibles.** Si el estudiante elige una f_s que produce aliasing, su canción sonará con aliasing en los módulos siguientes. Stereo lo comenta, pero no lo corrige por él.
 - **Todo se puede rediseñar.** El estudiante puede volver a un bloque, cambiar sus parámetros y oír de inmediato el efecto sobre la canción completa.
 - **Un bloque funciona aunque no sea óptimo.** No hay una única respuesta correcta: la comprobación pide que cumpla su función (que la canción suene afinada, que quepa en el cartucho), no un valor exacto.
+- **Si no cumple su función, no se enciende.** Cuando lo elegido no cumple el criterio del bloque (por ejemplo, un canal delta que gasta más bits por segundo que el PCM), Stereo señala el medidor sin decidir por el estudiante, y el bloque se enciende cuando se cumple la condición.
 - **El esquema documenta el diseño.** Al final, el esquema del chip muestra todos los parámetros elegidos: es la ficha técnica de la consola que diseñó el estudiante.
 
 ## Matriz: herramientas por módulo

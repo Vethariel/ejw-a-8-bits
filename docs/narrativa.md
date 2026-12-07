@@ -30,7 +30,7 @@ La idea central es que **el chip de sonido de una consola de 8 bits es el temari
 - **Explica increíblemente bien:** usa palabras claras y ejemplos concretos antes que tecnicismos. Si una idea se puede decir sin jerga, la dice sin jerga.
 - **Ligeramente torpe:** a veces se equivoca. Sus errores no son al azar: son las concepciones erróneas típicas de un estudiante (ver [Las equivocaciones de Stereo](#las-equivocaciones-de-stereo)).
 - **Usa su manual:** cuando se equivoca, no improvisa la corrección: abre su manual de taller, lee la página y corrige.
-- **Amable, paciente y amigable:** nunca se burla, ni de sí mismo ni del estudiante. Celebra una predicción bien pensada aunque falle, y trata cada error como un dato útil.
+- **Amable, paciente y amigable:** nunca se burla del estudiante. De sí mismo sí se ríe, con cariño: de su rodilla que chirría, de sus despistes, de que con 4 bits suena como una lata de tornillos. Celebra una predicción bien pensada aunque falle, y trata cada error como un dato útil.
 
 ### Cómo habla
 
@@ -43,17 +43,17 @@ Términos que Stereo incorpora en cada módulo:
 
 | Módulo | Términos nuevos |
 |---|---|
-| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, espectro |
-| 1 | fasor, giro, conjugado, espectro bilateral, octava |
-| 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs, envolvente, ataque |
-| 3 | transformada, bin, ventana, fuga espectral, espectrograma |
-| 4 | filtro, respuesta en frecuencia, frecuencia de corte, respuesta al impulso, convolución |
-| 5 | muestra, frecuencia de muestreo, Nyquist, alias, filtro antialiasing |
-| 6 | nivel, bit, cuantización, error de cuantización, piso de ruido, PCM |
+| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, continua y discreta, espectro |
+| 1 | fasor, giro, conjugado, espectro bilateral, frecuencia negativa, octava |
+| 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs, Parseval, envolvente, ataque |
+| 3 | transformada, sinc, bin, ventana, fuga espectral, espectrograma |
+| 4 | filtro, respuesta en frecuencia, frecuencia de corte, respuesta al impulso, convolución, filtro ideal, filtro práctico, causal |
+| 5 | muestra, frecuencia de muestreo, Nyquist, alias, pliegue, filtro antialiasing |
+| 6 | nivel, bit, cuantización, error de cuantización, piso de ruido, PCM, cuantización no uniforme |
 | 7 | escalón, sobrecarga de pendiente, ruido granular |
-| 8 | código de línea, densidad espectral de potencia, componente DC, temporización |
+| 8 | código de línea, on-off, polar, bipolar, Manchester, NRZ, RZ, densidad espectral de potencia, ancho de banda, componente DC, temporización |
 
-Las unidades (Hz, kHz, dB) no cuentan como términos nuevos: se explican la primera vez que aparece su magnitud, como los hercios con la frecuencia en el módulo 0.
+En el módulo 3, la distancia entre bins se presenta como «la distancia entre cajones», en Hz, sin nombrar la frecuencia de muestreo; el módulo 5 conecta las dos ideas. Las unidades (Hz, kHz, dB) no cuentan como términos nuevos: se explican la primera vez que aparece su magnitud, como los hercios con la frecuencia en el módulo 0.
 
 Ejemplo del tono buscado, en el módulo 1:
 
@@ -121,6 +121,8 @@ La historia es **lineal**: avanza de la llegada al lanzamiento en un solo orden.
 - **La pregunta que mueve la historia:** ¿logrará la EJW-8 tocar la canción del estudiante el día del lanzamiento?
 - **Lo que está en juego:** la consola sale con su juego y con la canción que escribió el estudiante, o sale muda. El lanzamiento es una fecha de la historia, no un reloj real: no hay tiempo límite ni presión para el estudiante.
 - **Lo que quiere Stereo:** ver terminado el chip más ambicioso que ha ayudado a diseñar, y en secreto sigue soñando con tener dos canales.
+- **Lo que Stereo tiene en juego:** la consola anterior del taller salió con prisa a la fábrica, sin filtro de salida, y chillaba en el televisor. Stereo no está orgulloso de ese sonido. Esta vez quiere hacerlo bien. Lo cuenta poco a poco, sin dramatizar, y al final esta consola lo reconcilia con esa historia.
+- **La tensión se mantiene:** el lanzamiento y la fábrica que espera la consola aparecen también en la mitad de la historia, no solo al principio y al final.
 - **Los obstáculos crecen:** al principio el problema es que no hay sonido; después, que suena mal; después, que no cabe; al final, que hay que guardarlo y cargarlo sin errores.
 
 ### La emoción de completar un bloque
@@ -157,7 +159,8 @@ Las decisiones abren la historia por un momento:
 - la frecuencia de corte;
 - la f_s;
 - los bits;
-- el escalón E;
+- el sonido grabado (la voz del estudiante o una muestra libre);
+- el escalón E y la tasa del canal delta;
 - el código de línea.
 
 Stereo reacciona a lo que el estudiante eligió, y después la historia sigue igual para todos. Lo elegido **se recuerda**: Stereo lo menciona más adelante («tu canal de muestras a 8 kHz…») y se oye en la canción hasta el final (ver [herramientas.md](herramientas.md#construcción-del-chip)). En el guion, cada decisión es una variable con nombre.
@@ -170,7 +173,7 @@ Como la historia es lineal, lo dicho se acumula:
 - **Chistes recurrentes:** la rodilla que chirría, la página con la esquina doblada del manual o el sueño de los dos canales vuelven, pero con medida.
 - **Promesas:** lo que se anuncia se cumple más adelante. El sueño de Stereo de tener dos canales necesita un desenlace al final.
 
-**Por decidir:** el desenlace del sueño de Stereo. Una idea es que en el taller libre el estudiante pueda darle un segundo canal al chip y Stereo por fin se oiga en estéreo.
+**Desenlace del sueño de Stereo:** al final, Stereo descubre que el estudiante ya le dio dos voces: la del chip, que sintetiza la canción, y la del sonido grabado, que suena con la voz del juego. El sueño cambia de sentido sin cambiar el hardware: Stereo quería dos canales y lo que tenía que encontrar eran dos voces.
 
 ## Ritmo de un módulo
 
@@ -178,6 +181,7 @@ Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
 
 | Momento | Qué pasa | Regla |
 |---|---|---|
+| 0. Entorno | Solo en el módulo 0: ajustar el volumen, moverse por el taller, usar una escena guiada y saber qué pasa con los datos. | Preparación; no evalúa objetivos |
 | 1. El pedido | Stereo plantea el problema del taller en dos o tres líneas. Se oye el problema: silencio, un sonido sin carácter, un golpe borroso. | Gancho breve; todavía no es la música |
 | 2. Objetivos | Se muestran los objetivos de aprendizaje del módulo. | Pedagogía 8 |
 | 3. Recuerdo | Stereo pregunta algo del módulo anterior; se responde sin mirar. | Pedagogía 3 |
@@ -317,7 +321,6 @@ guion:
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
 - [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.
-- [ ] Decidir el desenlace del sueño de Stereo de tener dos canales.
 - [ ] Confirmar con el usuario cero que el ritmo de siete momentos no alarga demasiado un módulo.
 
 ## Referencias de las equivocaciones
