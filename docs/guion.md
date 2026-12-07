@@ -6,6 +6,7 @@ Cómo se escribe el guion de las lecciones: lo que dice Stereo y lo que pasa en 
 
 ## Por qué así
 
+- **De inicio a fin, no por situaciones.** La historia es lineal (ver [narrativa.md](narrativa.md#conflicto-y-emoción)): cada escena se apoya en lo que ya se dijo, en los términos ya presentados, en las decisiones del estudiante y en las promesas abiertas. Por eso las escenas se escriben en orden, desde el módulo 0, y nunca se salta adelante. Escribir líneas sueltas sirvió para encontrar la voz de Stereo, pero no da coherencia ni emoción: las dos dependen de lo que pasó antes.
 - **Por niveles, no de corrido.** Primero la voz, después la lista de escenas y al final los diálogos. Generar por niveles da historias más coherentes que generarlo todo de una vez (Mirowski et al., Dramatron).
 - **La IA propone, el equipo elige.** El escritor entrega variantes y el equipo escoge y pule, como en la herramienta Ghostwriter de Ubisoft.
 - **Unidades pequeñas.** Los modelos de lenguaje tienden a recortar los textos largos: entregan resúmenes o esquemas en vez del texto completo, y se equivocan más al final de las respuestas largas. Por eso se escribe una escena a la vez.
@@ -25,21 +26,36 @@ Cómo se escribe el guion de las lecciones: lo que dice Stereo y lo que pasa en 
 | Nivel | Qué se produce | Archivo | Lo aprueba |
 |---|---|---|---|
 | 1. Voz | Líneas de referencia de Stereo: frases aprobadas como «así suena» | `guion/stereo-lineas.md` | Equipo |
-| 2. Escaleta | Lista de escenas de un módulo, sin diálogos. Fija cuántas escenas hay | `guion/<módulo>/escaleta.md` | Equipo |
-| 3. Escenas | El guion de una escena, en el formato de [narrativa.md](narrativa.md#guion) | `guion/<módulo>/<escena>.md` | Equipo y usuario cero |
+| 2. Escaleta | La lista de escenas de **toda la historia**, del módulo 0 al 8 y en orden, sin diálogos. Cada escena tiene su momento del ritmo, su objetivo, su cambio emocional, sus decisiones y lo que anuncia o cumple. Fija cuántas escenas hay | `guion/escaleta.md` | Equipo |
+| 3. Escenas | El guion de una escena, en el formato de [narrativa.md](narrativa.md#guion). Se escriben **en orden**, una a la vez | `guion/<módulo>/<escena>.md` | Equipo y usuario cero |
 | 4. Revisión | Comprobación automática y lectura del usuario cero | — | — |
 
-Cada nivel usa como entrada lo aprobado en el anterior. El piloto es el módulo 1.
+Cada nivel usa como entrada lo aprobado en el anterior. Las escenas se escriben desde la primera del módulo 0 hasta la última del módulo 8. Una escena se escribe solo cuando la anterior está aprobada, porque la siguiente depende de ella.
+
+## Bitácora de continuidad
+
+`guion/bitacora.md` guarda el estado de la historia hasta la última escena aprobada. El escritor la lee antes de cada escena y propone sus cambios al entregar; el evaluador los aplica cuando la escena se aprueba. Registra:
+
+- **Términos presentados:** qué término, en qué escena y con qué explicación simple.
+- **Hechos establecidos:** lo que ya se dijo del taller, de la consola, de Stereo y del chip.
+- **Estado del chip:** qué bloques están terminados.
+- **Decisiones del estudiante:** cada una como variable con nombre, por ejemplo `{fs_muestras}`, y en qué escena se tomó.
+- **Promesas abiertas:** lo anunciado que todavía no se ha cumplido, como el sueño de los dos canales.
+- **Equivocaciones y chistes ya usados:** para recordarlos sin repetirlos.
+- **Curva emocional:** el estado en que terminó la última escena.
+
+Para conservar la voz, las escenas consecutivas las escribe, cuando se puede, la misma sesión del escritor, que también lee siempre la bitácora.
 
 ## Instrucciones del escritor
 
 El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al escritor, junto con la tarea concreta.
 
 **Lee antes de escribir:**
-- [narrativa.md](narrativa.md): sobre todo la sección **Stereo** (personalidad, cómo habla, términos por módulo, equivocaciones y manual) y **Reglas de la narrativa**.
+- [narrativa.md](narrativa.md): sobre todo las secciones **Stereo** (personalidad, cómo habla, términos por módulo, equivocaciones y manual), **Conflicto y emoción** y **Reglas de la narrativa**.
 - [modulos.md](modulos.md): los objetivos, las fórmulas y las concepciones erróneas del módulo de la tarea.
 - [herramientas.md](herramientas.md): qué muestra cada herramienta y sus mecánicas de reto.
-- `guion/stereo-lineas.md`, si ya existe: las líneas aprobadas son el ejemplo de la voz.
+- `guion/stereo-lineas.md`: las líneas aprobadas son el ejemplo de la voz.
+- `guion/escaleta.md` y `guion/bitacora.md`, cuando la tarea es una escena: qué escena toca, y todo lo que ya pasó antes de ella.
 
 **Voz de Stereo:**
 1. Geek, entusiasta, amable, paciente y amigable. Nunca se burla de nadie.
@@ -61,6 +77,12 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 **Formato:**
 14. Usa el formato que pide la tarea. Cada elemento lleva un identificador único.
 15. Al final, incluye una tabla de autocomprobación: cuántos elementos se pidieron y cuántos entregaste, por categoría.
+
+**Continuidad y emoción:**
+16. Escribe la escena como continuación de la anterior: no vuelvas a presentar lo ya presentado, usa los términos que ya se explicaron y menciona por su variable las decisiones que tomó el estudiante.
+17. Cada escena cambia la emoción: entra en el estado que dice la escaleta y sale en el siguiente. Si la escena termina un bloque del chip, sigue los cinco pasos de «La emoción de completar un bloque».
+18. No contradigas la bitácora. Si algo nuevo se anuncia, regístralo como promesa abierta; si se cumple una promesa, márcala como cumplida.
+19. Al final de la entrega incluye una sección «Cambios a la bitácora» con lo que la escena agrega.
 
 ## Rúbrica de evaluación
 
@@ -84,6 +106,13 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 - [ ] Stereo no da ninguna respuesta antes de su reto.
 - [ ] Cada escena sigue el ritmo del módulo, y la canción solo suena al final.
 - [ ] Los puntos de anclaje existen en la herramienta.
+
+**Continuidad y emoción (niveles 2 y 3):**
+- [ ] Ningún término se usa antes de la escena donde se presenta, según la bitácora.
+- [ ] La escena no contradice ningún hecho de la bitácora, y las decisiones del estudiante se nombran con su variable.
+- [ ] La emoción de entrada y la de salida coinciden con la escaleta y con la curva emocional de [narrativa.md](narrativa.md#curva-emocional).
+- [ ] Si la escena completa un bloque, están los cinco pasos y el cabo suelto no tapa el logro.
+- [ ] Las promesas nuevas quedaron registradas, y las cumplidas, marcadas.
 
 **Corrección técnica (niveles 2 y 3):**
 - [ ] Las fórmulas y los valores coinciden con [modulos.md](modulos.md) y con Lathi.

@@ -43,15 +43,17 @@ Términos que Stereo incorpora en cada módulo:
 
 | Módulo | Términos nuevos |
 |---|---|
-| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital |
+| 0 | señal, amplitud, frecuencia, fase, periodo, potencia, valor RMS, decibelio, analógico y digital, espectro |
 | 1 | fasor, giro, conjugado, espectro bilateral, octava |
-| 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs |
+| 2 | armónico, fundamental, ciclo de trabajo, timbre, simetría, Gibbs, envolvente, ataque |
 | 3 | transformada, bin, ventana, fuga espectral, espectrograma |
 | 4 | filtro, respuesta en frecuencia, frecuencia de corte, respuesta al impulso, convolución |
 | 5 | muestra, frecuencia de muestreo, Nyquist, alias, filtro antialiasing |
-| 6 | nivel, bit, cuantización, error de cuantización, piso de ruido |
+| 6 | nivel, bit, cuantización, error de cuantización, piso de ruido, PCM |
 | 7 | escalón, sobrecarga de pendiente, ruido granular |
 | 8 | código de línea, densidad espectral de potencia, componente DC, temporización |
+
+Las unidades (Hz, kHz, dB) no cuentan como términos nuevos: se explican la primera vez que aparece su magnitud, como los hercios con la frecuencia en el módulo 0.
 
 Ejemplo del tono buscado, en el módulo 1:
 
@@ -110,6 +112,66 @@ Es un manual de taller pixelado. Cada página es un principio con su fórmula, u
 
 Las extensiones encajan como epílogo: comprimir la canción para que quepa en el cartucho (entropía y Huffman), cuánto cabe en la cinta (capacidad de Shannon) y cómo sobrevivir a una cinta rayada (códigos correctores).
 
+## Conflicto y emoción
+
+La historia es **lineal**: avanza de la llegada al lanzamiento en un solo orden. Solo se abre por un momento cuando el estudiante decide algo, y luego vuelve al mismo camino. Por eso el guion se escribe de inicio a fin (ver [guion.md](guion.md)) y cada escena recuerda lo que ya pasó.
+
+### El conflicto
+
+- **La pregunta que mueve la historia:** ¿logrará la EJW-8 tocar la canción del estudiante el día del lanzamiento?
+- **Lo que está en juego:** la consola sale con su juego y con la canción que escribió el estudiante, o sale muda. El lanzamiento es una fecha de la historia, no un reloj real: no hay tiempo límite ni presión para el estudiante.
+- **Lo que quiere Stereo:** ver terminado el chip más ambicioso que ha ayudado a diseñar, y en secreto sigue soñando con tener dos canales.
+- **Los obstáculos crecen:** al principio el problema es que no hay sonido; después, que suena mal; después, que no cabe; al final, que hay que guardarlo y cargarlo sin errores.
+
+### La emoción de completar un bloque
+
+Terminar un bloque del chip es el momento emocional de cada módulo. Reemplaza al momento 6 del ritmo y sigue siempre los mismos pasos:
+
+1. **La prueba:** Stereo conecta el bloque con lo que decidió el estudiante. Hay un instante de suspenso: «a ver si funciona…».
+2. **El bloque se enciende** en el esquema del chip, con su sonido de interfaz.
+3. **La canción suena por primera vez con la nueva capa.** Stereo reacciona con una emoción genuina y concreta: dice qué cambió y por qué es gracias al estudiante.
+4. **Una pausa para disfrutarlo:** la canción sigue en bucle y el estudiante puede quedarse oyéndola. Nadie lo apura al siguiente paso.
+5. **El cabo suelto** aparece después, no encima del logro.
+
+No es gamificación: no hay puntos ni insignias. El logro es oír la consola que el estudiante está construyendo.
+
+### Curva emocional
+
+| Módulo | Estado al entrar | Lo que pasa | Estado al salir |
+|---|---|---|---|
+| 0 | Curiosidad | Llega al taller, escribe su canción y descubre que la consola es muda | Ganas de oírla: la partitura existe, pero nada suena |
+| 1 | Expectativa | El oscilador da la primera nota de la consola | Primera alegría, con una leve decepción: suena a diapasón |
+| 2 | Decepción leve | Los canales dan el timbre de chip | Orgullo: «¡ahora sí suena a consola!», el primer punto alto |
+| 3 | Orgullo | Al mirar el sonido por dentro aparece un problema | Inquietud: el televisor deforma la canción |
+| 4 | Inquietud | Los filtros limpian la salida | Alivio, y un deseo nuevo: un sonido grabado para el juego |
+| 5 | Entusiasmo | El sonido grabado entra al cartucho | Frustración: aun así no cabe |
+| 6 | Frustración | Menos bits lo hacen caber, pero suena a lata | Tensión: todavía es grande; «¿y con un solo bit?» |
+| 7 | Duda: «nunca lo logramos con un bit» | El canal delta funciona | Triunfo: la canción completa suena en la consola, el gran punto alto |
+| 8 | Tensión final | Grabar la canción en cinta y cargarla: ¿llegará sin errores? | Clímax y lanzamiento: la consola toca la canción desde la cinta |
+
+### Decisiones del estudiante
+
+Las decisiones abren la historia por un momento:
+- su canción;
+- los ciclos de trabajo;
+- la frecuencia de corte;
+- la f_s;
+- los bits;
+- el escalón E;
+- el código de línea.
+
+Stereo reacciona a lo que el estudiante eligió, y después la historia sigue igual para todos. Lo elegido **se recuerda**: Stereo lo menciona más adelante («tu canal de muestras a 8 kHz…») y se oye en la canción hasta el final (ver [herramientas.md](herramientas.md#construcción-del-chip)). En el guion, cada decisión es una variable con nombre.
+
+### Lo que se recuerda
+
+Como la historia es lineal, lo dicho se acumula:
+- **Términos:** un término se presenta una sola vez y desde ahí se usa.
+- **Equivocaciones:** Stereo puede recordar un error anterior para ayudar con uno nuevo («¿te acuerdas cuando creí que una octava era sumar?»).
+- **Chistes recurrentes:** la rodilla que chirría, la página con la esquina doblada del manual o el sueño de los dos canales vuelven, pero con medida.
+- **Promesas:** lo que se anuncia se cumple más adelante. El sueño de Stereo de tener dos canales necesita un desenlace al final.
+
+**Por decidir:** el desenlace del sueño de Stereo. Una idea es que en el taller libre el estudiante pueda darle un segundo canal al chip y Stereo por fin se oiga en estéreo.
+
 ## Ritmo de un módulo
 
 Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
@@ -121,14 +183,14 @@ Cada módulo sigue el mismo ritmo, para que el estudiante sepa dónde está:
 | 3. Recuerdo | Stereo pregunta algo del módulo anterior; se responde sin mirar. | Pedagogía 3 |
 | 4. El concepto | Escenas guiadas con la señal más simple: mostrar, predecir, actuar, explicar. | Pedagogía 7; modelo de escenas |
 | 5. La pieza | El estudiante ajusta el bloque del chip con lo aprendido; los retos evalúan los objetivos. | Pedagogía 1 |
-| 6. La canción | La canción suena con la nueva capa. Es la recompensa: oír y reconocer en música lo que se entendió. | Pedagogía 7; sin gamificación |
+| 6. La canción | El bloque se completa y la canción suena con la nueva capa (ver [La emoción de completar un bloque](#la-emoción-de-completar-un-bloque)). Es la recompensa: oír y reconocer en música lo que se entendió. | Pedagogía 7; sin gamificación |
 | 7. El cabo suelto | Algo nuevo falla o falta, y abre el módulo siguiente. | Narrativa acumulativa |
 
 ## Módulo por módulo
 
 | # | Módulo | El pedido | Bloque del chip | La canción gana | Cabo suelto |
 |---|---|---|---|---|---|
-| 0 | Introducción | «Bienvenido al taller. ¿Qué va a tocar el juego?» | **Esquema del chip** vacío y el recorrido que hará la canción: partitura, chip, salida, televisor | La partitura existe, pero nada suena | «La consola está muda.» |
+| 0 | Introducción | «Te doy la bienvenida al taller. ¿Qué va a tocar el juego?» | **Esquema del chip** vacío y el recorrido que hará la canción: partitura, chip, salida, televisor | La partitura existe, pero nada suena | «La consola está muda.» |
 | 1 | Complejos y fasores | «La consola no tiene voz.» | **Oscilador:** un registro de fase que gira; su velocidad es la nota. Tabla de afinación. | La melodía, con tonos puros | «Suena a diapasón: no tiene carácter.» |
 | 2 | Series de Fourier | «Dale timbre.» | **Canales de pulso** con ciclo de trabajo de 12,5 %, 25 % y 50 %, y **canal triangular** | La melodía con timbre de chip, el bajo y la percusión del canal de ruido | «¿Qué tiene este sonido por dentro? A oído no basta.» |
 | 3 | Transformada y DFT | «Necesitamos ver el sonido.» | **Analizador de espectro** del taller | Se ve la canción entera en el espectrograma, canal por canal | «El televisor la deforma: chilla en los agudos.» |
@@ -255,6 +317,7 @@ guion:
 - [ ] Diseñar el editor de partituras dentro del tiempo disponible: es una pieza nueva de alcance, así que hay que mantenerlo mínimo.
 - [ ] Escribir el guion completo de cada módulo, amarrado a sus objetivos.
 - [ ] Época y tono del mundo: años ochenta ficticios u otra ambientación.
+- [ ] Decidir el desenlace del sueño de Stereo de tener dos canales.
 - [ ] Confirmar con el usuario cero que el ritmo de siete momentos no alarga demasiado un módulo.
 
 ## Referencias de las equivocaciones
