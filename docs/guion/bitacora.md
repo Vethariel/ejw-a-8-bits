@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E10. La próxima es M0-E11.
+**Última escena aprobada:** M0-E11. La próxima es M0-E12.
 
 ## Términos presentados
 
@@ -122,6 +122,20 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - La franja de {oido_grave} a {oido_agudo} quedó sombreada: «el pedazo del mapa que tú oyes». Stereo apuntó las cifras con lápiz en la hoja de objetivos colgada; se pueden repetir otro día con audífonos.
 - La perilla de la frecuencia baja más que el barrido, por debajo de 20 Hz. Stereo se preguntó cómo se verá en el osciloscopio «un tono así de lento».
 
+**M0-E11:**
+- La perilla de la frecuencia baja hasta 5 Hz (cada vuelta, 0,2 s). El osciloscopio puede abarcar un segundo entero y agrandar el dibujo con su escala de altura.
+- Stereo, muy confiado, predijo que el tono de 5 Hz se oiría «como un trueno lejano» porque se vería clarísimo, apoyado en lo que dijo en M0-E05; sabía del borde del oído, pero se fió de la pantalla: «Yo, que no tengo orejas, me fío de lo que veo».
+- El estudiante opinó antes de oírlo; Stereo reaccionó sin decirle si tenía razón y, al cerrar, reconoció lo que había opinado.
+- El tono de 5 Hz (amplitud 0,3, fundido suave) se dibujó con vueltas grandes y lentas, la barrita subió y no sonó ninguna nota. El estudiante le contó a Stereo qué oía.
+- El panel de avisos del parlante: con 5 Hz se encendió «No audible (infrasonido)»; hay también «Podría no oírse» (16 a 20 kHz) y «No audible (ultrasonido)» (sobre 20 kHz), y un aviso más tapado con un papelito. Con cualquier aviso, la pantalla sigue dibujando.
+- Con un tono por debajo de 20 Hz, el analizador muestra una flechita en el borde izquierdo de su mapa.
+- La página «Límites del oído» del manual de Stereo también tenía la esquina doblada, con una nota de su letra: «Stereo: el de 5 Hz no se oye. Ya lo probaste.» Dice: el oído oye más o menos de 20 Hz a 20 kHz; fuera de eso, demasiado grave o demasiado agudo; «la pantalla y el medidor muestran lo que recibe el parlante, no lo que oye el oído».
+- Stereo precisó lo dicho en M0-E05: pantalla y sonido son lo mismo dentro de la franja del oído; fuera de ella, la pantalla sigue dibujando y el oído no la acompaña.
+- El manual del estudiante tiene una tercera página, «Límites del oído», con su franja apuntada a lápiz en el margen.
+- **El trato:** cuando algo se vea muy claro en una pantalla, Stereo preguntará qué oye el estudiante antes de cantar victoria; y el estudiante, si ve a Stereo con la perilla en la mano y los ojos brillantes, mirará los avisos y su franja. La etiqueta «¿Y se oye?», escrita por Stereo, quedó pegada torcida en la esquina del osciloscopio, y Stereo no la enderezó.
+- El tono se calló; osciloscopio en sus escalas de siempre, frecuencia en 400 Hz, amplitud 0,3.
+- El osciloscopio tiene dos botoncitos nunca usados, con dibujos de puntitos y de escaloncitos. Stereo señaló el cuarto objetivo («el viaje que hará tu canción») y preguntó qué dibujan.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -148,6 +162,8 @@ Medidas personales que Stereo puede recordar. No son decisiones de la escaleta.
 | {oido_agudo} | M0-E10 | Dónde dejó de oír el barrido hacia los agudos, con su parlante o audífonos y a su volumen |
 | {oido_grave} | M0-E10 | Dónde dejó de oír el barrido hacia los graves |
 
+Si el estudiante no hizo el barrido, {oido_grave} vale 20 Hz y {oido_agudo}, 20 kHz.
+
 ## Promesas abiertas
 
 | Promesa | Abierta en | Se cumple en (según la escaleta) | Estado |
@@ -171,7 +187,10 @@ Medidas personales que Stereo puede recordar. No son decisiones de la escaleta.
 | Averiguar hasta dónde llega el oído del estudiante («esa medida va a ser solo tuya») | M0-E04 | M0-E10 | cumplida en M0-E10 |
 | Señales con varias rayas, cada una con su altura | M0-E10 | módulo 2 | abierta |
 | Repetir la medida otro día con audífonos y comparar | M0-E10 | exploración libre | abierta, sin escena fija |
-| ¿Cómo se verá en el osciloscopio un tono más lento que el barrido? | M0-E10 | M0-E11 | abierta |
+| ¿Cómo se verá en el osciloscopio un tono más lento que el barrido? | M0-E10 | M0-E11 | cumplida en M0-E11 |
+| El aviso tapado con un papelito: «ese lo destapamos más adelante» | M0-E11 | módulo 5 (aviso de «se oirá plegada») | abierta |
+| El trato «¿Y se oye?» (etiqueta en el osciloscopio) | M0-E11 | puede volver en cualquier gráfica engañosa | abierta, sin escena fija |
+| Los dos botoncitos del osciloscopio (puntitos y escaloncitos) | M0-E11 | M0-E12 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -211,7 +230,13 @@ Medidas personales que Stereo puede recordar. No son decisiones de la escaleta.
 | «¡Hola, viejo amigo!», al analizador | M0-E10 |
 | Stereo busca un lápiz detrás de una oreja que no tiene | M0-E10 |
 | «¿Cómo fue perderlo?»: la curiosidad de Stereo por un borde que no tiene | M0-E10 |
+| Segunda equivocación: «todo lo que se grafica se puede oír», corregida con el manual | M0-E11 |
+| Esquina doblada, segunda vuelta: salta la página conocida «con mucha dignidad», el manual se le resbala y cae en otra doblada, con nota de su letra | M0-E11 |
+| Dos píxeles rosados en las mejillas; «tropiezo dos veces en lo mismo», como con el cable | M0-E11 |
+| «Un trueno lejano. ¡Bum… bum… bum!»; «callar nuestro trueno… el que nunca llegó a sonar» | M0-E11 |
+| «Yo, que no tengo orejas, me fío de lo que veo»; «aquí las orejas las pones tú» | M0-E11 |
+| La etiqueta «¿Y se oye?», pegada torcida (objeto recurrente posible) | M0-E11 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E10):** sorpresa: el oído propio tiene un borde, y Stereo, sin orejas, lo mira con curiosidad; queda la pregunta de cómo se verá un tono más lento que el barrido.
+**Emoción al final de la última escena (M0-E11):** complicidad: Stereo y el estudiante descubrieron que una gráfica clarísima puede no oírse e hicieron un trato («¿Y se oye?»); Stereo señala dos botoncitos del osciloscopio que nunca han usado.
