@@ -98,7 +98,7 @@ Dirección, a falta de probarla:
    | > f_s/2 del dispositivo | Avisa que se oirá plegada (alias). |
 
 2. **Seguridad.** Toda salida pasa por un limitador. Ningún control puede producir un salto brusco de volumen.
-3. **El sonido nunca arranca solo.** Siempre lo inicia una acción del estudiante.
+3. **El sonido nunca arranca solo.** Un experimento, un tono de prueba o la música solo suenan cuando el estudiante lo pide. Los sonidos breves del mundo, como un gesto de Stereo o su voz, pueden seguir a una acción del estudiante, con tres condiciones: nunca suenan antes de calibrar el parlante (M0-E02), salen al volumen que eligió el estudiante y pasan por el limitador.
 
 ## Pendientes
 

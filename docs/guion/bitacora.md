@@ -2,7 +2,7 @@
 
 *Estado de la historia hasta la última escena aprobada. La mantiene el evaluador: el escritor propone cambios en «Cambios a la bitácora» y el evaluador los aplica cuando el equipo aprueba la escena. Ver [guion.md](../guion.md#bitácora-de-continuidad).*
 
-**Última escena aprobada:** M0-E01. La próxima es M0-E02.
+**Última escena aprobada:** M0-E02. La próxima es M0-E03.
 
 ## Términos presentados
 
@@ -29,6 +29,15 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 - La EJW-8 también sonará en mono; está decidido, y Stereo mismo lo apuntó en sus planos «con su mejor letra». Stereo pide guardar el sueño en secreto, sobre todo ante la fábrica.
 - En el tablero hay una foto descolorida de la consola anterior del taller; Stereo ayudó a diseñar su chip de sonido. «Salió de aquí y…»: Stereo se calla. No se ha dicho qué pasó.
 
+**M0-E02:**
+- Todo lo que suena en el taller sale por el parlante del televisor de pruebas.
+- El parlante tiene un medidor (una barrita que sube cuando el sonido sale más fuerte y baja cuando sale más suave), la lucecita del limitador («un tope» que frena lo que sale demasiado fuerte), la perilla de volumen, el botón del tono de referencia y el botón de silencio.
+- En el taller ningún sonido arranca por su cuenta: empieza cuando el estudiante lo pide, y empieza bajito.
+- Stereo recomendó usar audífonos.
+- El estudiante ajustó el volumen con el tono de referencia hasta oírlo claro y cómodo; puede cambiarlo cuando quiera, desde cualquier mesa. Probó el botón de silencio.
+- La rodilla de Stereo chirría: le falta aceite desde hace meses y Stereo siempre lo deja para mañana. El medidor no se movió con el chirrido: mide solo lo que sale por el parlante.
+- El primer sonido de la historia fue el tono de referencia; el segundo, la rodilla de Stereo. La consola sigue muda.
+
 ## Estado del chip
 
 | Bloque | Estado | Escena |
@@ -54,7 +63,8 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | El sueño de Stereo: dos canales de salida («como dos voces que se responden») | M0-E01 | M8-E12 (preparada en M2-E13, M5-E10 y M7-E10) | abierta |
 | Qué pasó con la consola anterior | M0-E01 | M8-E12 (revelada en M1-E11, M3-E11 y M4-E11) | abierta, sin explicar |
 | ¿Qué va a tocar el juego? El estudiante escribirá la canción | M0-E01 | M0-E13 | abierta |
-| Preparar el parlante del televisor de pruebas antes de oír nada | M0-E01 | M0-E02 | abierta |
+| Preparar el parlante del televisor de pruebas antes de oír nada | M0-E01 | M0-E02 | cumplida en M0-E02 |
+| Enseñar el resto del taller, empezando por las mesas | M0-E02 | M0-E03 | abierta |
 
 ## Equivocaciones y chistes ya usados
 
@@ -63,7 +73,10 @@ Lo que ya se dijo en la historia del taller, la consola, Stereo y el chip. Lo qu
 | El cable del suelo que ya hizo tropezar a Stereo dos veces | M0-E01 |
 | «Un Stereo que suena en mono»: habla por un solo parlante | M0-E01 |
 | «Que no se entere la fábrica» (el sueño como secreto) | M0-E01 |
+| La rodilla que chirría y no es el parlante; el medidor ni se mueve (chiste recurrente) | M0-E02 |
+| El aceite que Stereo siempre deja para mañana («Hoy, por lo visto, tampoco») | M0-E02 |
+| «Despacio, eso sí, por la rodilla» | M0-E02 |
 
 ## Curva emocional
 
-**Emoción al final de la última escena (M0-E01):** curiosidad con un propósito: hay una consola muda que terminar para el lanzamiento, un robot con un sueño y una canción por escribir.
+**Emoción al final de la última escena (M0-E02):** confianza: el taller es seguro para los oídos; nada suena sin que el estudiante lo pida, y sabe subir, bajar y callar el parlante.
