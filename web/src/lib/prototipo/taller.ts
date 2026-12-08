@@ -469,6 +469,21 @@ export interface EstadoFiltros {
   libre?: boolean;
 }
 
+export interface EstadoMuestreo {
+  fuente: 'tono' | 'cuadrada' | 'cancion';
+  /** La frecuencia de muestreo, en Hz. */
+  fs: number;
+  /** El tono de prueba (o la fundamental de la cuadrada), en Hz. */
+  f: number;
+  antialias: boolean;
+  reconstruccion: 'escalones' | 'filtro';
+  /** Sin muestrear: para comparar. */
+  puente: boolean;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {

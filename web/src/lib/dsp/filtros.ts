@@ -34,7 +34,7 @@ function segundoOrden(tipo: 'pasa-bajas' | 'pasa-altas', fc: number, fs: number,
     : normalizar((1 + c) / 2, -(1 + c), (1 + c) / 2, 1 + al, -2 * c, 1 - al);
 }
 
-/** Butterworth de orden n (1 a 8): Q_k = 1/(2 sen((2k−1)π/(2n))). */
+/** Butterworth de orden n (el banco usa de 1 a 8; el muestreador, 16): Q_k = 1/(2 sen((2k−1)π/(2n))). */
 export function butterworth(tipo: 'pasa-bajas' | 'pasa-altas', n: number, fc: number, fs: number): Seccion[] {
   const s: Seccion[] = [];
   for (let k = 1; k <= Math.floor(n / 2); k++) s.push(segundoOrden(tipo, fc, fs, 1 / (2 * Math.sin(((2 * k - 1) * Math.PI) / (2 * n)))));

@@ -170,6 +170,11 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* dónde caerá el alias; *ajustar* la f_s mínima sin aliasing; *reconocer* notas dobladas en la canción.
 - **Explorar:** muestrear la canción o la voz a distintas f_s.
 - **Construir el chip:** diseña el **canal de muestras**: el estudiante elige la f_s del sonido grabado según la memoria del cartucho, y si lleva filtro antialiasing.
+- **En el prototipo (2026-12-08, solo en el taller libre; M5 todavía no tiene escenas):** [`Muestreador.svelte`](../web/src/lib/prototipo/Muestreador.svelte), en la sexta mesa, con la matemática en [`muestreo.ts`](../web/src/lib/dsp/muestreo.ts), probada contra la verificación de [modulos.md](modulos.md).
+  - **Qué se muestrea:** un tono (100 Hz a 20 kHz), una cuadrada (armónicos impares hasta 20 kHz) o la canción, a una f_s de 1 a 48 kHz.
+  - **Cómo suena:** el bucle se procesa entero: antialiasing opcional (Butterworth de orden 16 en 0,42·f_s), muestreo con retención y reconstrucción con escalones o con el mismo filtro. Un orden 8 en 0,45·f_s no bastaba: solo atenuaba 24 dB un tono de 5 kHz con f_s = 8 kHz. «Sin muestrear» compara con el original.
+  - **Arriba:** la señal que llega, las muestras y lo que se reconstruye (los escalones, o la suma de sincs, que es el ideal). Con un tono por encima de f_s/2 se ve que sus muestras caen sobre una onda más lenta: el alias.
+  - **Abajo:** el original en blanco, sus copias cada f_s en cian y el alias en rosa, con la banda base sombreada, el pliegue en f_s/2 y, en amarillo, la respuesta de la reconstrucción y del antialiasing. Con la canción, el espectro promedio de antes y de después de muestrear.
 
 ### Módulo 6 — Cuantizador
 
