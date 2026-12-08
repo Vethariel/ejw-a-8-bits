@@ -54,6 +54,9 @@ class AudioTaller {
   ctx: AudioContext | null = null;
   private general!: GainNode;
   private tvVolumen!: GainNode;
+  /** Por aquí entra todo lo que suena por el televisor; el banco de filtros (M4) se intercala detrás. */
+  private entradaTv!: GainNode;
+  private filtro: { entrada: AudioNode; salida: AudioNode } | null = null;
   private tvLimitador!: DynamicsCompressorNode;
   private tvAnalizador!: AnalyserNode;
   private stereoVolumen!: GainNode;
@@ -92,6 +95,8 @@ class AudioTaller {
       this.herramientasVolumen.connect(this.general);
 
       this.tvVolumen = new GainNode(ctx, { gain: gananciaPerilla(this.perilla) });
+      this.entradaTv = new GainNode(ctx, { gain: 1 });
+      this.entradaTv.connect(this.tvVolumen);
       this.tvLimitador = limitador(ctx);
       this.tvAnalizador = new AnalyserNode(ctx, { fftSize: 2048 });
       this.tvVolumen.connect(this.tvLimitador).connect(this.tvAnalizador).connect(this.herramientasVolumen);
@@ -191,7 +196,7 @@ class AudioTaller {
     const osc = new OscillatorNode(ctx, { type: 'sine', frequency: f });
     const g = new GainNode(ctx, { gain: 0 });
     g.gain.setTargetAtTime(a, ctx.currentTime, fundido);
-    osc.connect(g).connect(this.tvVolumen);
+    osc.connect(g).connect(this.entradaTv);
     osc.start();
     this.tono = { osc, g };
     this.fuente = 'generador';
@@ -213,7 +218,7 @@ class AudioTaller {
     const osc = new OscillatorNode(ctx, { periodicWave: onda, frequency: f });
     const g = new GainNode(ctx, { gain: 0 });
     g.gain.setTargetAtTime(a, ctx.currentTime, 0.03);
-    osc.connect(g).connect(this.tvVolumen);
+    osc.connect(g).connect(this.entradaTv);
     osc.start();
     this.tono = { osc, g };
     this.fuente = 'mezclador';
@@ -290,7 +295,7 @@ class AudioTaller {
     const coseno = new PeriodicWave(ctx, { real: [0, 1], imag: [0, 0], disableNormalization: true });
     const salida = new GainNode(ctx, { gain: 0 });
     salida.gain.setTargetAtTime(1, ctx.currentTime, 0.02);
-    salida.connect(this.tvVolumen);
+    salida.connect(this.entradaTv);
     const t = ctx.currentTime + 0.01;
     this.fasores = lista.map(({ f, A, psi }) => {
       const cos = new OscillatorNode(ctx, { periodicWave: coseno, frequency: f });
@@ -355,7 +360,7 @@ class AudioTaller {
     buffer.copyToChannel(muestras as Float32Array<ArrayBuffer>, 0);
     const fuente = new AudioBufferSourceNode(ctx, { buffer });
     this.bucle = false;
-    fuente.connect(this.tvVolumen);
+    fuente.connect(this.entradaTv);
     fuente.onended = () => {
       if (this.ventana === fuente) this.ventana = null;
     };
@@ -375,7 +380,7 @@ class AudioTaller {
     const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: true });
     const g = new GainNode(ctx, { gain: 0 });
     g.gain.setTargetAtTime(1, ctx.currentTime, 0.01);
-    fuente.connect(g).connect(this.tvVolumen);
+    fuente.connect(g).connect(this.entradaTv);
     fuente.start(ctx.currentTime, desde * buffer.duration);
     this.ventana = fuente;
     this.inicioVentana = ctx.currentTime - desde * buffer.duration;
@@ -401,6 +406,25 @@ class AudioTaller {
   /** Si suena un bucle (la vista previa de la canción). */
   get enBucle(): boolean {
     return this.bucle && this.ventana !== null;
+  }
+
+  // ── El banco de filtros (M4) ────────────────────────────────────────
+  /** Intercala una cadena entre lo que suena y el parlante; reemplaza la anterior. */
+  insertarFiltro(entrada: AudioNode, salida: AudioNode): void {
+    if (!this.ctx) return;
+    this.entradaTv.disconnect();
+    this.filtro?.salida.disconnect();
+    this.entradaTv.connect(entrada);
+    salida.connect(this.tvVolumen);
+    this.filtro = { entrada, salida };
+  }
+
+  quitarFiltro(): void {
+    if (!this.ctx || !this.filtro) return;
+    this.entradaTv.disconnect();
+    this.filtro.salida.disconnect();
+    this.entradaTv.connect(this.tvVolumen);
+    this.filtro = null;
   }
 
   // ── El espectrograma (M3) ───────────────────────────────────────────

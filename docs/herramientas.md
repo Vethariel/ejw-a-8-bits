@@ -155,6 +155,12 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* el espectro de salida antes de aplicar el filtro; *ajustar* el corte para quitar una voz de la canción; *comparar* ideal y práctico.
 - **Explorar:** ecualizar la canción a gusto.
 - **Construir el chip:** diseña los **filtros de salida** entre el chip y el parlante del televisor: el corte que quita el chillido de los agudos sin apagar la melodía.
+- **En el prototipo (2026-12-08, solo en el taller libre; M4 todavía no tiene escenas):** [`BancoFiltros.svelte`](../web/src/lib/prototipo/BancoFiltros.svelte), en la quinta mesa, con la matemática en [`filtros.ts`](../web/src/lib/dsp/filtros.ts), probada contra la verificación de [modulos.md](modulos.md). Mientras la mesa está abierta, todo lo que suena por el parlante pasa por el filtro.
+  - **Prácticos:** Butterworth digitales de orden 1 a 8, en secciones de segundo orden con la transformación bilineal predistorsionada: caen −3 dB justo en f_c. El pasa banda es un pasa altas en f₁ seguido de un pasa bajas en f₂, con ancho de 0,5 a 4 octavas. Con los mismos coeficientes se oye, se dibuja |H(f)| y se calcula h[n].
+  - **Ideal:** el sonido pasa por un convolucionador con la sinc recortada a 0,2 s por lado y corrida 0,2 s. Por eso el ideal suena con ese retraso, y la pizarra lo cuenta: es la forma práctica de mostrar que el ideal necesita el futuro.
+  - **Ecualizador:** cinco campanas (100 Hz, 300 Hz, 1 kHz, 3 kHz y 8 kHz) de ±12 dB.
+  - **Pantallas:** arriba, |H(f)| en amarillo sobre el espectro de entrada (gris) y el de salida (cian), en vivo, con marcas en 0 y −3 dB y en f_c. Abajo a la izquierda, h(t), con lo que pasa antes de t = 0 sombreado. Abajo a la derecha, un pulso que entra y el que sale, con la convolución animada (h volteada que se desliza y el área de su producto con el pulso).
+  - **Fuente:** la canción o ruido blanco, y un botón «sin filtro» para comparar.
 
 ### Módulo 5 — Muestreador
 

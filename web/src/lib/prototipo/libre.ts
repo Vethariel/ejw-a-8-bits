@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA, QUINTA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -91,11 +91,17 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
     escenario: CUARTA_MESA as unknown as Escenario<never>,
     estado: () => ({ ...CUARTA_MESA.estadoInicial(), libre: true }),
   },
+  {
+    id: 'filtros',
+    nombre: 'Banco de filtros',
+    detalle: 'Pasa bajas, pasa altas, pasa banda y ecualizador sobre la canción o ruido: |H(f)| sobre los espectros, h(t), ideal contra práctico y la convolución con un pulso.',
+    escenario: QUINTA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...QUINTA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 4, nombre: 'Banco de filtros' },
   { modulo: 5, nombre: 'Muestreador' },
   { modulo: 6, nombre: 'Cuantizador' },
   { modulo: 7, nombre: 'Modulador delta' },

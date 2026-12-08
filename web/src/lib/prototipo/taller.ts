@@ -448,6 +448,26 @@ export interface EstadoDft {
   libre?: boolean;
 }
 
+export interface EstadoFiltros {
+  tipo: 'pasa-bajas' | 'pasa-altas' | 'pasa-banda' | 'ecualizador';
+  /** Corte (o centro de la banda), en Hz. */
+  fc: number;
+  orden: number;
+  /** Ancho del pasa banda, en octavas. */
+  octavas: number;
+  ideal: boolean;
+  /** Las cinco bandas del ecualizador, en dB. */
+  eq: number[];
+  fuente: 'cancion' | 'ruido';
+  /** Sin filtro: para comparar. */
+  puente: boolean;
+  /** La convolución animada en el panel del pulso. */
+  convolucion: boolean;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {
