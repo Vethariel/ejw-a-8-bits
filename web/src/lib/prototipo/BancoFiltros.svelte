@@ -540,14 +540,14 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    width: 224px;
+    width: 208px;
   }
   .tipos :global(.dft-fuente) {
     font-size: 7px;
     padding: 6px 2px;
   }
   .botones .boton-laton {
-    width: 106px;
+    width: 98px;
     justify-content: center;
     padding: 8px 4px;
     font-size: 8px;
