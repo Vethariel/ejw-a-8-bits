@@ -411,6 +411,10 @@
           if (paso.rotulos.length) {
             esperando = false;
             botones = paso.rotulos;
+          } else if (!texto) {
+            // Sin una línea a la vista (M0-E08-02, al entrar en la escena), el cuadro ofrece «Seguir».
+            esperando = false;
+            botones = ['seguir'];
           } else esperando = true;
           return;
         case 'sonido':
@@ -725,6 +729,28 @@
   }
 
   onMount(() => ejecutar());
+  // Solo en desarrollo: lo que pide la escena, para jugarla de punta a punta en pruebas automáticas.
+  if (import.meta.env.DEV)
+    (window as unknown as { __ejwEscena: unknown }).__ejwEscena = {
+      get pidiendo() {
+        return pidiendo && { ...pidiendo, reto: pidiendo.reto ? RETOS.get(pidiendo.reto) : undefined };
+      },
+      get estado() {
+        return estado;
+      },
+      get ab() {
+        return ab && { ...ab, eligiendo: !!abEligiendo };
+      },
+      get paso() {
+        return PASOS[i - 1]?.id;
+      },
+      get reto() {
+        return retoActivo;
+      },
+      get pausado() {
+        return pausado;
+      },
+    };
   onDestroy(() => {
     cancelar();
     audioTaller.callar();

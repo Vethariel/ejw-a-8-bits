@@ -9,6 +9,7 @@
     etiqueta,
     lectura,
     tapada = false,
+    paso = 0.01,
     oncambio,
     ondestapar,
   }: {
@@ -16,6 +17,8 @@
     etiqueta: string;
     lectura: string;
     tapada?: boolean;
+    /** Cuánto gira cada flecha del teclado (fracción del recorrido); Mayúsculas, diez veces más. */
+    paso?: number;
     oncambio?: (v: number) => void;
     /** Si se puede quitar el papelito con un clic (M0-E06-05). */
     ondestapar?: () => void;
@@ -57,9 +60,9 @@
   }
   function teclado(e: KeyboardEvent) {
     if (tapada) return;
-    const paso = e.shiftKey ? 0.1 : 0.01;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') fijar(valor + paso);
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') fijar(valor - paso);
+    const d = e.shiftKey ? paso * 10 : paso;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') fijar(valor + d);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') fijar(valor - d);
     else return;
     e.preventDefault();
     e.stopPropagation();

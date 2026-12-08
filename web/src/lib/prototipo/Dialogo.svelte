@@ -39,7 +39,7 @@
   } = $props();
 </script>
 
-{#if texto}
+{#if texto || botones.length}
   <div class="dialogo papel-laton escalon" style:left="{x}px" style:top="{y}px" style:width="{ancho}px">
     <span class="nombre placa">STEREO</span>
     <button type="button" class="texto" onclick={onavanzar} aria-label="Seguir (Intro)">

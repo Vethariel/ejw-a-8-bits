@@ -528,10 +528,10 @@
     <!-- La plaquita enchufada en el costado: mover, apretar o estirar y dar vuelta. -->
     <div class="perillas">
       <div data-ancla="generador.mover">
-        <Perilla valor={(tr.mover + 0.6) / 1.2} etiqueta="MOVER" lectura="{numero(tr.mover, 2)} s" oncambio={(v) => fijarPip('generador.mover', aMover(v))} />
+        <Perilla valor={(tr.mover + 0.6) / 1.2} paso={0.05 / 1.2} etiqueta="MOVER" lectura="{numero(tr.mover, 2)} s" oncambio={(v) => fijarPip('generador.mover', aMover(v))} />
       </div>
       <div data-ancla="generador.apretar">
-        <Perilla valor={(Math.log2(tr.apretar) + 1) / 2} etiqueta="APRETAR" lectura="×{numero(tr.apretar, 2)}" oncambio={(v) => fijarPip('generador.apretar', aApretar(v))} />
+        <Perilla valor={(Math.log2(tr.apretar) + 1) / 2} paso={0.04} etiqueta="APRETAR" lectura="×{numero(tr.apretar, 2)}" oncambio={(v) => fijarPip('generador.apretar', aApretar(v))} />
       </div>
       <div class="vuelta">
         <button type="button" class="palanca" class:abajo={tr.vuelta} data-ancla="generador.dar_vuelta" aria-pressed={tr.vuelta} onclick={darVuelta} aria-label="Dar vuelta">
