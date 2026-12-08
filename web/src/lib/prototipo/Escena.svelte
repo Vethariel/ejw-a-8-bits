@@ -188,7 +188,10 @@
 
   /** Efectos que valen en cualquier lugar del taller. */
   function efectoDelTaller(nombre: string, silencioso: boolean) {
-    if (nombre === 'volumen-minimo') audioTaller.fijarPerilla(0);
+    if (nombre === 'volumen-minimo') {
+      audioTaller.perillaPrevia ??= audioTaller.perilla;
+      audioTaller.fijarPerilla(0);
+    }
     else if (nombre === 'calibrar') audioTaller.calibrar();
     else if (nombre === 'tapar-medidor') audioTaller.medidorTapado = true;
     else if (nombre === 'destapar-medidor') {
@@ -754,6 +757,11 @@
   onDestroy(() => {
     cancelar();
     audioTaller.callar();
+    // Salir de M0-E02 sin calibrar no deja el taller en silencio: la perilla vuelve a donde estaba.
+    if (audioTaller.perillaPrevia !== null) {
+      audioTaller.fijarPerilla(audioTaller.perillaPrevia);
+      audioTaller.perillaPrevia = null;
+    }
   });
 
   // ── Anclas: las del lienzo vienen del escenario; las del HTML, de data-ancla ──

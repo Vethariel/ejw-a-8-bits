@@ -52,6 +52,8 @@ class AudioTaller {
   vozActiva = true;
   /** Posición de la perilla del parlante, de 0 a 1; se conserva entre pantallas. */
   perilla = 0.6;
+  /** Dónde estaba la perilla antes de bajarla al mínimo para calibrar (M0-E02), hasta que se calibre. */
+  perillaPrevia: number | null = null;
   /** Si el estudiante ya calibró el parlante (M0-E02): la voz sigue la perilla. */
   calibrado = false;
   /** La rayita de referencia del medidor, en dB (M0-E07-53); null si no hay. */
@@ -195,6 +197,7 @@ class AudioTaller {
   /** El estudiante confirmó su volumen (M0-E02-22): desde aquí, todo sale a su volumen. */
   calibrar(): void {
     this.calibrado = true;
+    this.perillaPrevia = null;
     if (this.ctx) this.stereoVolumen.gain.setTargetAtTime(this.gananciaVoz(), this.ctx.currentTime, 0.05);
   }
 
