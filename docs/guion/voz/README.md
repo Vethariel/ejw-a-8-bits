@@ -13,7 +13,8 @@ Texto para generar la voz de Stereo con ElevenLabs, escena por escena. El guion 
 - **Comprobación:** `npm run guion` exige que cada fila, sin etiquetas, diga exactamente lo que dice el guion. Si el guion cambia, la voz desactualizada aparece como error.
 - **Etiquetas entre corchetes, en inglés**, justo antes de las palabras que colorean: `[excited]`, `[warmly]`, `[softly]`, `[whispers]`, `[sad]`, `[sighs]`, `[chuckles]`, `[pause]`… Una etiqueta vale hasta la siguiente. Describen cómo se dice la línea, no lo que hace Stereo.
 - **Las etiquetas no se muestran en pantalla.** Al quitarlas, el texto debe quedar idéntico al del guion; si el guion cambia, este archivo se corrige.
-- **Volumen de la voz:** `[softly]` y `[whispers]` bajan mucho la voz en `eleven_v4`. Se reservan para cuando Stereo de verdad baja la voz (el secreto de M0-E01). Para un tono tranquilo, triste o tierno se usan etiquetas de emoción que no bajan el volumen: `[gently]`, `[warmly]`, `[wistfully]`, `[nostalgic]`, `[sad]`. Una sola etiqueta de volumen por línea, y nunca se pasa de `[softly]` o `[whispers]` a `[excited]` dentro de la misma línea: cada línea se genera por separado y el salto se nota.
+- **Volumen de la voz:** cinco etiquetas bajan la voz en `eleven_v4`: `[softly]` y `[whispers]` mucho; `[dreamy]`, `[wistfully]` y `[nostalgic]`, unos 3,5 dB, con un tono íntimo que no le va a Stereo (prueba del 2026-12-07, abajo). `[softly]` y `[whispers]` se reservan para cuando Stereo de verdad baja la voz (el secreto de M0-E01). `[dreamy]` y `[wistfully]` no se usan: suenan suaves e íntimas, con un tono que no le va a Stereo. Para un tono tierno, emotivo o triste se usan etiquetas que no bajan el volumen: `[warmly]`, `[gently]`, `[hopeful]`, `[sad]`.
+- **Líneas suaves:** `[nostalgic]` baja un poco la voz sin el tono íntimo, y se usa solo si la línea cumple al menos una de estas condiciones: Stereo confiesa algo de sí mismo (su sueño, su pasado, un límite suyo); habla para sí, sin pedir ni explicar nada al estudiante; o el guion la deja caer en un silencio (una pausa, un gesto quieto, los ojos que se apagan). Nunca en instrucciones, explicaciones, retroalimentaciones ni pedidos. El filtro reduce a la mitad la diferencia de volumen con las vecinas. Hoy: M0-E01-38 y 47, M0-E11-83 y 84, M0-E15-20. Una sola etiqueta de volumen por línea, y nunca se pasa de `[softly]` o `[whispers]` a `[excited]` dentro de la misma línea: cada línea se genera por separado y el salto se nota.
 - **Velocidad:** `eleven_v4` no tiene control de velocidad. El ritmo se da con `[pause]`, puntos suspensivos y comas.
 - **Pronunciación:** si la voz lee mal una palabra, se reemplaza aquí por su IPA entre barras (por ejemplo, `/ˈesteɾeo/`), nunca en el guion.
 - **Líneas con variables** (`{oido_agudo}`…): no se pueden generar de antemano. Por eso el guion no pone el valor de una variable en lo que dice Stereo (regla 16 de [guion.md](../../guion.md)); si alguna se cuela, queda solo como texto.
@@ -39,6 +40,22 @@ En [`web/static/voz/`](../../../web/static/voz/), un archivo por línea, con el 
 
 Generados el 2026-12-07: M0-E01 a M0-E03, 58 líneas, una toma cada una; 6,4 minutos de voz.
 
+## Prueba de etiquetas (2026-12-07)
+
+La misma línea con cada etiqueta y sin ninguna, voz Matheus, `eleven_v4`, una toma. Volumen medio de la voz original, antes del filtro.
+
+| Etiqueta | M0-E13-58 «El día que las tres suenen desde aquí dentro…» | Al oído |
+|---|---|---|
+| ninguna | 2,72 s · −25,8 dB | |
+| `[hopeful]` | 2,88 s · −25,4 dB | La mejor: emotiva, sin bajar el volumen |
+| `[dreamy]` | 3,20 s · −29,2 dB | Más alegre, pero más baja |
+| `[wistfully]` | 3,12 s · −29,6 dB | Suave e íntima: no le va a Stereo |
+| `[nostalgic]` | 2,96 s · −29,3 dB | Baja la voz como las dos anteriores |
+
+En M0-E12-31-retro-puntitos-libres-acierto, `[impressed]` (−26,5 dB) y `[amazed]` (−25,7 dB) suenan casi igual y no bajan la voz. En M0-E15-46, `[hopeful]` (−25,0 dB) quedó aprobada.
+
+M0-E01-47 (`[nostalgic]`) se conserva. M0-E01-38 se regeneró con `[nostalgic]` en lugar de `[wistfully]`.
+
 ## Licencia
 
 Cuenta en plan Starter (de pago): lo generado durante la suscripción tiene licencia comercial y se puede publicar sin atribución, siempre que el modelo no esté marcado como Beta. Si la dueña o el dueño de la voz deja de compartirla, lo ya generado se conserva, pero no se puede regenerar ni corregir una línea.
@@ -51,10 +68,10 @@ ElevenLabs cobra por carácter enviado, etiquetas incluidas.
 
 | Escena | Líneas | Caracteres sin etiquetas | Con etiquetas |
 |---|---|---|---|
-| M0-E01 | 26 | 2662 | 3021 |
+| M0-E01 | 26 | 2662 | 3018 |
 | M0-E02 | 13 | 1384 | 1484 |
 | M0-E03 | 19 | 1923 | 2059 |
-| **Total generado** | **58** | **5969** | **6564** |
+| **Total generado** | **58** | **5969** | **6561** |
 
 Preparadas con etiquetas, sin generar todavía:
 
@@ -66,15 +83,15 @@ Preparadas con etiquetas, sin generar todavía:
 | M0-E07 | 37 | 4189 | 4583 |
 | M0-E08 | 43 | 4131 | 4761 |
 | M0-E09 | 38 | 3886 | 4461 |
-| M0-E10 | 43 | 4691 | 5292 |
-| M0-E11 | 50 | 5139 | 6024 |
-| M0-E12 | 35 | 3646 | 4126 |
-| M0-E13 | 29 | 3117 | 3591 |
-| M0-E14 | 40 | 4499 | 5158 |
-| M0-E15 | 15 | 1199 | 1459 |
-| **Total** | **385** | **40 193** | **45 878** |
+| M0-E10 | 43 | 4691 | 5289 |
+| M0-E11 | 50 | 5139 | 6021 |
+| M0-E12 | 35 | 3646 | 4127 |
+| M0-E13 | 29 | 3117 | 3584 |
+| M0-E14 | 40 | 4499 | 5140 |
+| M0-E15 | 15 | 1199 | 1451 |
+| **Total** | **385** | **40 193** | **45 840** |
 
-M0-E09 a M0-E15 se etiquetaron el 2026-12-07. Ninguna queda solo como texto: las 11 líneas de M0-E10 y M0-E11 que decían {oido_agudo} u {oido_grave} se reescribieron para señalar la marca o la franja en pantalla (regla 16 de [guion.md](../../guion.md)). Etiquetas nuevas en el vocabulario, por probar antes de generar en tanda: `[impressed]`, `[dreamy]` y `[hopeful]`.
+M0-E09 a M0-E15 se etiquetaron el 2026-12-07. Ninguna queda solo como texto: las 11 líneas de M0-E10 y M0-E11 que decían {oido_agudo} u {oido_grave} se reescribieron para señalar la marca o la franja en pantalla (regla 16 de [guion.md](../../guion.md)).
 
 Las etiquetas suman cerca de un 10 %.
 
