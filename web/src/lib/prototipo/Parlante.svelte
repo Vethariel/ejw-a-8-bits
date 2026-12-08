@@ -22,6 +22,8 @@
   let tope = $state(false);
   let referencia = $state(false);
   let rayita = $state<number | null>(null);
+  let marca = $state<number | null>(null);
+  let tapado = $state(false);
   let raf = 0;
 
   onMount(() => {
@@ -31,6 +33,8 @@
       referencia = audioTaller.fuente === 'referencia';
       perilla = audioTaller.perilla;
       rayita = audioTaller.rayitaDb;
+      marca = audioTaller.marcaDb;
+      tapado = audioTaller.medidorTapado;
       raf = requestAnimationFrame(leer);
     };
     raf = requestAnimationFrame(leer);
@@ -61,6 +65,13 @@
       {#if rayita !== null}
         <!-- La rayita de referencia: el nivel de «antes» (M0-E07-53). -->
         <span class="rayita" data-ancla="parlante.medidor.rayita" data-lado="izq" style:bottom="{6 + Math.max(0, Math.min(1, (rayita + 48) / 48)) * (SEGMENTOS * 12 - 3)}px"></span>
+      {/if}
+      {#if marca !== null}
+        <!-- Una marca de meta: «−10 dB» (M0-E08-78). -->
+        <span class="rayita marca" data-ancla="parlante.medidor.marca" data-lado="izq" style:bottom="{6 + Math.max(0, Math.min(1, (marca + 48) / 48)) * (SEGMENTOS * 12 - 3)}px"></span>
+      {/if}
+      {#if tapado}
+        <span class="trapito" title="Tapado con el trapito: hay que decidir de oído"></span>
       {/if}
       <span class="db">{Number.isFinite(nivel) && nivel > -60 ? `${Math.round(nivel)} dB` : '—'}</span>
     </div>
@@ -120,6 +131,18 @@
     height: 3px;
     background: #ffd23f;
     box-shadow: 0 0 0 1px #2a1a10;
+  }
+  .rayita.marca {
+    background: #ff8a3d;
+    height: 2px;
+  }
+  .trapito {
+    position: absolute;
+    inset: -8px -10px -34px;
+    background: repeating-linear-gradient(45deg, #9a8a6a 0 6px, #8a7a5a 6px 12px);
+    box-shadow: 0 0 0 2px #2a1a10;
+    transform: rotate(-3deg);
+    z-index: 2;
   }
   .db {
     position: absolute;

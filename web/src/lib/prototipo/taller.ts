@@ -492,6 +492,8 @@ export interface EstadoOsciloscopio {
   lineaRms?: boolean;
   /** M0-E07: la potencia de la rayita de referencia, P₂ en la fórmula de los dB. */
   pRef?: number | null;
+  /** La pizarra tapada con el trapito durante la comparación A/B (M0-E08-32). */
+  pizarraTapada?: boolean;
   /** Lo que el motor pide ahora (un ancla), para que la gráfica muestre su marcador. */
   pedido?: string | null;
 }

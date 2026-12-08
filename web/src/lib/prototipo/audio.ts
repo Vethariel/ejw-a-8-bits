@@ -56,6 +56,10 @@ class AudioTaller {
   calibrado = false;
   /** La rayita de referencia del medidor, en dB (M0-E07-53); null si no hay. */
   rayitaDb: number | null = null;
+  /** Una marca de meta en el medidor, en dB (M0-E08-78: «−10 dB»); null si no hay. */
+  marcaDb: number | null = null;
+  /** El medidor tapado con el trapito, para decidir de oído (M0-E08-32). */
+  medidorTapado = false;
   /** Qué suena ahora por el televisor, si algo. */
   fuente: 'generador' | 'referencia' | null = null;
 

@@ -44,8 +44,14 @@ export const CLAVES = {
   ojos: (v: string) => (OJOS as readonly string[]).includes(v),
   mira: (v: string) => (MIRADAS as readonly string[]).includes(v),
   mejillas: (v: string) => v === 'sí' || v === 'no',
-  /** Un cambio del escenario propio de la escena (quitar-tela, abrir-tapa…). */
-  efecto: (v: string) => /^[a-z0-9-]+$/.test(v),
+  /** Un cambio del escenario propio de la escena (quitar-tela, abrir-tapa…); varios, con «+». */
+  efecto: (v: string) => /^[a-z0-9-]+(\+[a-z0-9-]+)*$/.test(v),
+  /** Pone un control en un valor de golpe: «generador.amplitud=0.45» (M0-E08-10). */
+  fija: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+=-?\d+(\.\d+)?$/.test(v),
+  /** Lleva un control a un valor en dos segundos, como quien gira una perilla: «generador.amplitud=0.9» (M0-E08-24). */
+  anima: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+=-?\d+(\.\d+)?$/.test(v),
+  /** Las dos versiones de una comparación A/B; la segunda es la que se busca: «generador.amplitud=0.45/0.9». */
+  ab: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+=-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(v),
   /** Lo que se señala con el indicador en un `pedir:` de texto libre. */
   ancla: (v: string) => /^[a-z0-9_.-]+$/.test(v),
   /** Un `pedir:` que espera algo del propio motor: que el estudiante pause, o que vuelva a la banderita anterior. */
@@ -61,7 +67,9 @@ export const CLAVES = {
   /** La meta numérica de un pedido de control que el guion da en prosa («bajando hasta la marca de −10 dB» → 0,285). */
   meta: (v: string) => /^-?\d+([.,]\d+)?$/.test(v),
   /** Un pedido que se omite en cierta situación: «salvo: sonando», si el generador ya suena (M0-E06-02). */
-  salvo: (v: string) => v === 'sonando',
+  salvo: (v: string) => v === 'sonando' || v === 'callado',
+  /** Qué página del manual abre un `mostrar: manual.pagina` («decibelios»). */
+  pagina: (v: string) => /^[a-z0-9-]+$/.test(v),
   /** Quita el foco de luz de lo último que se mostró. */
   foco: (v: string) => v === 'ninguno',
 } as const;

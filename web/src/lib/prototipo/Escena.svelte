@@ -10,6 +10,8 @@
   import type { Momento, Opcion, Paso, Respuesta } from './pasos';
   import type { Pincel } from './pixel';
   import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
+  import ManualPagina from './ManualPagina.svelte';
+  import { manualEstudiante, PAGINAS } from './manual';
 
   // Motor de escenas del prototipo: corre los pasos de una escena del guion
   // (docs/guion/<módulo>/<escena>.md con su puesta en escena) sobre un
@@ -110,6 +112,51 @@
   /** La respuesta de Stereo a lo que eligió el estudiante. */
   const respuestaPara = (lista: Respuesta[], clave: string | undefined) => (clave ? lista.find((r) => r.claves.includes(clave)) : undefined);
 
+  // ── Comparar A/B (M0-E08) ─────────────────────────────────────────────
+  type VersionAB = { letra: 'A' | 'B'; valor: number };
+  let ab = $state<{ control: string; versiones: VersionAB[]; busca: number; conValores: boolean } | null>(null);
+  let abOidas = $state(new Set<string>());
+  let abEligiendo = $state<Reto | null>(null);
+  let abSonando = $state<string | null>(null);
+
+  function prepararAB(reto: Reto) {
+    if (!reto.ab) return;
+    // Las dos versiones, en orden al azar (M0-E08-32: «Los mezclo, ¿eh?»).
+    const [v1, v2] = reto.ab.valores;
+    const versiones: VersionAB[] = Math.random() < 0.5 ? [{ letra: 'A', valor: v1 }, { letra: 'B', valor: v2 }] : [{ letra: 'A', valor: v2 }, { letra: 'B', valor: v1 }];
+    ab = { control: reto.ab.control, versiones, busca: reto.ab.busca, conValores: false };
+    abOidas = new Set();
+  }
+
+  function tocarVersion(v: VersionAB) {
+    if (!ab || pausado) return;
+    const controles = (estado as { controles?: Record<string, number> }).controles;
+    if (controles) controles[ab.control] = v.valor;
+    if (audioTaller.fuente !== 'generador') {
+      audioTaller.pararTono();
+      audioTaller.tocarTono(valorDe('generador.frecuencia') ?? 400, valorDe('generador.amplitud') ?? v.valor);
+    }
+    abSonando = v.letra;
+    abOidas = new Set([...abOidas, v.letra]);
+    if (pidiendo?.modo === 'ab' && abOidas.size >= 2) {
+      pidiendo = null;
+      ejecutar();
+    }
+  }
+
+  function elegirAB(v: VersionAB) {
+    if (!abEligiendo || !ab || pausado || abOidas.size < 2) return;
+    respuestas.set(abEligiendo.id, v.valor === ab.busca ? 'acierto' : 'fallo');
+    abEligiendo = null;
+    audioTaller.clic(true);
+    ejecutar();
+  }
+
+  // ── El manual ─────────────────────────────────────────────────────────
+  let paginaAbierta = $state<string | null>(null);
+  let manualDelEstudiante = $state(manualEstudiante.paginas.length > 0);
+  let leyendoManual = $state(false);
+
   /** Retos de entorno ya cumplidos (pausar, volver a una banderita): no se repiten. */
   const cumplidos = new Set<string>();
   let cuerdaResaltada = $state(false);
@@ -128,11 +175,25 @@
   }
 
   /** Efectos que valen en cualquier lugar del taller. */
-  function efectoDelTaller(nombre: string): boolean {
+  function efectoDelTaller(nombre: string, silencioso: boolean) {
     if (nombre === 'volumen-minimo') audioTaller.fijarPerilla(0);
     else if (nombre === 'calibrar') audioTaller.calibrar();
-    else return false;
-    return true;
+    else if (nombre === 'tapar-medidor') audioTaller.medidorTapado = true;
+    else if (nombre === 'destapar-medidor') {
+      audioTaller.medidorTapado = false;
+      if (ab) ab.conValores = true;
+    } else if (nombre === 'recoger-ab') ab = null;
+    else if (nombre === 'callar' && !silencioso) audioTaller.pararTono();
+    else if (nombre === 'borrar-rayita') {
+      audioTaller.rayitaDb = null;
+      audioTaller.marcaDb = null;
+    } else if (nombre === 'marca-menos-10')
+      // Una marca 10 dB por debajo del nivel de ahora (M0-E08-78), cuando el tono ya se asentó.
+      setTimeout(() => {
+        const nivel = audioTaller.nivelDb();
+        if (Number.isFinite(nivel) && nivel > -80) audioTaller.marcaDb = nivel - 10;
+      }, 400);
+    else if (nombre === 'cerrar-manual') paginaAbierta = null;
   }
 
   function aplicar(paso: Paso, silencioso = false) {
@@ -151,13 +212,24 @@
         }
         break;
       case 'accion':
-        if (!efectoDelTaller(paso.que)) escenario.efecto?.(paso.que, estado);
+        efectoDelTaller(paso.que, silencioso);
+        escenario.efecto?.(paso.que, estado);
         if (!silencioso) audioTaller.clic();
         break;
+      case 'control': {
+        const controles = (estado as { controles?: Record<string, number> }).controles;
+        if (controles && (silencioso || paso.ms === 0)) controles[paso.ancla] = paso.valor;
+        break;
+      }
       case 'mostrar':
-        // La cuerda de banderitas es del motor; lo demás, del escenario.
+        // La cuerda, el manual y el manual del estudiante son del motor; lo demás, del escenario.
         if (paso.que === 'pasos') cuerdaResaltada = true;
-        else escenario.mostrar?.(paso.que, estado);
+        else if (paso.que === 'manual.pagina') paginaAbierta = paso.pagina ?? 'decibelios';
+        else if (paso.que === 'manual-estudiante') {
+          const pagina = paso.pagina ?? 'decibelios';
+          if (!manualEstudiante.paginas.includes(pagina)) manualEstudiante.paginas.push(pagina);
+          manualDelEstudiante = true;
+        } else escenario.mostrar?.(paso.que, estado);
         anotaciones = [];
         break;
       case 'anotar':
@@ -208,7 +280,31 @@
           prepararLinea(paso);
           decir(paso.texto, paso.id);
           return;
+        case 'control':
+          if (paso.ms > 0) {
+            // Stereo gira la perilla despacio (M0-E08-24): el control llega a su valor en paso.ms.
+            const controles = (estado as { controles?: Record<string, number> }).controles;
+            if (!controles) break;
+            const desde = controles[paso.ancla] ?? paso.valor;
+            const inicio = performance.now();
+            const girar = (t: number) => {
+              const x = Math.min(1, (t - inicio) / paso.ms);
+              controles[paso.ancla] = desde + (paso.valor - desde) * x;
+              if (x < 1) requestAnimationFrame(girar);
+              else ejecutar();
+            };
+            requestAnimationFrame(girar);
+            return;
+          }
+          break;
         case 'reto':
+          if (paso.mecanica === 'comparar-ab' && paso.ab) {
+            if (!ab) prepararAB(paso);
+            if (respuestas.has(paso.id)) break;
+            esperando = false;
+            abEligiendo = paso;
+            return;
+          }
           // Un reto ya respondido no se vuelve a pedir al volver a una banderita.
           if (respuestas.has(paso.id) || !OPCIONES_ELEGIBLES.has(paso.mecanica) || !paso.opciones.length) break;
           esperando = false;
@@ -250,6 +346,9 @@
         case 'pedir':
           if (cumplidos.has(paso.id)) break;
           if (paso.salvoSonando && audioTaller.fuente === 'generador') break;
+          if (paso.salvoCallado && audioTaller.fuente !== 'generador') break;
+          // «Oír A y B»: hay que oír las dos otra vez.
+          if (paso.modo === 'ab') abOidas = new Set();
           // Un ajuste ya logrado no se vuelve a pedir.
           if (paso.modo === 'ajuste' && paso.reto) {
             const reto = RETOS.get(paso.reto);
@@ -299,7 +398,17 @@
     // pide («Anda, destápalo tú»), como en Ponder. Un «esperar» sin botones
     // es lo mismo que esperar el clic del cuadro.
     const sigue = PASOS[i];
-    const omitir = sigue?.t === 'pedir' && sigue.salvoSonando && audioTaller.fuente === 'generador';
+    const omitir =
+      sigue?.t === 'pedir' &&
+      ((sigue.salvoSonando && audioTaller.fuente === 'generador') || (sigue.salvoCallado && audioTaller.fuente !== 'generador'));
+    if (sigue?.t === 'pedir' && sigue.modo === 'ab' && !omitir) abOidas = new Set();
+    if (sigue?.t === 'reto' && sigue.mecanica === 'comparar-ab' && sigue.ab && !respuestas.has(sigue.id)) {
+      // La comparación sale con la línea que la presenta («Te dejo dos botones…»).
+      i++;
+      if (!ab) prepararAB(sigue);
+      esperando = false;
+      abEligiendo = sigue;
+    }
     if (sigue?.t === 'pedir' && !cumplidos.has(sigue.id) && sigue.modo !== 'ajuste' && !omitir) {
       i++;
       esperando = false;
@@ -331,7 +440,7 @@
   }
 
   function avanzar() {
-    if (pausado || pidiendo || retoActivo || botones.length || terminado || !esperando) return;
+    if (pausado || pidiendo || retoActivo || abEligiendo || botones.length || terminado || !esperando) return;
     audioTaller.callar();
     hablando = false;
     esperando = false;
@@ -453,6 +562,9 @@
     anotaciones = [];
     pidiendo = null;
     retoActivo = null;
+    abEligiendo = null;
+    ab = null;
+    paginaAbierta = null;
     volverA = null;
     botones = [];
     pausado = false;
@@ -684,6 +796,40 @@
     </div>
   {/if}
 
+  {#if ab}
+    <div class="ab papel-laton escalon" role="group" aria-label="Comparar A y B">
+      <div class="ab-botones">
+        {#each ab.versiones as v (v.letra)}
+          <button type="button" class="boton-laton" aria-pressed={abSonando === v.letra} onclick={() => tocarVersion(v)} disabled={pausado}>
+            <span class="lucecita ambar" class:encendida={abSonando === v.letra}></span>▶ {v.letra}{#if ab.conValores}&nbsp;· {v.valor.toLocaleString('es-CO')}{/if}
+          </button>
+        {/each}
+      </div>
+      {#if abEligiendo}
+        <p class="ab-pregunta">{abEligiendo.pregunta ?? '¿Cuál es?'}</p>
+        <div class="ab-botones">
+          {#each ab.versiones as v (v.letra)}
+            <button type="button" class="opcion" onclick={() => elegirAB(v)} disabled={pausado || abOidas.size < 2}>Es la {v.letra}</button>
+          {/each}
+        </div>
+        {#if abOidas.size < 2}<p class="ab-pista">Oye las dos primero.</p>{/if}
+      {/if}
+    </div>
+  {/if}
+
+  {#if paginaAbierta && PAGINAS[paginaAbierta]}
+    <ManualPagina pagina={PAGINAS[paginaAbierta]} />
+  {/if}
+  {#if manualDelEstudiante}
+    <button type="button" class="manual-estudiante" data-ancla="manual.estudiante" onclick={() => (leyendoManual = true)} title="Tu manual">
+      <span class="tapa-libro"></span>
+      <span>Tu manual</span>
+    </button>
+    {#if leyendoManual}
+      <ManualPagina pagina={PAGINAS[manualEstudiante.paginas[0] ?? 'decibelios']} doblada={false} oncerrar={() => (leyendoManual = false)} />
+    {/if}
+  {/if}
+
   <Dialogo
     {texto}
     {esperando}
@@ -719,6 +865,61 @@
   }
   .pausado :global(canvas) {
     filter: saturate(0.55) brightness(0.9);
+  }
+  .ab {
+    position: absolute;
+    left: 190px;
+    top: 600px;
+    width: 400px;
+    padding: 16px 20px 14px;
+    display: grid;
+    gap: 8px;
+    z-index: 6;
+  }
+  .ab-botones {
+    display: flex;
+    gap: 12px;
+  }
+  .ab-pregunta {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .ab-pista {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.75;
+  }
+  .ab .opcion {
+    flex: 1;
+    justify-content: center;
+  }
+  .manual-estudiante {
+    position: absolute;
+    left: 24px;
+    top: 760px;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    border: 0;
+    background: none;
+    color: var(--t-papel);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 2px 2px 0 #1a0f0a;
+    cursor: pointer;
+    z-index: 4;
+  }
+  .tapa-libro {
+    width: 56px;
+    height: 70px;
+    background: #8a3a2a;
+    box-shadow:
+      inset 6px 0 0 #6a2a1c,
+      inset 0 0 0 3px #c9a03a,
+      0 0 0 2px #2a1a10,
+      4px 4px 0 2px rgb(0 0 0 / 0.35);
   }
   .reto {
     position: absolute;

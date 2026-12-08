@@ -141,12 +141,20 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
     } else if (nombre === 'formula-rms-completo') e.formulaRms = 'completo';
     else if (nombre === 'formula-db') e.formulaDb = true;
     else if (nombre === 'rayita') {
-      // La rayita del medidor y la potencia de referencia de la fórmula: el nivel de ahora.
+      // La rayita del medidor y la potencia de referencia de la fórmula: el nivel de ahora,
+      // medido cuando el tono ya se asentó.
       const A = c['generador.amplitud'];
       e.pRef = (A * A) / 2;
-      const nivel = audioTaller.nivelDb();
-      if (Number.isFinite(nivel) && nivel > -80) audioTaller.rayitaDb = nivel;
-    }
+      setTimeout(() => {
+        const nivel = audioTaller.nivelDb();
+        if (Number.isFinite(nivel) && nivel > -80) audioTaller.rayitaDb = nivel;
+      }, 400);
+    } else if (nombre === 'marca-menos-10') {
+      // «10 dB menos» se cuenta desde el nivel de ahora (M0-E08-78): la pizarra lo dice igual que el medidor.
+      const A = c['generador.amplitud'];
+      e.pRef = (A * A) / 2;
+    } else if (nombre === 'tapar-medidor') e.pizarraTapada = true;
+    else if (nombre === 'destapar-medidor') e.pizarraTapada = false;
   },
   mostrar(que, e) {
     if (que === 'formula') e.formula = true;
@@ -200,6 +208,25 @@ export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
       e.controles['generador.amplitud'] = 0.9;
       e.controles['generador.fase'] = 0;
       e.controles['osciloscopio.cuadrado'] = 0.85;
+    }),
+  },
+  {
+    id: 'M0-E08',
+    titulo: 'El doble de fuerte',
+    // M0-E07 termina con la onda, |x(t)|² y la fórmula completa (P, valor RMS y dB), a 400 Hz y amplitud 0,9.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      e.osc = true;
+      e.formula = true;
+      e.verPeriodo = true;
+      e.faseDestapada = true;
+      e.cuadrado = true;
+      e.formulaPotencia = true;
+      e.formulaRms = 'completo';
+      e.formulaDb = true;
+      e.pRef = 0.405;
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.9;
+      e.controles['generador.fase'] = 0;
     }),
   },
 ];

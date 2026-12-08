@@ -53,7 +53,7 @@ export type Paso =
   | {
       id: string;
       t: 'pedir';
-      modo: 'clic' | 'control' | 'pausa' | 'marca-anterior' | 'ajuste';
+      modo: 'clic' | 'control' | 'pausa' | 'marca-anterior' | 'ajuste' | 'ab';
       ancla: string;
       pista?: string;
       /** Un control con meta («= 440»): sigue cuando llega cerca de ese valor. */
@@ -62,6 +62,8 @@ export type Paso =
       reto?: string;
       /** Se omite si el generador ya suena (puesta: «salvo: sonando»). */
       salvoSonando?: boolean;
+      /** Se omite si el generador está callado (puesta: «salvo: callado»). */
+      salvoCallado?: boolean;
     }
   /** Un reto: el estudiante elige una opción, o ajusta un control y confirma. */
   | {
@@ -75,16 +77,20 @@ export type Paso =
       /** En ajustar o marcar: el control que se evalúa y los rangos de cada respuesta. */
       valor?: string;
       rangos?: { clave: string; desde: number; hasta: number }[];
+      /** En comparar A/B: el control, las dos versiones y la que se busca (la segunda de la puesta). */
+      ab?: { control: string; valores: [number, number]; busca: number };
     }
   /** Stereo dice la retroalimentación (o la reacción) de lo que respondió el estudiante. */
   | ({ id: string; t: 'retro'; reto: string; grupo: 'retro' | 'reaccion' } & Expresion)
   /** Una línea que cambia según la respuesta a un reto («dialogo: segun reto …»). */
   | ({ id: string; t: 'variante'; reto: string; variantes: Respuesta[] } & Expresion)
+  /** Pone un control en un valor, de golpe o en dos segundos (puesta: fija, anima). */
+  | { id: string; t: 'control'; ancla: string; valor: number; ms: number }
   /** Espera un clic para seguir, o uno de los botones con rótulo («listo»). */
   | { id: string; t: 'esperar'; rotulos: string[] }
   | { id: string; t: 'sonido'; nombre: string }
   | { id: string; t: 'accion'; que: string }
-  | { id: string; t: 'mostrar'; que: string }
+  | { id: string; t: 'mostrar'; que: string; pagina?: string }
   | { id: string; t: 'anotar'; ancla: string; texto: string }
   | { id: string; t: 'pausa'; s: number }
   | { id: string; t: 'marca'; nombre: string };
@@ -150,7 +156,14 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
     const cuerpo = { pose: inicio.pose as Pose | undefined, mejillas: mejillasDe(inicio), ...expresion };
     const tieneCuerpo = cuerpo.pose || cuerpo.ojos || cuerpo.mira || cuerpo.mejillas !== undefined || cuerpo.momentos?.length;
 
-    if (inicio.efecto) pasos.push({ id: `${p.id}:efecto`, t: 'accion', que: inicio.efecto });
+    for (const [k, efecto] of (inicio.efecto?.split('+') ?? []).entries()) pasos.push({ id: `${p.id}:efecto${k}`, t: 'accion', que: efecto });
+    for (const [clave, ms] of [
+      ['fija', 0],
+      ['anima', 2000],
+    ] as const) {
+      const v = inicio[clave]?.match(/^(.+)=(.+)$/);
+      if (v) pasos.push({ id: `${p.id}:${clave}`, t: 'control', ancla: v[1], valor: Number(v[2]), ms });
+    }
 
     switch (p.tipo) {
       case 'dialogo': {
@@ -167,6 +180,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         const hijo = (c: string) => p.hijos.find((h) => h.clave === c);
         const opciones = (hijo('opciones')?.hijos ?? []).map((o) => ({ clave: o.clave, texto: o.valor, correcta: /^correcta/.test(o.comentario ?? '') }));
         const rangos = tramos.find((t) => t.directiva.valor)?.directiva;
+        const ab = inicio.ab?.match(/^(.+)=(.+)\/(.+)$/);
         pasos.push({
           id: p.id,
           t: 'reto',
@@ -177,6 +191,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
           reaccion: respuestas(`${p.id}-reaccion`, hijo('reaccion')?.hijos ?? []),
           valor: rangos?.valor,
           rangos: rangos?.rangos,
+          ab: ab ? { control: ab[1], valores: [Number(ab[2]), Number(ab[3])], busca: Number(ab[3]) } : undefined,
         });
         ajuste = rangos?.valor ? { id: p.id, valor: rangos.valor } : null;
         break;
@@ -207,8 +222,14 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
           break;
         }
         const salvoSonando = inicio.salvo === 'sonando' || undefined;
+        const salvoCallado = inicio.salvo === 'callado' || undefined;
         for (const pedido of clasificarPedido(p.valor)) {
-          if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla, salvoSonando });
+          if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla, salvoSonando, salvoCallado });
+          else if (pedido.tipo === 'ab') {
+            // «Oír A y B, y elegir» justo después de un reto lo resuelve el propio reto;
+            // «oír A y B» suelto espera a que se oigan las dos otra vez (M0-E08-43).
+            if (pasos[pasos.length - 1]?.t !== 'reto') pasos.push({ id: p.id, t: 'pedir', modo: 'ab', ancla: 'ab' });
+          }
           else if (pedido.tipo === 'marcar' && ajuste?.valor.startsWith(`${pedido.herramienta}.`))
             // Marcar en la gráfica y confirmar con «listo» (M0-E07-25).
             pasos.push({ id: p.id, t: 'pedir', modo: 'ajuste', ancla: ajuste.valor, reto: ajuste.id });
@@ -230,7 +251,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         if (inicio.sonido) pasos.push({ id: p.id, t: 'sonido', nombre: inicio.sonido });
         break;
       case 'mostrar':
-        pasos.push({ id: p.id, t: 'mostrar', que: p.valor });
+        pasos.push({ id: p.id, t: 'mostrar', que: p.valor, pagina: inicio.pagina });
         break;
       case 'anotar': {
         const m = p.valor.match(/^(\S+)\s+"(.*)"$/);

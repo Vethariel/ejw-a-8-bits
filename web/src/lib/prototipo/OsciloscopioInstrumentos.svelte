@@ -213,6 +213,12 @@
   const altoOnda = $derived(A * escalaOnda * 2 || 20);
   const yTecho = $derived(PANTALLA.y + (YB - A * A * ESCALA_CUADRADO) * 2);
 
+  // Si el motor mueve un control (Stereo gira la perilla, M0-E08-24; una versión A/B), el tono lo sigue.
+  $effect(() => {
+    void [f, A];
+    if (audioTaller.fuente === 'generador') audioTaller.ajustarTono(f, A);
+  });
+
   let raf = 0;
   onMount(() => {
     const leer = () => {
@@ -267,6 +273,9 @@
   <span class="ancla" data-ancla="osciloscopio.marca_periodo" data-lado="der" style:left="{PANTALLA.x + (PANTALLA.w * 0.0025) / VENTANA - 4}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="8px" style:height="40px"></span>
 {/if}
 <!-- La pizarra: la fórmula en vivo, en tiza, junto al osciloscopio y fuera de su pantalla. -->
+{#if estado.pizarraTapada}
+  <span class="trapito-pizarra" title="Tapada con el trapito: hay que decidir de oído"></span>
+{/if}
 {#if estado.formula}
   <div class="pizarra" data-ancla="formula.phi" data-lado="izq">
     {@html ecuacion}
@@ -358,6 +367,19 @@
     font-size: 13.5px;
     color: #eef0e6;
     text-shadow: 0 0 1px rgb(238 240 230 / 0.6);
+  }
+  .trapito-pizarra {
+    position: absolute;
+    left: 906px;
+    top: 128px;
+    width: 300px;
+    height: 240px;
+    background: repeating-linear-gradient(45deg, #9a8a6a 0 8px, #8a7a5a 8px 16px);
+    box-shadow:
+      0 0 0 3px #2a1a10,
+      6px 8px 0 2px rgb(0 0 0 / 0.3);
+    transform: rotate(2deg);
+    z-index: 3;
   }
   .linea {
     display: block;

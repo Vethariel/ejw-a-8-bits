@@ -249,7 +249,7 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
   - *Listo cuando:* los módulos 0 y 1 suenan completos en el prototipo.
   - *Quién:* Daniel genera; el escritor y el evaluador preparan las etiquetas.
 
-- [ ] **Comparación A/B.**
+- [ ] **Comparación A/B.** *Prototipo hecho en M0-E08 (ver «Formato del guion»): falta probarlo con Andrew.*
   - *Qué decidir:* los controles, si las versiones se alternan con el sonido en marcha o suenan por separado, y qué se iguala entre A y B.
   - *Propuesta:*
     - **Controles:** dos botones de latón, A y B, cada uno con su lucecita; suenan por separado.
@@ -284,13 +284,16 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - **Validador** ([`validar.ts`](../web/src/lib/guion/validar.ts)): comprueba identificadores únicos y crecientes, la lista cerrada de instrucciones y de mecánicas, los cuadros de 140 caracteres (con las variables a su largo máximo), que cada `retro:`, `reaccion:` y `segun reto` apunte a un reto con esas opciones, las marcas y las pausas. Clasifica cada `pedir:` (clic en un ancla, control, botones con rótulo, el reto en curso, A/B, marcar) y avisa del texto libre.
     - **Comprobación:** `npm run guion` en `web/` (con `-- --avisos` y `-- --anclas`). Las 27 escenas aprobadas, de M0-E01 a M1-E12, pasan sin errores y sin cambios de contenido; las pruebas de `npm test` lo exigen para cada escena.
     - **Puesta en escena** ([`docs/guion/puesta/`](guion/puesta/README.md)): el guion cuenta los gestos y las acciones en prosa; la puesta los traduce a datos con los mismos identificadores (pose y ojos de Stereo, efectos del escenario, anclas de los pedidos), sin tocar el texto aprobado.
-    - **El prototipo juega de M0-E01 a M0-E07** desde su `.md` y su puesta, sin copia en TypeScript. El motor ([`Escena.svelte`](../web/src/lib/prototipo/Escena.svelte)) es el mismo para todas las escenas; cada lugar del taller es un escenario ([`escenarios.ts`](../web/src/lib/prototipo/escenarios.ts)) con su dibujo, sus anclas y sus efectos.
+    - **El prototipo juega de M0-E01 a M0-E08** (todo el tramo con voz preparada) desde su `.md` y su puesta, sin copia en TypeScript. El motor ([`Escena.svelte`](../web/src/lib/prototipo/Escena.svelte)) es el mismo para todas las escenas; cada lugar del taller es un escenario ([`escenarios.ts`](../web/src/lib/prototipo/escenarios.ts)) con su dibujo, sus anclas y sus efectos.
     - **Anclas del HTML:** un control declara `data-ancla="parlante.volumen"` y el motor lo encuentra para resaltarlo cuando se pide o para anotarlo; `data-lado` dice hacia dónde va la etiqueta. Un `pedir:` sobre un control del HTML lo resalta con un marco que late; sobre algo dibujado en el lienzo, pone la flecha.
     - **`esperar:`** sin rótulo es el clic del cuadro; con rótulo («listo») pone ese botón en el cuadro. **`sonido:`** toca el sonido que nombra la puesta.
     - **Banderitas:** volver a una banderita sigue justo después de su marca, como pide M0-E03-21. La flecha ← vuelve a la última banderita si ya se avanzó desde ella, y si no, a la anterior. Un botón de pausa vive junto a la cuerda.
     - **Motor de retos** (M0-E05): opción múltiple y predecir salen en un panel junto con la pregunta de Stereo, y se responden con clic o con 1 a 4. `retro:` y `reaccion:` dicen la respuesta a la opción elegida, con su propio audio (`M0-E05-29-retro-b`), y una variante `segun reto` elige su línea igual. Un reto ya respondido no se vuelve a pedir al volver a una banderita.
     - **Ajustar:** el reto dice qué control se evalúa y, en la puesta, el rango de cada respuesta (`valor: generador.frecuencia, logrado: 390..410, cerca: 350..450`), porque el guion los da en prosa. El estudiante mueve el control y confirma con «Listo»; si no lo logró, oye su retroalimentación y puede intentarlo otra vez.
     - **Controles con meta** («control generador.frecuencia = 440»): la escena sigue cuando el control llega cerca de la meta (2,5 %, con un mínimo de 0,005). Si el guion da la meta en prosa («bajando hasta la marca de −10 dB»), la puesta la da en número (`meta: 0.285`).
+    - **Comparar A/B y detectar el error** (M0-E08): dos botones de latón, A y B, con las versiones en orden al azar (`ab: generador.amplitud=0.45/0.9`, la segunda es la que se busca). Se elige solo después de oír las dos, con el medidor y la pizarra tapados por el trapito; después quedan en la mesa, ya con su valor escrito, para «oír A y B» otra vez. La opinión de «detectar el error» recibe su `reaccion:` en el momento, y la línea `segun reto` del cierre la reconoce.
+    - **El manual:** `mostrar: manual.pagina` abre la página que nombra la puesta (`pagina: decibelios`), con su esquina doblada, su fórmula, su dibujo y la cita de Lathi impresa; cada parte es un ancla. `mostrar: manual-estudiante` deja a mano el manual del estudiante, que se abre en cualquier mesa.
+    - **Controles que mueve la escena:** `fija` pone un control en un valor y `anima` lo lleva en dos segundos, como Stereo girando la perilla (M0-E08-24); el instrumento los sigue, también en el sonido.
     - **Marcar** (M0-E07-24): el estudiante arrastra una línea en la gráfica (o la mueve con las flechas) y confirma con «Listo». Se evalúa como un ajuste, con los rangos en la puesta; en M0-E07, como fracción del techo A².
     - **Continuidad entre escenas:** una escena puede empezar con el estado en que la dejó la anterior (M0-E06 empieza con el osciloscopio encendido, a 400 Hz). Un pedido se puede omitir en una situación dada (`salvo: sonando`: no pide tocar el tono si ya suena, M0-E06-02).
     - **Anotaciones vivas:** siguen a su ancla mientras están a la vista, y un ancla puede dar su texto en vivo (`data-anotacion`): «½ de vuelta = 180°» cambia con la perilla (M0-E06-24).
@@ -300,7 +303,7 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
   - *Falta:*
     - **20 `pedir:` en texto libre** (arrastrar el lápiz, clasificar las ventanitas, el barrido…): cada uno necesita su ancla o su mecánica en la puesta de su escena.
     - **Registro de anclas:** `npm run guion -- --anclas` lista 84 anclas en 13 grupos (generador, osciloscopio, fasorscopio…). Cada herramienta tiene que declarar las suyas para que el validador compruebe que existen.
-    - **Retos de las mecánicas comparar A/B, marcar y detectar el error**, y las variantes `segun respuesta` y `segun {variable}`, que llegan desde M0-E07, M0-E08 y M0-E13.
+    - **Las variantes `segun respuesta` y `segun {variable}`**, que llegan con M1 y M0-E13, y las mecánicas reconocer y construir.
 
 ### Antes del módulo 1 jugable
 
