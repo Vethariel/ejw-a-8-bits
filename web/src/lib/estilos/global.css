@@ -103,58 +103,12 @@ button:disabled {
   cursor: not-allowed;
 }
 
-button.principal {
-  background: var(--acento-1);
-  border-color: var(--acento-1);
-  color: var(--fondo);
-  font-weight: 700;
-}
-
-a.boton {
-  display: inline-block;
-  padding: 0.4rem 0.8rem;
-  border: 2px solid var(--texto);
-  color: var(--texto);
-  text-decoration: none;
-  box-shadow: 3px 3px 0 var(--sombra);
-}
-
-a.boton.principal {
-  background: var(--acento-1);
-  border-color: var(--acento-1);
-  color: var(--fondo);
-  font-weight: 700;
-}
-
-a.boton.secundario {
-  border-color: var(--rejilla);
-}
-
-button.secundario {
-  border-color: var(--rejilla);
-}
-
-button.secundario:hover {
-  border-color: var(--texto);
-}
-
-button.icono {
-  padding: 0 0.5rem;
-  box-shadow: none;
-  border-color: var(--rejilla);
-}
-
-select,
-input[type='text'] {
+select {
   font: inherit;
   background: var(--fondo);
   color: var(--texto);
   border: 2px solid var(--rejilla);
   padding: 0.2rem 0.4rem;
-}
-
-input[type='range'] {
-  accent-color: var(--acento-1);
 }
 
 .katex {
@@ -165,24 +119,12 @@ input[type='range'] {
   margin: 0.75rem 0;
 }
 
-/* Lo oculto se oculta aunque otra regla le dé display (p. ej. los pasos en rejilla). */
+/* Lo oculto se oculta aunque otra regla le dé display. */
 [hidden] {
   display: none !important;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*),
   * {
     transition: none !important;
     animation: none !important;

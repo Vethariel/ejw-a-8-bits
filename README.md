@@ -46,12 +46,12 @@ Aplicativo web **estático, sin servidor**, publicado en GitHub Pages.
 | Capa | Tecnología | Para qué |
 |---|---|---|
 | Aplicativo | SvelteKit 3 + `adapter-static` | Router de cliente y layout persistente; todas las páginas se prerenderizan |
-| Interfaz | Svelte 5 | Lecciones, retos, experimentos y panel de audio |
-| Estado | nanostores + `localStorage` | Progreso, posición y la señal propia del estudiante, sin cuentas ni servidor |
+| Interfaz | Svelte 5 | El taller de Stereo: motor de escenas, instrumentos y retos |
+| Guion | Markdown en `docs/guion/` | Cada escena se juega desde su `.md` y su puesta en escena; no hay copia en el código |
 | Núcleo DSP | TypeScript puro (`web/src/lib/dsp`) | Fasores, FFT, audibilidad; probado con Vitest |
-| Audio | Web Audio API + AudioWorklets | El worklet ejecuta el mismo código del núcleo: se oye el algoritmo probado |
-| Gráficas | Canvas 2D de baja resolución | Rasterizado propio (Bresenham, fuente 3×5) para el estilo 8-bit |
-| Fórmulas | KaTeX | Se renderizan al prerenderizar; una fórmula inválida detiene el build |
+| Audio | Web Audio API | Las salidas del taller: generador, parlante y voz de Stereo |
+| Gráficas | Pixel art en un lienzo de 400×225 ampliado ×4 | El taller y Stereo al estilo 8-bit |
+| Fórmulas | KaTeX | Las fórmulas del manual, la pizarra y los instrumentos |
 | Sin conexión | Service worker de SvelteKit | Funciona offline después de la primera visita |
 
 **Escenario fijo.** El aplicativo ocupa toda la ventana y nunca se desplaza. Su tamaño mínimo lógico es 1600×900: en ventanas menores se reduce entero, y en ventanas mayores gana espacio en vez de agrandarse. La versión móvil no está disponible: en pantallas pequeñas se muestra un aviso.
@@ -69,32 +69,20 @@ La especificación del aplicativo está en [`docs/`](docs/README.md): visión, r
 cd web
 npm install
 npm run dev       # servidor local
-npm test          # pruebas del núcleo DSP
+npm test          # pruebas del núcleo DSP y del lector del guion
 npm run check     # tipos (svelte-check)
+npm run guion     # valida el guion, su puesta en escena y su voz
 npm run build     # sitio estático en web/build
 ```
 
-### Escribir una lección
+### Llevar una escena al taller
 
-Cada módulo está registrado en `web/src/lib/lecciones/index.ts`. Su lección vive en `web/src/lib/lecciones/<id>/Leccion.svelte`; si no existe, se muestra el plan del módulo. La estructura es explícita, porque cada pantalla debe caber sin desplazamiento:
+El aplicativo es el taller: `/` abre el inicio y juega las escenas del guion en orden. `/?pantalla=M0-E05` salta a una escena, y la barra de revisión de arriba a la derecha permite moverse entre ellas. `/voz/` es la escucha de revisión de la voz de Stereo.
 
-```svelte
-<Leccion id="fasores">
-  <Paso titulo="Octavas: el oído escucha razones">      <!-- aparece en la barra de pasos -->
-    {#snippet experimento()}<Fasores preset="octava" />{/snippet}   <!-- fijo a la derecha -->
-    <Pantalla>
-      <p>La nota MIDI {@html m`m`} tiene frecuencia</p>
-      {@html mb`f = 440 \cdot 2^{(m-69)/12}`}
-      <Reto id="fasores-octava" tipo="predecir" pregunta={String.raw`… $2^{1/12}$ …`} opciones={[…]} />
-    </Pantalla>
-    <Pantalla>…</Pantalla>                                <!-- siguiente pantalla del mismo paso -->
-  </Paso>
-</Leccion>
-```
-
-- Fórmulas en el marcado: ``{@html m`…`}`` en línea y ``{@html mb`…`}`` en bloque. En los textos de un `<Reto>` (cadenas JS) se usa `$…$`.
-- En desarrollo, la consola avisa si una pantalla no cabe y hay que dividirla.
-- Los retos cuentan solos para el progreso del paso y del módulo.
+1. El guion de la escena (`docs/guion/m0/M0-E05.md`) dice lo que pasa; ver [`docs/guion.md`](docs/guion.md).
+2. Su puesta en escena (`docs/guion/puesta/M0-E05.md`) dice cómo se ve; ver [`docs/guion/puesta/README.md`](docs/guion/puesta/README.md).
+3. La escena se registra con su escenario en `web/src/lib/prototipo/escenarios.ts`.
+4. `npm run guion` comprueba que guion, puesta y voz concuerden.
 
 El flujo `.github/workflows/desplegar.yml` prueba, revisa tipos, compila y publica el sitio en cada push a `main` que toque `web/`. Requiere activar GitHub Pages con la fuente «GitHub Actions».
 
@@ -106,18 +94,18 @@ propuesta/
   propuesta.pdf       Versión compilada
   referencias.md      Referencias comentadas y decisiones de diseño
 web/                  Aplicativo (SvelteKit + Svelte + TypeScript)
-  src/routes/           Portada, página de módulo y layout del aplicativo
-  src/lib/lecciones/    Registro de módulos y una lección por carpeta
-  src/lib/leccion/      Leccion, Paso y Pantalla (navegación por pantallas)
+  src/routes/           El taller (/), la escucha de la voz (/voz/) y el layout
+  src/lib/prototipo/    Motor de escenas, taller, Stereo, instrumentos y audio
+  src/lib/guion/        Lector y validador del guion, la puesta y la voz
+  src/lib/voz/          Líneas de voz de Stereo y sus audios
   src/lib/dsp/          Núcleo de procesamiento de señales y sus pruebas
-  src/lib/audio/        AudioContext único y AudioWorklets
-  src/lib/graficas/     Lienzo pixel, fuente 3×5 y paleta
-  src/lib/componentes/  Reto, progreso, barra de módulos y panel de audio
-  src/lib/experimentos/ Un componente por experimento
-  src/lib/estado/       Progreso, posición, audio y señal (localStorage)
+  scripts/              Validador del guion y plantilla de voz
+  static/voz/           Voz de Stereo, original y con filtro
   src/service-worker/   Uso sin conexión
 .github/workflows/    Despliegue a GitHub Pages
 docs/                 Especificación del aplicativo (visión, diseño y módulos)
+  guion/              Escaleta, escenas, puesta en escena y voz de Stereo
+scripts/voz/          Filtro de robot de la voz de Stereo
   registro-uso-ia.md  Registro de uso de IA para la declaración del artículo
 ```
 
@@ -142,8 +130,10 @@ Se permite usar herramientas de IA en el curso, siempre que se declare. Cada uso
 
 ## Estado
 
-- [ ] Propuesta: borrador listo, falta la revisión del equipo (entrega: 18 de noviembre de 2026)
-- [x] Prototipo técnico: aplicativo SvelteKit en escenario fijo, lecciones por pantallas, retos, progreso y módulo de fasores de punta a punta (pendiente de revisión del equipo)
-- [ ] Módulos de complejos a codificación de línea (fasores en borrador; los demás, en construcción)
+- [x] Propuesta (entregada el 18 de noviembre de 2026)
+- [x] Guion de los módulos 0 y 1 (27 escenas)
+- [ ] El taller juega los módulos 0 y 1 (hoy: M0-E01 a M0-E08)
+- [ ] Voz de Stereo para los módulos 0 y 1 (hoy: M0-E01 a M0-E03)
+- [ ] Módulos 2 a 8
 - [ ] Verificación contra ejemplos conocidos
 - [ ] Artículo final y sustentación

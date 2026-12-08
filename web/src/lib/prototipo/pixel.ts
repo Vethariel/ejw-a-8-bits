@@ -12,7 +12,7 @@ export const AMPLIACION = 4;
 
 /**
  * Paleta del marco (el taller). Pocos colores, como en una consola de 8 bits.
- * La paleta de las pantallas de fósforo es otra: src/lib/graficas/paleta.ts.
+ * La paleta de las pantallas de fósforo es otra: paleta.ts.
  */
 export const TALLER = {
   sombra: '#1a0f0a',

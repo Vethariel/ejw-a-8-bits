@@ -53,14 +53,14 @@ Andrew Prieto es el **usuario cero**: la primera persona que recorre cada módul
 
 ## Lo que el prototipo actual no cumple
 
-**Por decidir:** el equipo debe precisar qué del prototipo actual (rama `main`, módulo de fasores) no cumple las expectativas. Lo que se escriba aquí define qué se conserva y qué se rehace.
+*Resuelto (2026-12-07):* el aplicativo de lecciones por pantallas (barra de módulos, retos, progreso y módulo de fasores) se retiró. El taller de Stereo, que juega las escenas del guion, ocupa su lugar en la raíz del sitio. De lo anterior se conserva el núcleo DSP (`web/src/lib/dsp`) y la paleta de las pantallas de fósforo. Lo que no cumplía:
 
 - **La interfaz parece un LMS plano.** Debe tener ambiente de videojuego, dado por la propia interfaz y no por decoración (ver [diseno.md](diseno.md#ambiente-se-siente-como-un-videojuego)).
 - …
 
 ## Pendientes
 
-- [ ] Completar «Lo que el prototipo actual no cumple».
+- [x] Completar «Lo que el prototipo actual no cumple».
 - [ ] Elegir las partituras sugeridas (ver [narrativa.md](narrativa.md#partituras-sugeridas)).
 - [ ] Decidir cómo se registra cada prueba del usuario cero: qué se le pide, qué se anota y dónde.
 - [ ] Confirmar si el profesor proyectando en clase es un caso de uso real; afecta tamaños y contraste.

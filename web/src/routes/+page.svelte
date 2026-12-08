@@ -1,133 +1,112 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
-  import Continuar from '#lib/componentes/Continuar.svelte';
-  import ProgresoModulo from '#lib/componentes/ProgresoModulo.svelte';
-  import PanelProgreso from '#lib/componentes/PanelProgreso.svelte';
-  import { MODULOS, retosDe } from '#lib/lecciones/index.ts';
+  import '#lib/prototipo/taller.css';
+  import { onMount } from 'svelte';
+  import { audioTaller } from '#lib/prototipo/audio.ts';
+  import Escena from '#lib/prototipo/Escena.svelte';
+  import { cargarEscena } from '#lib/prototipo/escenas.ts';
+  import { ESCENAS } from '#lib/prototipo/escenarios.ts';
+  import Expresiones from '#lib/prototipo/Expresiones.svelte';
+  import Inicio from '#lib/prototipo/Inicio.svelte';
+  import Mesa from '#lib/prototipo/Mesa.svelte';
 
-  const primero = MODULOS.find((m) => m.estado !== 'proximamente') ?? MODULOS[0];
+  // Prototipo de la interfaz del taller (diseno.md, pendientes: «Prototipo del
+  // taller steampunk»). Inicio, las escenas del guion en orden (cada una sale
+  // de su .md y su puesta en escena), la primera mesa y la hoja de los ojos de
+  // Stereo. La barra de revisión de arriba está fuera de la ficción.
+  type Pantalla = 'inicio' | 'mesa-e05' | 'mesa-e11' | 'ojos' | (typeof ESCENAS)[number]['id'];
+  let pantalla = $state<Pantalla>('inicio');
+
+  const escena = $derived(ESCENAS.find((e) => e.id === pantalla));
+  const siguiente = $derived(escena ? ESCENAS[ESCENAS.indexOf(escena) + 1] : undefined);
+
+  async function ir(p: Pantalla) {
+    if (p !== 'inicio') await audioTaller.iniciar();
+    pantalla = p;
+  }
+
+  const OPCIONES: [Pantalla, string][] = [
+    ['inicio', 'Inicio'],
+    ...ESCENAS.map((e): [Pantalla, string] => [e.id, e.id]),
+    ['mesa-e05', 'Mesa · M0-E05'],
+    ['mesa-e11', 'Mesa · M0-E11'],
+    ['ojos', 'Ojos de Stereo'],
+  ];
+
+  // Enlace directo para revisar: /?pantalla=M0-E02 (o mesa-e05, mesa-e11, ojos).
+  // Sin el gesto de «Pulsa para empezar», la voz no suena hasta el primer clic.
+  onMount(() => {
+    const pedida = new URLSearchParams(location.search).get('pantalla');
+    const opcion = OPCIONES.find(([id]) => id === pedida || (pedida === 'banco' && id === 'M0-E01'));
+    if (opcion) pantalla = opcion[0];
+  });
 </script>
 
 <svelte:head>
   <title>e^jω a 8 bits</title>
-  <meta name="description" content="Teoría de la información y sistemas de comunicación a través del sonido." />
 </svelte:head>
 
-<div class="inicio">
-  <section class="portada">
-    <h1>Ver y oír las matemáticas de las comunicaciones</h1>
-    <p>
-      Cada módulo conecta una fórmula del curso con un experimento sonoro que puedes manipular. Ves la señal, su
-      espectro y la ecuación, y oyes en el mismo instante lo que cada operación le hace a la música.
-    </p>
-    <p>
-      Los módulos forman una cadena: la señal que construyas en uno te acompaña en el siguiente, desde un fasor que
-      gira hasta un tren de pulsos listo para transmitir.
-    </p>
-    <Continuar primerModulo={{ id: primero.id, titulo: primero.titulo }} />
-    <div class="progreso">
-      <h2>Tu progreso</h2>
-      <PanelProgreso />
-    </div>
-  </section>
+<div class="taller">
+  {#key pantalla}
+    {#if pantalla === 'inicio'}
+      <Inicio onempezar={() => (pantalla = ESCENAS[0].id)} />
+    {:else if escena}
+      <!-- La escena sale de docs/guion/<módulo>/<escena>.md y su puesta en escena. -->
+      {#await cargarEscena(escena.id) then pasos}
+        <Escena {pasos} escenario={escena.escenario} id={escena.id} {siguiente} onfin={() => ir(siguiente?.id ?? 'mesa-e05')} />
+      {:catch error}
+        <p class="falla">No se pudo cargar {escena.id}: {error.message}</p>
+      {/await}
+    {:else if pantalla === 'ojos'}
+      <Expresiones />
+    {:else}
+      <Mesa momento={pantalla === 'mesa-e05' ? 'M0-E05' : 'M0-E11'} />
+    {/if}
+  {/key}
 
-  <section class="mapa" aria-labelledby="titulo-mapa">
-    <h2 id="titulo-mapa">Mapa del curso</h2>
-    <ol>
-      {#each MODULOS as m (m.id)}
-        <li class="tarjeta" class:pronto={m.estado === 'proximamente'}>
-          <a href={resolve('/modulos/[id]', { id: m.id })}>
-            <span class="numero">{String(m.numero).padStart(2, '0')}</span>
-            <span class="titulo">{m.titulo}</span>
-          </a>
-          <p>{m.experimento}</p>
-          {#if m.estado === 'proximamente'}
-            <span class="estado">En construcción</span>
-          {:else}
-            <ProgresoModulo ids={retosDe(m.id)} />
-          {/if}
-        </li>
-      {/each}
-    </ol>
-  </section>
+  <nav class="revision" aria-label="Revisión del prototipo">
+    <span>Prototipo</span>
+    {#each OPCIONES as [id, nombre] (id)}
+      <button type="button" aria-current={pantalla === id ? 'page' : undefined} onclick={() => ir(id)}>{nombre}</button>
+    {/each}
+  </nav>
 </div>
 
 <style>
-  /* La portada llena el área de trabajo, sin desplazamiento. */
-  .inicio {
-    display: grid;
-    grid-template-columns: minmax(22rem, 1fr) minmax(0, 2fr);
-    gap: 2.5rem;
-    height: 100%;
-    padding: 32px;
+  .falla {
+    position: absolute;
+    inset: 40% 0 auto;
+    text-align: center;
+    color: var(--t-papel);
+    font-size: 20px;
   }
-  .portada {
+  .revision {
+    position: absolute;
+    right: 8px;
+    top: 8px;
     display: flex;
-    flex-direction: column;
-    min-height: 0;
+    gap: 2px;
+    align-items: center;
+    padding: 3px;
+    background: rgb(7 6 13 / 0.78);
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    z-index: 10;
   }
-  h1 {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    margin: 0 0 1rem;
+  .revision span {
+    padding: 0 6px;
+    color: #8f8ab0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
-  .portada :global(.continuar) {
-    align-self: flex-start;
-    margin-top: 0.75rem;
+  .revision button {
+    border: 0;
+    padding: 3px 8px;
+    background: none;
+    color: #e8e6f5;
+    font: inherit;
+    cursor: pointer;
   }
-  .progreso {
-    margin-top: auto;
-    border-top: 2px solid var(--rejilla);
-    padding-top: 1rem;
-  }
-  .mapa {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    min-height: 0;
-  }
-  .mapa ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .tarjeta {
-    border: 2px solid var(--rejilla);
-    background: var(--panel);
-    padding: 0.9rem 1rem;
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
-    box-shadow: 4px 4px 0 var(--sombra);
-  }
-  .tarjeta a {
-    display: grid;
-    gap: 0.4rem;
-    text-decoration: none;
-    color: var(--texto);
-    font-weight: 700;
-  }
-  .tarjeta a:hover .titulo {
-    text-decoration: underline;
-  }
-  .tarjeta p {
-    margin: 0;
-    color: var(--tenue);
-    font-size: 0.9rem;
-  }
-  .pronto {
-    opacity: 0.7;
-  }
-  .numero {
-    font-family: var(--fuente-pixel);
-    font-size: 0.65rem;
-    color: var(--acento-2);
-  }
-  .estado {
-    font-size: 0.8rem;
-    color: var(--tenue);
+  .revision button[aria-current='page'] {
+    background: #3a3560;
   }
 </style>

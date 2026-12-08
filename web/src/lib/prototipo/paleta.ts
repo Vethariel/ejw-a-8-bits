@@ -1,6 +1,6 @@
 /**
  * Paleta propia de 8 colores base. Los mismos valores están en
- * src/estilos/global.css como variables CSS.
+ * src/lib/estilos/global.css como variables CSS. Es la paleta de las pantallas de fósforo.
  */
 export const PALETA = {
   fondo: '#12101f',
