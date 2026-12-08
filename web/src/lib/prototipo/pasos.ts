@@ -77,6 +77,8 @@ export type Paso =
       /** En ajustar o marcar: el control que se evalúa y los rangos de cada respuesta. */
       valor?: string;
       rangos?: { clave: string; desde: number; hasta: number }[];
+      /** Los rangos son proporciones de este control, medido después (puesta: «relativo»). */
+      relativo?: string;
       /** En comparar A/B: el control, las dos versiones y la que se busca (la segunda de la puesta). */
       ab?: { control: string; valores: [number, number]; busca: number };
     }
@@ -191,6 +193,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
           reaccion: respuestas(`${p.id}-reaccion`, hijo('reaccion')?.hijos ?? []),
           valor: rangos?.valor,
           rangos: rangos?.rangos,
+          relativo: rangos?.relativo,
           ab: ab ? { control: ab[1], valores: [Number(ab[2]), Number(ab[3])], busca: Number(ab[3]) } : undefined,
         });
         ajuste = rangos?.valor ? { id: p.id, valor: rangos.valor } : null;
@@ -214,6 +217,12 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         if (inicio.espera === 'pausa' || inicio.espera === 'marca-anterior') {
           const ancla = inicio.espera === 'pausa' ? 'pasos.pausa' : 'pasos.marca_anterior';
           pasos.push({ id: p.id, t: 'pedir', modo: inicio.espera, ancla });
+          break;
+        }
+        // Un pedido en texto libre sobre el control del reto de ajustar en curso es ese ajuste
+        // (M0-E10-50: el barrido se arranca, se detiene y se confirma con «listo»).
+        if (inicio.ancla && ajuste?.valor === inicio.ancla) {
+          pasos.push({ id: p.id, t: 'pedir', modo: 'ajuste', ancla: inicio.ancla, reto: ajuste.id });
           break;
         }
         if (inicio.ancla) {

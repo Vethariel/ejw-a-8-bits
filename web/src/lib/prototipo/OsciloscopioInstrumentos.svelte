@@ -4,6 +4,10 @@
   import { audioTaller } from './audio';
   import Parlante from './Parlante.svelte';
   import Perilla from './Perilla.svelte';
+  import PipPantalla from './PipPantalla.svelte';
+  import Analizador from './Analizador.svelte';
+  import { hercios } from './hercios';
+  import { formulaPip, muestrasVentana, type Transformacion } from './pip';
   import type { EstadoOsciloscopio } from './taller';
 
   // La primera mesa en marcha (M0-E05 en adelante): el osciloscopio con su
@@ -12,9 +16,10 @@
   // el motor de escenas evalúe metas y ajustes; cada parte es un ancla.
   let { onaccion, estado }: { onaccion: (ancla: string) => void; estado: EstadoOsciloscopio } = $props();
 
-  // Frecuencia en escala logarítmica, de 110 a 1760 Hz (cuatro octavas).
-  const F_MIN = 110;
-  const F_MAX = 1760;
+  // Frecuencia en escala logarítmica, de 110 a 1760 Hz (cuatro octavas). Desde
+  // M0-E10 la perilla llega de 1 Hz a 24 kHz: más abajo y más arriba que el barrido.
+  const F_MIN = $derived(estado.rangoAmplio ? 1 : 110);
+  const F_MAX = $derived(estado.rangoAmplio ? 24000 : 1760);
   const aPerilla = (f: number) => Math.log(f / F_MIN) / Math.log(F_MAX / F_MIN);
   const aFrecuencia = (v: number) => F_MIN * Math.pow(F_MAX / F_MIN, v);
 
@@ -27,18 +32,21 @@
   // Pantalla: ventana fija de 10 ms, para que «más vueltas» se vea más juntas.
   const VENTANA = 0.01;
   const PW = 312;
-  const PH = 180;
-  const PANTALLA = { x: 232, y: 152, w: 624, h: 360 };
+  // Con el analizador en la mesa (M0-E10), el osciloscopio ocupa la mitad de arriba del marco.
+  const PH = $derived(estado.analizadorMesa ? 86 : 180);
+  const PANTALLA = $derived({ x: 232, y: 152, w: 624, h: estado.analizadorMesa ? 172 : 360 });
   let lienzo: HTMLCanvasElement | undefined = $state();
 
   const numero = (x: number, d = 0) => x.toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: d });
   const tex = (x: number, d = 0) => numero(x, d).replace(/,/g, '{,}').replace(/\./g, '\\,');
   const linea = (t: string) => katex.renderToString(t, { throwOnError: false });
+  // Mientras se mide de oído (M0-E10-47), la frecuencia se tapa en la fórmula y en la perilla.
+  const fTex = $derived(estado.numerosTapados ? '\\,?\\,' : tex(f, f < 10 ? 1 : 0));
   const ecuacion = $derived(
     linea(
       estado.faseDestapada
-        ? `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${tex(f)}\\,t + ${tex(fase)}^\\circ)`
-        : `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${tex(f)}\\,t)`,
+        ? `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${fTex}\\,t + ${tex(fase)}^\\circ)`
+        : `x(t) = ${tex(sonando ? A : 0, 2)}\\cos(2\\pi\\cdot ${fTex}\\,t)`,
     ),
   );
   // M0-E07: potencia, valor RMS y decibelios, con los valores de ahora.
@@ -57,6 +65,73 @@
   );
   const lineaDb = $derived(linea(`\\text{dB} = 10\\log_{10}(P_1/P_2) = ${tex(Math.abs(dB) < 0.05 ? 0 : dB, 1)}`));
   const periodo = $derived(1 / f);
+
+  // ── La plaquita del pip (M0-E09) ──────────────────────────────────────
+  const tr = $derived<Transformacion>({
+    mover: estado.controles['generador.mover'] ?? 0,
+    apretar: estado.controles['generador.apretar'] ?? 1,
+    vuelta: (estado.controles['generador.dar_vuelta'] ?? 0) > 0.5,
+  });
+  const ANCLA_INSTANTE = 'osciloscopio.instante';
+  const formulaX = $derived(linea(formulaPip(tr)));
+  const propuesta = $derived(estado.propuesta ? linea(formulaPip(estado.propuesta)) : null);
+  // Aplicada la propuesta, se borra de la pizarra: queda solo la fórmula en vivo.
+  $effect(() => {
+    if (estado.propuesta && formulaPip(estado.propuesta) === formulaPip(tr)) estado.propuesta = null;
+  });
+  // Mover de −0,6 a +0,6 s en pasos de 0,05; apretar de 0,5 a 2, con el 1 en el centro de la perilla.
+  const aMover = (v: number) => Math.round((v * 1.2 - 0.6) * 20) / 20;
+  const aApretar = (v: number) => Math.round(Math.pow(2, 2 * v - 1) * 20) / 20;
+  function fijarPip(ancla: string, v: number) {
+    // El pip calla mientras se gira una perilla.
+    audioTaller.pararVentana();
+    fijar(ancla, v);
+  }
+  function tocarPip() {
+    audioTaller.pararTono();
+    audioTaller.tocarVentana(muestrasVentana(tr, audioTaller.frecuenciaMuestreo));
+    onaccion('generador.tocar');
+  }
+  function darVuelta() {
+    audioTaller.clic(true);
+    fijarPip('generador.dar_vuelta', tr.vuelta ? 0 : 1);
+  }
+
+  // ── El barrido (M0-E10) ──────────────────────────────────────────────
+  // Arranca en 1 kHz y sube hasta 20 kHz o baja hasta 20 Hz, parejo por el
+  // mapa: 20 s por cada trecho de 1 a 10. Otro clic lo detiene y el tono se
+  // calla; donde se detuvo queda la marca del oído del estudiante.
+  let barrido = $state<{ hasta: number; inicio: number; dura: number } | null>(null);
+  const SEGUNDOS_POR_DECADA = 20;
+  function alternarBarrido() {
+    if (barrido) detenerBarrido();
+    else {
+      const hasta = estado.direccionBarrido === 'bajar' ? 20 : 20000;
+      audioTaller.pararTono();
+      estado.controles['generador.frecuencia'] = 1000;
+      estado.controles['generador.amplitud'] = 0.3;
+      audioTaller.tocarTono(1000, 0.3);
+      barrido = { hasta, inicio: performance.now(), dura: SEGUNDOS_POR_DECADA * Math.abs(Math.log10(hasta / 1000)) * 1000 };
+    }
+    onaccion('generador.barrido');
+  }
+  function detenerBarrido() {
+    if (!barrido) return;
+    const fr = estado.controles['generador.frecuencia'];
+    barrido = null;
+    audioTaller.pararTono();
+    estado.controles['generador.barrido'] = fr;
+    if (estado.direccionBarrido === 'bajar') estado.oidoGrave = fr;
+    else estado.oidoAgudo = fr;
+  }
+  function avanzarBarrido(ahora: number) {
+    if (!barrido) return;
+    // El botón de silencio también lo detiene.
+    if (audioTaller.fuente !== 'generador') return detenerBarrido();
+    const x = Math.min(1, (ahora - barrido.inicio) / barrido.dura);
+    estado.controles['generador.frecuencia'] = 1000 * Math.pow(barrido.hasta / 1000, x);
+    if (x >= 1) detenerBarrido();
+  }
 
   function fijar(ancla: string, v: number) {
     estado.controles[ancla] = v;
@@ -102,7 +177,7 @@
   const dividido = $derived(!!estado.cuadrado);
   const yc = $derived(dividido ? 45 : PH / 2);
   const escalaOnda = $derived(dividido ? 38 : PH / 2 - 8);
-  const YB = PH - 8;
+  const YB = $derived(PH - 8);
   const ESCALA_CUADRADO = 72;
   const ANCLA_MARCA = 'osciloscopio.cuadrado';
   const marca = $derived(estado.controles[ANCLA_MARCA] ?? 0.85);
@@ -221,7 +296,8 @@
 
   let raf = 0;
   onMount(() => {
-    const leer = () => {
+    const leer = (t: number) => {
+      avanzarBarrido(t);
       sonando = audioTaller.fuente === 'generador';
       raf = requestAnimationFrame(leer);
     };
@@ -234,9 +310,23 @@
 </script>
 
 <!-- El osciloscopio: la zona de estudio, fósforo dentro del marco de latón. -->
-{#if estado.osc}
-  <div class="pantalla fosforo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y}px">
-    <canvas bind:this={lienzo} width={PW} height={PH}></canvas>
+{#if estado.osc && estado.pip}
+  <PipPantalla
+    {tr}
+    lupa={!!estado.lupa}
+    marcando={estado.pedido === ANCLA_INSTANTE}
+    marca={estado.controles[ANCLA_INSTANTE] ?? 0}
+    conMarca={!!estado.marcaInstante}
+    onmarca={(t) => {
+      estado.marcaInstante = true;
+      fijar(ANCLA_INSTANTE, t);
+    }}
+    x={PANTALLA.x}
+    y={PANTALLA.y}
+  />
+{:else if estado.osc}
+  <div class="pantalla fosforo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y}px" style:height="{PANTALLA.h}px">
+    <canvas bind:this={lienzo} width={PW} height={PH} style:height="{PANTALLA.h}px"></canvas>
     <span class="escala">1 ms por división</span>
   </div>
   <span class="ancla" data-ancla="osciloscopio.ciclo" style:left="{PANTALLA.x}px" style:top="{centroOnda - altoOnda}px" style:width="{anchoVuelta}px" style:height="{altoOnda * 2}px"></span>
@@ -272,14 +362,26 @@
   <span class="ancla" data-ancla="osciloscopio.inicio" data-lado="der" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="4px" style:height="40px"></span>
   <span class="ancla" data-ancla="osciloscopio.marca_periodo" data-lado="der" style:left="{PANTALLA.x + (PANTALLA.w * 0.0025) / VENTANA - 4}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="8px" style:height="40px"></span>
 {/if}
+{#if estado.analizadorMesa}
+  <Analizador {estado} {f} {A} {sonando} {onaccion} x={PANTALLA.x} y={340} />
+{/if}
+{#if estado.numerosTapados}
+  <!-- El panel de avisos, tapado mientras se mide de oído (M0-E10-47). -->
+  <span class="trapito-avisos" title="Tapado con el trapito: decide tu oído"></span>
+{/if}
 <!-- La pizarra: la fórmula en vivo, en tiza, junto al osciloscopio y fuera de su pantalla. -->
 {#if estado.pizarraTapada}
   <span class="trapito-pizarra" title="Tapada con el trapito: hay que decidir de oído"></span>
 {/if}
-{#if estado.formula}
+{#if estado.formula && estado.pip}
+  <div class="pizarra">
+    <span class="linea" data-ancla="formula.x" data-lado="izq">{@html formulaX}</span>
+    {#if propuesta}<span class="linea propuesta" data-ancla="formula" data-lado="izq">{@html propuesta}</span>{/if}
+  </div>
+{:else if estado.formula}
   <div class="pizarra" data-ancla="formula.phi" data-lado="izq">
     {@html ecuacion}
-    {#if estado.verPeriodo}<span class="periodo">T = 1/f = {numero(periodo * 1000, 2)} ms</span>{/if}
+    {#if estado.verPeriodo && !estado.numerosTapados}<span class="periodo">T = 1/f = {numero(periodo * 1000, 2)} ms</span>{/if}
     {#if estado.formulaPotencia}<span class="linea" data-ancla="formula.P" data-lado="izq">{@html lineaP}</span>{/if}
     {#if estado.formulaRms}<span class="linea">{@html lineaRms}</span>{/if}
     {#if estado.formulaDb}<span class="linea">{@html lineaDb}</span>{/if}
@@ -300,14 +402,43 @@
 <div class="generador">
   <div class="cabecera">
     <span class="placa">GENERADOR</span>
-    <button type="button" class="boton-laton" data-ancla="generador.tocar" aria-pressed={sonando} onclick={tocar}>
-      <span class="lucecita ambar" class:encendida={sonando}></span>
-      {sonando ? 'CALLAR' : 'TONO'}
-    </button>
+    {#if estado.barrido && !estado.pip}
+      <button type="button" class="boton-laton barrido" data-ancla="generador.barrido" aria-pressed={!!barrido} onclick={alternarBarrido} title="Barrido">
+        <span class="lucecita ambar" class:encendida={!!barrido}></span>{estado.direccionBarrido === 'bajar' ? '◀◀' : '▶▶'}
+      </button>
+    {/if}
+    {#if estado.pip}
+      <button type="button" class="boton-laton" data-ancla="generador.tocar" onclick={tocarPip}>
+        <span class="lucecita ambar"></span>
+        PIP
+      </button>
+    {:else}
+      <button type="button" class="boton-laton" data-ancla="generador.tocar" aria-pressed={sonando} onclick={tocar}>
+        <span class="lucecita ambar" class:encendida={sonando}></span>
+        {sonando ? 'CALLAR' : 'TONO'}
+      </button>
+    {/if}
   </div>
+  {#if estado.pip}
+    <!-- La plaquita enchufada en el costado: mover, apretar o estirar y dar vuelta. -->
+    <div class="perillas">
+      <div data-ancla="generador.mover">
+        <Perilla valor={(tr.mover + 0.6) / 1.2} etiqueta="MOVER" lectura="{numero(tr.mover, 2)} s" oncambio={(v) => fijarPip('generador.mover', aMover(v))} />
+      </div>
+      <div data-ancla="generador.apretar">
+        <Perilla valor={(Math.log2(tr.apretar) + 1) / 2} etiqueta="APRETAR" lectura="×{numero(tr.apretar, 2)}" oncambio={(v) => fijarPip('generador.apretar', aApretar(v))} />
+      </div>
+      <div class="vuelta">
+        <button type="button" class="palanca" class:abajo={tr.vuelta} data-ancla="generador.dar_vuelta" aria-pressed={tr.vuelta} onclick={darVuelta} aria-label="Dar vuelta">
+          <span></span>
+        </button>
+        <span class="placa">DAR VUELTA</span>
+      </div>
+    </div>
+  {:else}
   <div class="perillas">
     <div data-ancla="generador.frecuencia">
-      <Perilla valor={aPerilla(f)} etiqueta="FRECUENCIA" lectura="{numero(f)} Hz" oncambio={(v) => fijar('generador.frecuencia', aFrecuencia(v))} />
+      <Perilla valor={aPerilla(f)} etiqueta="FRECUENCIA" lectura={estado.numerosTapados ? '?' : hercios(f)} oncambio={(v) => fijar('generador.frecuencia', aFrecuencia(v))} />
     </div>
     <div data-ancla="generador.amplitud">
       <Perilla valor={A} etiqueta="AMPLITUD" lectura={numero(A, 2)} oncambio={(v) => fijar('generador.amplitud', v)} />
@@ -323,6 +454,7 @@
       />
     </div>
   </div>
+  {/if}
 </div>
 
 <div class="parlante">
@@ -340,6 +472,10 @@
   <div class="colgada papelito">
     <strong>Lo que vas a poder hacer</strong>
     <span>Hoja de taller · 6 puntos</span>
+    {#if estado.hojaFranja && estado.oidoGrave && estado.oidoAgudo}
+      <!-- M0-E10-88: Stereo apunta la medida junto al último objetivo. -->
+      <span class="lapiz">Tu franja: {hercios(estado.oidoGrave)} – {hercios(estado.oidoAgudo)}</span>
+    {/if}
   </div>
 {/if}
 
@@ -351,7 +487,6 @@
   }
   .pantalla canvas {
     width: 624px;
-    height: 360px;
     image-rendering: pixelated;
   }
   .pizarra {
@@ -367,6 +502,29 @@
     font-size: 13.5px;
     color: #eef0e6;
     text-shadow: 0 0 1px rgb(238 240 230 / 0.6);
+  }
+  .barrido {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .lapiz {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    color: #3a3a6a;
+    transform: rotate(-2deg);
+  }
+  .trapito-avisos {
+    position: absolute;
+    left: 1228px;
+    top: 120px;
+    width: 300px;
+    height: 160px;
+    background: repeating-linear-gradient(45deg, #9a8a6a 0 8px, #8a7a5a 8px 16px);
+    box-shadow:
+      0 0 0 3px #2a1a10,
+      6px 8px 0 2px rgb(0 0 0 / 0.3);
+    transform: rotate(-1.5deg);
+    z-index: 3;
   }
   .trapito-pizarra {
     position: absolute;
@@ -391,6 +549,42 @@
   }
   .marcador:focus-visible {
     outline: 3px solid var(--t-ambar-claro);
+  }
+  .propuesta {
+    opacity: 0.45;
+  }
+  .vuelta {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 76px;
+  }
+  .vuelta .placa {
+    font-size: 8px;
+  }
+  .palanca {
+    position: relative;
+    width: 32px;
+    height: 56px;
+    border: 0;
+    background: #3a2a1c;
+    box-shadow:
+      0 0 0 3px #c9a03a,
+      inset 0 0 0 3px #1a0f0a;
+    cursor: pointer;
+  }
+  .palanca span {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 16px;
+    height: 20px;
+    background: #e8c860;
+    box-shadow: inset -3px -3px 0 #a07a2a;
+    transition: top 0.08s steps(2);
+  }
+  .palanca.abajo span {
+    top: 30px;
   }
   .periodo {
     font-size: 14px;

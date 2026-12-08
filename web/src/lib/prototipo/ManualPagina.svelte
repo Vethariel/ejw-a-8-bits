@@ -1,19 +1,41 @@
 <script lang="ts">
   import katex from 'katex';
-  import { onMount } from 'svelte';
-  import type { PaginaManual } from './manual';
+    import type { PaginaManual } from './manual';
   import { Pincel, TALLER as T } from './pixel';
 
   // Una página del manual, abierta sobre la mesa: papel con la esquina
   // doblada (si Stereo la dobló), la idea, la fórmula, el dibujo y la cita
   // impresa. Cada parte es un ancla para las anotaciones del guion.
-  let { pagina, doblada = true, oncerrar }: { pagina: PaginaManual; doblada?: boolean; oncerrar?: () => void } = $props();
+  let {
+    pagina,
+    doblada = true,
+    oncerrar,
+    onpasar,
+  }: { pagina: PaginaManual; doblada?: boolean; oncerrar?: () => void; onpasar?: () => void } = $props();
 
   let dibujo: HTMLCanvasElement | undefined = $state();
-  onMount(() => {
+  $effect(() => {
     const ctx = dibujo?.getContext('2d');
     if (!ctx) return;
     const p = new Pincel(ctx);
+    ctx.clearRect(0, 0, 88, 44);
+    if (pagina.dibujo === 'pip') {
+      // El pip en sus tres versiones: movido, apretado y dado vuelta, cada uno junto a su línea del cero.
+      const pip = (x0: number, largo: number, alReves: boolean) => {
+        for (let k = 0; k < largo; k++) {
+          const t = alReves ? largo - 1 - k : k;
+          const alto = Math.max(1, Math.round(9 * Math.exp(-t / (largo / 1.6))));
+          p.rect(x0 + k, 22 - alto, 1, 2 * alto, k % 2 ? T.tinta : T.sello);
+        }
+      };
+      p.rect(4, 8, 1, 28, T.tinta);
+      pip(10, 16, false);
+      p.rect(32, 8, 1, 28, T.tinta);
+      pip(33, 8, false);
+      p.rect(82, 8, 1, 28, T.tinta);
+      pip(66, 16, true);
+      return;
+    }
     // Una oreja junto a una escalera de barritas, cada una más alta que la anterior.
     p.disco(16, 22, 13, T.tinta);
     p.disco(16, 22, 11, T.papel);
@@ -40,6 +62,9 @@
     </ul>
   </div>
   <p class="cita">Para seguir leyendo: {pagina.cita}</p>
+  {#if onpasar}
+    <button type="button" class="boton-laton pasar" onclick={onpasar}>Otra página</button>
+  {/if}
   {#if oncerrar}
     <button type="button" class="boton-laton cerrar" onclick={oncerrar}>Cerrar</button>
   {/if}
@@ -121,6 +146,11 @@
   .cerrar {
     position: absolute;
     right: 24px;
+    bottom: 18px;
+  }
+  .pasar {
+    position: absolute;
+    right: 140px;
     bottom: 18px;
   }
 </style>

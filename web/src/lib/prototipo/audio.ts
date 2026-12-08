@@ -208,6 +208,50 @@ class AudioTaller {
   /** El botón de silencio del parlante: calla al instante lo que suena por el televisor. */
   callarParlante(): void {
     this.pararTono();
+    this.pararVentana();
+  }
+
+  // ── La ventana del pip (M0-E09) ────────────────────────────────────
+  private ventana: AudioBufferSourceNode | null = null;
+  private inicioVentana = 0;
+  private duracionVentana = 0;
+
+  get frecuenciaMuestreo(): number {
+    return this.ctx?.sampleRate ?? 48000;
+  }
+
+  /**
+   * Toca una ventana de muestras ya calculada por el parlante: la pantalla del
+   * osciloscopio entera, de −1 a +1 s, para que «más tarde» se oiga.
+   */
+  tocarVentana(muestras: Float32Array): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.pararVentana();
+    const buffer = new AudioBuffer({ length: muestras.length, sampleRate: ctx.sampleRate, numberOfChannels: 1 });
+    buffer.copyToChannel(muestras as Float32Array<ArrayBuffer>, 0);
+    const fuente = new AudioBufferSourceNode(ctx, { buffer });
+    fuente.connect(this.tvVolumen);
+    fuente.onended = () => {
+      if (this.ventana === fuente) this.ventana = null;
+    };
+    fuente.start();
+    this.ventana = fuente;
+    this.inicioVentana = ctx.currentTime;
+    this.duracionVentana = buffer.duration;
+  }
+
+  pararVentana(): void {
+    if (!this.ventana) return;
+    this.ventana.onended = null;
+    this.ventana.stop();
+    this.ventana = null;
+  }
+
+  /** Cuánto lleva la ventana que suena, de 0 a 1; null si no suena ninguna. */
+  progresoVentana(): number | null {
+    if (!this.ctx || !this.ventana) return null;
+    return Math.min(1, (this.ctx.currentTime - this.inicioVentana) / this.duracionVentana);
   }
 
   /** El chirrido de la rodilla de Stereo: por su salida, no mueve el medidor (M0-E02). */

@@ -100,6 +100,8 @@
   const RETOS = new Map(PASOS.filter((p): p is Reto => p.t === 'reto').map((r) => [r.id, r]));
   /** Lo que respondió el estudiante en cada reto: la clave de la opción o del rango. */
   const respuestas = new Map<string, string>();
+  /** Lo que marcó el estudiante en un reto relativo, hasta que se evalúa (M0-E10-44). */
+  const marcados = new Map<string, number>();
   /** El reto cuyas opciones se muestran ahora. */
   let retoActivo = $state<Reto | null>(null);
   /** Tras la retroalimentación de un ajuste no logrado, la escena vuelve a pedirlo aquí. */
@@ -156,6 +158,8 @@
   let paginaAbierta = $state<string | null>(null);
   let manualDelEstudiante = $state(manualEstudiante.paginas.length > 0);
   let leyendoManual = $state(false);
+  /** La página que se lee del manual del estudiante. */
+  let hoja = $state(0);
 
   /** Retos de entorno ya cumplidos (pausar, volver a una banderita): no se repiten. */
   const cumplidos = new Set<string>();
@@ -194,6 +198,12 @@
         if (Number.isFinite(nivel) && nivel > -80) audioTaller.marcaDb = nivel - 10;
       }, 400);
     else if (nombre === 'cerrar-manual') paginaAbierta = null;
+    else if (nombre.startsWith('pagina-')) {
+      // Una página nueva en el manual del estudiante (M0-E09-83).
+      const pagina = nombre.slice('pagina-'.length);
+      if (!manualEstudiante.paginas.includes(pagina)) manualEstudiante.paginas.push(pagina);
+      manualDelEstudiante = true;
+    }
   }
 
   function aplicar(paso: Paso, silencioso = false) {
@@ -312,6 +322,13 @@
           return;
         case 'retro': {
           const reto = RETOS.get(paso.reto);
+          // Una apuesta se compara con lo que se midió después (M0-E10-58).
+          if (reto?.relativo && reto.rangos && marcados.has(reto.id)) {
+            const ref = valorDe(reto.relativo);
+            const v = marcados.get(reto.id)!;
+            const r = ref ? reto.rangos.find((x) => v / ref >= x.desde && v / ref <= x.hasta) : undefined;
+            if (r) respuestas.set(reto.id, r.clave);
+          }
           const clave = respuestas.get(paso.reto);
           const r = reto && respuestaPara(paso.grupo === 'retro' ? reto.retro : reto.reaccion, clave);
           if (!reto || !r) break;
@@ -319,7 +336,13 @@
           const logrado = reto.rangos ? reto.rangos[0]?.clave === clave : opcion?.correcta;
           prepararLinea({ ...paso, t: 'dialogo', texto: r.texto, ojos: paso.ojos ?? (logrado ? 'feliz' : 'tierno'), mira: paso.mira ?? 'frente' });
           // Un ajuste no logrado se puede intentar otra vez.
-          if (reto.rangos && !logrado) volverA = PASOS.findIndex((p) => p.t === 'pedir' && p.modo === 'ajuste' && p.reto === reto.id);
+          // Solo si la retroalimentación sigue al pedido sin otro pedido en medio: en M0-E09 llega
+          // después de mover el pip, y repetir la marca con la respuesta a la vista no tendría sentido.
+          if (reto.rangos && !logrado && !reto.relativo) {
+            const pedido = PASOS.findIndex((p) => p.t === 'pedir' && p.modo === 'ajuste' && p.reto === reto.id);
+            const otroEnMedio = PASOS.slice(pedido + 1, i - 1).some((p) => ['pedir', 'dialogo', 'reto', 'retro', 'variante'].includes(p.t));
+            if (pedido >= 0 && !otroEnMedio) volverA = pedido;
+          }
           decir(r.texto, r.voz);
           return;
         }
@@ -370,6 +393,15 @@
           else if (paso.nombre === 'tono-generador' && audioTaller.fuente !== 'generador') {
             audioTaller.pararTono();
             audioTaller.tocarTono(valorDe('generador.frecuencia') ?? 220, valorDe('generador.amplitud') ?? 0.5);
+          } else if (paso.nombre === 'pip') {
+            // El pip lo toca su botón (M0-E09-12); la escena espera a que la línea que corre termine.
+            if (audioTaller.progresoVentana() === null) raiz?.querySelector<HTMLElement>('[data-ancla="generador.tocar"]')?.click();
+            const p = audioTaller.progresoVentana();
+            if (p !== null) {
+              esperando = false;
+              programar((1 - p) * 2000 + 150, ejecutar);
+              return;
+            }
           }
           break;
         case 'pausa':
@@ -461,6 +493,14 @@
       const tolerancia = Math.max(Math.abs(pidiendo.meta) * 0.025, 0.005);
       if (v === undefined || Math.abs(v - pidiendo.meta) > tolerancia) return;
     }
+    // Un control libre, sin meta: la escena sigue cuando el estudiante deja de moverlo un momento.
+    if (pidiendo.modo === 'control' && pidiendo.meta === undefined) {
+      programar(1500, () => {
+        pidiendo = null;
+        ejecutar();
+      });
+      return;
+    }
     pidiendo = null;
     ejecutar();
   }
@@ -501,8 +541,14 @@
     if (pidiendo?.modo === 'ajuste' && pidiendo.reto) {
       const reto = RETOS.get(pidiendo.reto);
       const v = valorDe(pidiendo.ancla);
-      const rango = v === undefined ? undefined : reto?.rangos?.find((r) => v >= r.desde && v <= r.hasta);
-      if (reto && rango) respuestas.set(reto.id, rango.clave);
+      if (reto?.relativo && v !== undefined) {
+        // Se evalúa al decir la retroalimentación, contra la medida de después.
+        marcados.set(reto.id, v);
+        respuestas.set(reto.id, '');
+      } else {
+        const rango = v === undefined ? undefined : reto?.rangos?.find((r) => v >= r.desde && v <= r.hasta);
+        if (reto && rango) respuestas.set(reto.id, rango.clave);
+      }
       pidiendo = null;
     }
     ejecutar();
@@ -826,7 +872,13 @@
       <span>Tu manual</span>
     </button>
     {#if leyendoManual}
-      <ManualPagina pagina={PAGINAS[manualEstudiante.paginas[0] ?? 'decibelios']} doblada={false} oncerrar={() => (leyendoManual = false)} />
+      {@const total = manualEstudiante.paginas.length}
+      <ManualPagina
+        pagina={PAGINAS[manualEstudiante.paginas[hoja % Math.max(1, total)] ?? 'decibelios']}
+        doblada={false}
+        oncerrar={() => (leyendoManual = false)}
+        onpasar={total > 1 ? () => (hoja = (hoja + 1) % total) : undefined}
+      />
     {/if}
   {/if}
 

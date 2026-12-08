@@ -64,6 +64,12 @@ export const CLAVES = {
    * que se cumpla gana (logrado: 390..410, cerca: 350..450, lejos: ..350).
    */
   valor: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+$/.test(v),
+  /**
+   * Con `valor`: los rangos son proporciones de otro control, que se mide
+   * después (M0-E10-44: la apuesta frente a la medida del barrido; «cerca»
+   * es 0.9..1.1). La retroalimentación se calcula cuando se dice.
+   */
+  relativo: (v: string) => /^[a-z0-9_]+\.[A-Za-z0-9_.]+$/.test(v),
   /** La meta numérica de un pedido de control que el guion da en prosa («bajando hasta la marca de −10 dB» → 0,285). */
   meta: (v: string) => /^-?\d+([.,]\d+)?$/.test(v),
   /** Un pedido que se omite en cierta situación: «salvo: sonando», si el generador ya suena (M0-E06-02). */

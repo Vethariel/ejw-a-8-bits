@@ -113,7 +113,7 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
     hoja: 'colgada',
     controles: { 'generador.frecuencia': 220, 'generador.amplitud': 0.5 },
   }),
-  dibujar: (p, _t, e) => dibujarMesa(p, { oscApagado: !e.osc }),
+  dibujar: (p, _t, e) => dibujarMesa(p, { oscApagado: !e.osc, analizador: !!e.analizadorMesa }),
   cosas: [
     { nombre: 'El osciloscopio: dibuja la señal mientras ocurre', x: 200, y: 120, w: 688, h: 480 },
     { nombre: 'El generador: fabrica sonidos de prueba', x: 904, y: 384, w: 296, h: 216 },
@@ -155,10 +155,33 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
       e.pRef = (A * A) / 2;
     } else if (nombre === 'tapar-medidor') e.pizarraTapada = true;
     else if (nombre === 'destapar-medidor') e.pizarraTapada = false;
+    // M0-E09: la plaquita del pip.
+    else if (nombre === 'enchufar-pip') {
+      e.pip = true;
+      Object.assign(c, { 'generador.mover': 0, 'generador.apretar': 1, 'generador.dar_vuelta': 0 });
+    } else if (nombre === 'propuesta-mover') e.propuesta = { mover: 0.5, apretar: 1, vuelta: false };
+    else if (nombre === 'propuesta-apretar') e.propuesta = { mover: 0, apretar: 2, vuelta: false };
+    else if (nombre === 'propuesta-vuelta') e.propuesta = { mover: 0, apretar: 1, vuelta: true };
+    else if (nombre === 'borrar-marca') e.marcaInstante = false;
+    else if (nombre === 'desenchufar-pip') {
+      // La fórmula vuelve a x(t) = A cos(2πft + φ), en silencio (M0-E09-86).
+      Object.assign(e, { pip: false, lupa: false, propuesta: null, marcaInstante: false, cuadrado: false });
+      Object.assign(e, { formulaPotencia: false, formulaRms: null, formulaDb: false });
+      for (const k of ['generador.mover', 'generador.apretar', 'generador.dar_vuelta', 'osciloscopio.instante']) delete c[k];
+    }
+    // M0-E10: medir de oído con el barrido.
+    else if (nombre === 'tapar-numeros') e.numerosTapados = true;
+    else if (nombre === 'barrer-subir') e.direccionBarrido = 'subir';
+    else if (nombre === 'barrer-bajar') e.direccionBarrido = 'bajar';
+    else if (nombre === 'destapar-agudo') Object.assign(e, { numerosTapados: false, agudoVisible: true });
+    else if (nombre === 'destapar-grave') Object.assign(e, { numerosTapados: false, graveVisible: true });
+    else if (nombre === 'franja') e.franja = true;
+    else if (nombre === 'apuntar-franja') e.hojaFranja = true;
   },
   mostrar(que, e) {
     if (que === 'formula') e.formula = true;
     else if (que === 'osciloscopio.cuadrado') e.cuadrado = true;
+    else if (que === 'osciloscopio.lupa') e.lupa = true;
   },
   instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
 };
@@ -226,6 +249,37 @@ export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
       e.pRef = 0.405;
       e.controles['generador.frecuencia'] = 400;
       e.controles['generador.amplitud'] = 0.9;
+      e.controles['generador.fase'] = 0;
+    }),
+  },
+  {
+    id: 'M0-E09',
+    titulo: 'Estirar, mover, dar vuelta',
+    // M0-E08 termina con la fórmula completa y el tono 10 dB más bajo: 400 Hz, amplitud 0,285.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      e.osc = true;
+      e.formula = true;
+      e.verPeriodo = true;
+      e.faseDestapada = true;
+      e.cuadrado = true;
+      e.formulaPotencia = true;
+      e.formulaRms = 'completo';
+      e.formulaDb = true;
+      e.pRef = 0.405;
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.285;
+      e.controles['generador.fase'] = 0;
+    }),
+  },
+  {
+    id: 'M0-E10',
+    titulo: 'El barrido',
+    // M0-E09 termina con la plaquita guardada, el tono callado a 400 Hz y unos 0,28, y el analizador apagado.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      Object.assign(e, { osc: true, formula: true, verPeriodo: true, faseDestapada: true });
+      Object.assign(e, { analizadorMesa: true, analizador: false, barrido: true, rangoAmplio: true });
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.285;
       e.controles['generador.fase'] = 0;
     }),
   },

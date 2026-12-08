@@ -10,7 +10,7 @@ export interface PaginaManual {
   formula: string;
   /** La idea, en frases cortas; la primera es la cuenta que se anota. */
   ideas: string[];
-  dibujo: 'oreja';
+  dibujo: 'oreja' | 'pip';
   cita: string;
 }
 
@@ -26,6 +26,19 @@ export const PAGINAS: Record<string, PaginaManual> = {
     ],
     dibujo: 'oreja',
     cita: 'Lathi, sec. 2.1 (ec. 2.4)',
+  },
+  // M0-E09-83: los tres juguetes de la plaquita del pip.
+  transformaciones: {
+    id: 'transformaciones',
+    titulo: 'Mover, apretar y dar vuelta',
+    formula: 'x(t - t_0) \\qquad x(at) \\qquad x(-t)',
+    ideas: [
+      'Mover: x(t − t₀) llega t₀ más tarde y suena igual.',
+      'Apretar (a > 1): dura menos y suena más agudo. Estirar (a < 1): dura más y suena más grave.',
+      'Dar vuelta: x(−t) queda en espejo al otro lado del cero y suena al revés.',
+    ],
+    dibujo: 'pip',
+    cita: 'Lathi, sec. 2.3',
   },
 };
 

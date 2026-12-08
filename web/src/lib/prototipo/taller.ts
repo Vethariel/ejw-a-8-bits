@@ -281,7 +281,7 @@ export function dibujarBanco(p: Pincel, e: EstadoBanco): void {
  * el HTML encima. Coordenadas en píxeles del taller (×4 en el escenario):
  * osciloscopio 50–222 (pantalla 57–215 × 37–129), generador 226–300, televisor y parlante 304–384.
  */
-export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false } = {}): void {
+export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false, analizador = false } = {}): void {
   pared(p);
   tuberia(p);
   clavosCuerda(p);
@@ -296,6 +296,12 @@ export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false } 
     p.px(x, 144, T.latonClaro);
   }
   p.rect(57, 37, 158, 92, T.contorno);
+  if (analizador) {
+    // El analizador comparte el marco (M0-E10): una barra de latón entre las dos pantallas.
+    p.rect(55, 81, 162, 4, T.laton);
+    p.rect(55, 81, 162, 1, T.latonClaro);
+    p.rect(55, 84, 162, 1, T.latonOscuro);
+  }
   if (oscApagado) {
     // Vidrio apagado, recién limpio (M0-E04).
     p.rect(58, 38, 156, 90, T.vidrio);
@@ -496,4 +502,34 @@ export interface EstadoOsciloscopio {
   pizarraTapada?: boolean;
   /** Lo que el motor pide ahora (un ancla), para que la gráfica muestre su marcador. */
   pedido?: string | null;
+  /** M0-E09: la plaquita del pip enchufada; el osciloscopio va de −1 a +1 s. */
+  pip?: boolean;
+  /** M0-E09: la lupa que amplía el principio y el final del pip. */
+  lupa?: boolean;
+  /** M0-E09: la fórmula que Stereo propone, en gris, hasta que se aplica. */
+  propuesta?: { mover: number; apretar: number; vuelta: boolean } | null;
+  /** M0-E09: la raya que marcó el estudiante, que se queda en la pantalla. */
+  marcaInstante?: boolean;
+  /** M0-E10: el analizador comparte el marco con el osciloscopio (arriba uno, abajo el otro). */
+  analizadorMesa?: boolean;
+  /** M0-E10: el analizador encendido. */
+  analizador?: boolean;
+  /** M0-E10: el botón del barrido en el generador, y hacia dónde barre ahora. */
+  barrido?: boolean;
+  direccionBarrido?: 'subir' | 'bajar';
+  /** M0-E10: los números de la frecuencia y el panel de avisos, tapados mientras se mide de oído. */
+  numerosTapados?: boolean;
+  /** M0-E10: dónde dejó de oír el estudiante, hacia los agudos y hacia los graves ({oido_agudo}, {oido_grave}). */
+  oidoAgudo?: number;
+  oidoGrave?: number;
+  agudoVisible?: boolean;
+  graveVisible?: boolean;
+  /** M0-E10: la rayita de la apuesta sigue a la vista. */
+  apuestaVisible?: boolean;
+  /** M0-E10: la franja sombreada entre las dos marcas. */
+  franja?: boolean;
+  /** M0-E10-88: Stereo apuntó la franja en la hoja colgada. */
+  hojaFranja?: boolean;
+  /** Desde M0-E10, la perilla de la frecuencia llega más abajo y más arriba. */
+  rangoAmplio?: boolean;
 }

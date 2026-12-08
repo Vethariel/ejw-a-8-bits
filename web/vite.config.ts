@@ -14,6 +14,10 @@ export default defineConfig({
       adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
       paths: { base },
       preprocess: [vitePreprocess()],
+      // Cada componente inyecta su propio CSS. En desarrollo, con hojas aparte, a
+      // veces una recarga dejaba un componente sin estilos (el del layout, que
+      // escala el escenario a 1600 × 900): el taller se veía pequeño en una esquina.
+      compilerOptions: { css: 'injected' },
     }),
   ],
   // El prototipo lee el guion desde ../docs (src/lib/prototipo/escenas.ts).
