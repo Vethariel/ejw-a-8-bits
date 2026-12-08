@@ -16,7 +16,7 @@ Texto para generar la voz de Stereo con ElevenLabs, escena por escena. El guion 
 - **Volumen de la voz:** `[softly]` y `[whispers]` bajan mucho la voz en `eleven_v4`. Se reservan para cuando Stereo de verdad baja la voz (el secreto de M0-E01). Para un tono tranquilo, triste o tierno se usan etiquetas de emoción que no bajan el volumen: `[gently]`, `[warmly]`, `[wistfully]`, `[nostalgic]`, `[sad]`. Una sola etiqueta de volumen por línea, y nunca se pasa de `[softly]` o `[whispers]` a `[excited]` dentro de la misma línea: cada línea se genera por separado y el salto se nota.
 - **Velocidad:** `eleven_v4` no tiene control de velocidad. El ritmo se da con `[pause]`, puntos suspensivos y comas.
 - **Pronunciación:** si la voz lee mal una palabra, se reemplaza aquí por su IPA entre barras (por ejemplo, `/ˈesteɾeo/`), nunca en el guion.
-- **Líneas con variables** (`{cancion}`, `{oido_agudo}`…): no se pueden generar de antemano; quedan solo como texto, salvo que se decida otra cosa.
+- **Líneas con variables** (`{oido_agudo}`…): no se pueden generar de antemano. Por eso el guion no pone el valor de una variable en lo que dice Stereo (regla 16 de [guion.md](../../guion.md)); si alguna se cuela, queda solo como texto.
 
 ## Filtro de robot
 
@@ -65,7 +65,16 @@ Preparadas con etiquetas, sin generar todavía:
 | M0-E06 | 18 | 1872 | 2098 |
 | M0-E07 | 37 | 4189 | 4583 |
 | M0-E08 | 43 | 4131 | 4761 |
-| **Total de la tanda** | **135** | **14 016** | **15 767** |
+| M0-E09 | 38 | 3886 | 4461 |
+| M0-E10 | 43 | 4691 | 5292 |
+| M0-E11 | 50 | 5139 | 6024 |
+| M0-E12 | 35 | 3646 | 4126 |
+| M0-E13 | 29 | 3117 | 3591 |
+| M0-E14 | 40 | 4499 | 5158 |
+| M0-E15 | 15 | 1199 | 1459 |
+| **Total** | **385** | **40 193** | **45 878** |
+
+M0-E09 a M0-E15 se etiquetaron el 2026-12-07. Ninguna queda solo como texto: las 11 líneas de M0-E10 y M0-E11 que decían {oido_agudo} u {oido_grave} se reescribieron para señalar la marca o la franja en pantalla (regla 16 de [guion.md](../../guion.md)). Etiquetas nuevas en el vocabulario, por probar antes de generar en tanda: `[impressed]`, `[dreamy]` y `[hopeful]`.
 
 Las etiquetas suman cerca de un 10 %.
 
@@ -75,7 +84,7 @@ Las etiquetas suman cerca de un 10 %.
 |---|---|---|---|
 | Diálogo principal | 517 | 47 165 | unos 51 900 |
 | Retroalimentaciones, reacciones y variantes de los retos | 170 | 17 861 | unos 19 600 |
-| Líneas con variables | 11 | 1311 | no se generan |
+| Líneas con variables | 11 | 1311 | reescritas sin la cifra (2026-12-07): ya se generan |
 | **Total a generar** | **687** | **65 026** | **unos 71 500** |
 
 El plan Starter da 38 567 caracteres al mes.

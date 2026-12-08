@@ -77,7 +77,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 3. Solo usa términos de los módulos que el estudiante ya vio, según la tabla de términos por módulo.
 4. Habla de lo que se ve o se oye en la herramienta.
 5. Pregunta antes de explicar. Nunca da la respuesta antes del reto.
-6. Una idea por cuadro de diálogo, de 140 caracteres como máximo. Una variable como {oido_agudo} cuenta como su valor más largo posible (por ejemplo, «18,5 kHz», 8 caracteres).
+6. Una idea por cuadro de diálogo, de 140 caracteres como máximo.
 7. Se equivoca solo en las concepciones erróneas documentadas del módulo, y siempre corrige en la misma escena con su manual.
 8. Trata al estudiante de tú, en español neutro, sin marcas de género: «te doy la bienvenida», no «bienvenido».
 9. Stereo no usa adjetivos con género para sí: «¡qué despiste el mío!», no «estoy confundido».
@@ -93,7 +93,7 @@ El evaluador entrega este bloque completo, sin resumirlo, en cada encargo al esc
 15. Al final, incluye una tabla de autocomprobación: cuántos elementos se pidieron y cuántos entregaste, por categoría.
 
 **Continuidad y emoción:**
-16. Escribe la escena como continuación de la anterior: no vuelvas a presentar lo ya presentado, usa los términos que ya se explicaron y menciona por su variable las decisiones que tomó el estudiante.
+16. Escribe la escena como continuación de la anterior: no vuelvas a presentar lo ya presentado, usa los términos que ya se explicaron y menciona por su variable las decisiones que tomó el estudiante. **En lo que dice Stereo no va el valor de una variable** ({oido_agudo}, una cifra que elige el estudiante): la voz se graba antes de que juegue, y ese cuadro quedaría mudo. Stereo señala dónde se ve («esa marca», «tu franja») y la variable va en las acciones y en lo que muestra la pantalla. Una variable de camino, como {cancion}, sí puede ramificar el diálogo con `segun`, porque cada rama se graba aparte.
 17. Cada escena cambia la emoción: entra en el estado que dice la escaleta y sale en el siguiente. Si la escena termina un bloque del chip, sigue los cinco pasos de «La emoción de completar un bloque».
 18. No contradigas la bitácora. Si algo nuevo se anuncia, regístralo como promesa abierta; si se cumple una promesa, márcala como cumplida.
 19. Al final de la entrega incluye una sección «Cambios a la bitácora» con lo que la escena agrega.
@@ -137,7 +137,7 @@ El evaluador revisa cada entrega con esta lista. Una entrega pasa solo si cumple
 
 **Continuidad y emoción (niveles 2 y 3):**
 - [ ] Ningún término se usa antes de la escena donde se presenta, según la bitácora.
-- [ ] La escena no contradice ningún hecho de la bitácora, y las decisiones del estudiante se nombran con su variable.
+- [ ] La escena no contradice ningún hecho de la bitácora, y las decisiones del estudiante se nombran con su variable; ningún cuadro de diálogo dice el valor de una variable.
 - [ ] La emoción de entrada y la de salida coinciden con la escaleta y con la curva emocional de [narrativa.md](narrativa.md#curva-emocional).
 - [ ] Si la escena completa un bloque, están los cinco pasos y el cabo suelto no tapa el logro.
 - [ ] Las promesas nuevas quedaron registradas, y las cumplidas, marcadas.

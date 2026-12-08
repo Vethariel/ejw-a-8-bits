@@ -99,6 +99,19 @@ describe('voz', () => {
     expect(claveDeVoz('lejos, vuelta muy larga (menos de 350 Hz)')).toBe('lejos-vuelta-muy-larga');
   });
 
+  it('encuentra las retroalimentaciones agrupadas por opción', () => {
+    const anidado = EJEMPLO.replace(
+      '        - a: "¡Eso!"\n        - b: "Mira otra vez."',
+      '        - lisa:\n            - acierto: "¡Eso!"\n            - marca discreta (confunde): "Mira otra vez."',
+    );
+    expect(lineasDeVoz(leerEscena(anidado)).map((l) => l.id)).toEqual([
+      'M9-E01-01',
+      'M9-E01-02-retro-lisa-acierto',
+      'M9-E01-02-retro-lisa-marca-discreta',
+      'M9-E01-05-a-b',
+    ]);
+  });
+
   it('exige que la voz, sin etiquetas, diga lo mismo que el guion', () => {
     const e = leerEscena(EJEMPLO);
     const bien = '| M9-E01-02-retro-a | [excited] ¡Eso! | 16 |';

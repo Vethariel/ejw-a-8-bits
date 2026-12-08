@@ -30,7 +30,11 @@ export function lineasDeVoz(escena: Escena): LineaDeVoz[] {
   const lineas: LineaDeVoz[] = [];
   const agregar = (id: string, texto: string) => lineas.push({ id, texto, variable: /\{[a-z_]+\}/.test(texto) });
   const variantes = (base: string, hijos: Nodo[]) => {
-    for (const h of hijos) if (h.citado) agregar(`${base}-${claveDeVoz(h.clave)}`, h.valor);
+    // Una opción puede agrupar otras (M0-E12-31: cada ventanita con su acierto y sus errores).
+    for (const h of hijos) {
+      if (h.citado) agregar(`${base}-${claveDeVoz(h.clave)}`, h.valor);
+      else if (h.hijos.length) variantes(`${base}-${claveDeVoz(h.clave)}`, h.hijos);
+    }
   };
   for (const p of escena.pasos) {
     if (p.tipo === 'dialogo') {
