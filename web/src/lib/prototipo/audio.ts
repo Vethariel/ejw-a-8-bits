@@ -79,7 +79,7 @@ class AudioTaller {
   /** El medidor tapado con el trapito, para decidir de oído (M0-E08-32). */
   medidorTapado = false;
   /** Qué suena ahora por el televisor, si algo. */
-  fuente: 'generador' | 'referencia' | 'fasores' | null = null;
+  fuente: 'generador' | 'referencia' | 'fasores' | 'mezclador' | null = null;
 
   /** Se llama en el gesto de «Pulsa para empezar». */
   async iniciar(): Promise<void> {
@@ -195,6 +195,36 @@ class AudioTaller {
     osc.start();
     this.tono = { osc, g };
     this.fuente = 'generador';
+  }
+
+  /**
+   * Un tono periódico con armónicos (M2, el mezclador): Σ Cₙ cos(nω₀t + θₙ),
+   * con real[n] = Cₙ cos θₙ e imag[n] = −Cₙ sen θₙ. El valor medio (n = 0) no
+   * llega al parlante, como en uno de verdad. Va por el mismo camino que el
+   * tono del generador: el silencio y pararTono lo callan.
+   */
+  tocarOnda(f: number, real: Float32Array, imag: Float32Array, a: number): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.pararTono();
+    this.pararVentana();
+    this.pararFasores();
+    const onda = new PeriodicWave(ctx, { real, imag, disableNormalization: true });
+    const osc = new OscillatorNode(ctx, { periodicWave: onda, frequency: f });
+    const g = new GainNode(ctx, { gain: 0 });
+    g.gain.setTargetAtTime(a, ctx.currentTime, 0.03);
+    osc.connect(g).connect(this.tvVolumen);
+    osc.start();
+    this.tono = { osc, g };
+    this.fuente = 'mezclador';
+  }
+
+  /** Cambia los armónicos o la nota del tono que suena; el ángulo sigue continuo. */
+  ajustarOnda(f: number, real: Float32Array, imag: Float32Array): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.tono || this.fuente !== 'mezclador') return;
+    this.tono.osc.setPeriodicWave(new PeriodicWave(ctx, { real, imag, disableNormalization: true }));
+    this.tono.osc.frequency.setValueAtTime(f, ctx.currentTime);
   }
 
   ajustarTono(f: number, a: number): void {

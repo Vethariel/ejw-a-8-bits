@@ -372,6 +372,64 @@ export function dibujarSegundaMesa(p: Pincel): void {
   p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
 }
 
+/**
+ * La tercera mesa (M2): el mezclador de armónicos en su marco de latón (arriba
+ * la pantalla de la suma; abajo, las barras de los coeficientes), el tablero
+ * con la pizarra y las perillas, y el televisor de pruebas con el medidor de
+ * potencia arriba y el parlante abajo.
+ * Pantalla en píxeles 55–185 × 17–85; barras, 55–185 × 88–146.
+ */
+export function dibujarTerceraMesa(p: Pincel): void {
+  pared(p);
+  tuberia(p);
+  piso(p);
+  bancoDeTrabajo(p, 44, 384, 150);
+
+  p.caja(50, 12, 140, 138, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(53, 15, 134, 132, T.latonOscuro, T.laton);
+  for (let x = 56; x < 186; x += 12) {
+    p.px(x, 14, T.latonClaro);
+    p.px(x, 147, T.latonClaro);
+  }
+  p.rect(55, 17, 130, 68, T.contorno);
+  p.rect(55, 85, 130, 3, T.laton);
+  p.rect(55, 85, 130, 1, T.latonClaro);
+  p.rect(55, 88, 130, 58, T.contorno);
+
+  p.caja(194, 12, 106, 138, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(198, 17, 98, 43, T.contorno);
+  p.rect(199, 18, 96, 41, '#1f2b26');
+  p.trama(199, 18, 96, 41, '#25332d');
+  p.caja(198, 63, 98, 83, T.laton, T.latonClaro, T.latonOscuro);
+
+  p.caja(304, 28, 80, 122, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(308, 32, 72, 36, T.latonOscuro, T.laton);
+  p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
+}
+
+export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
+
+export interface EstadoMezclador {
+  forma: FormaMezclador;
+  /** Cuántos armónicos suma (1 a 32). */
+  N: number;
+  /** Ciclo de trabajo del pulso, de 0 a 1. */
+  ciclo: number;
+  /** La nota base, en Hz. */
+  f0: number;
+  /** Los coeficientes en la forma libre: Cₙ y θₙ (radianes), de n = 0 a 32. */
+  libres: { C: number; theta: number }[];
+  /** Los armónicos apagados uno por uno. */
+  apagados: number[];
+  quitarPares: boolean;
+  verArmonicos: boolean;
+  /** El armónico cuyas perillas están a la vista. */
+  elegido: number;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 /** Un fasor del fasorscopio: largo A, giro f (vueltas por segundo), fase en grados y sentido. */
 export interface FasorMesa {
   encendido: boolean;

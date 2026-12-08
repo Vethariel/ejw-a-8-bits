@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -77,11 +77,17 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
     escenario: SEGUNDA_MESA as unknown as Escenario<never>,
     estado: () => ({ ...SEGUNDA_MESA.estadoInicial(), libre: true }),
   },
+  {
+    id: 'mezclador',
+    nombre: 'Mezclador de armónicos',
+    detalle: 'La cuadrada, la triangular, la sierra y el pulso armónico por armónico: sus barras, la potencia (Parseval), la oreja de Gibbs y el timbre en la melodía.',
+    escenario: TERCERA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...TERCERA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 2, nombre: 'Mezclador de armónicos' },
   { modulo: 3, nombre: 'Mesa de la DFT' },
   { modulo: 4, nombre: 'Banco de filtros' },
   { modulo: 5, nombre: 'Muestreador' },

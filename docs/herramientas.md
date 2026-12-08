@@ -123,6 +123,12 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *construir* una forma con el menor número de armónicos; *marcar* los armónicos que faltarán con un ciclo de 25 %; *reconocer* timbres.
 - **Explorar:** inventar timbres y oírlos en la melodía de la canción.
 - **Construir el chip:** diseña los **canales de pulso, triangular y de ruido**: el estudiante elige qué ciclos de trabajo ofrece el chip (y descubre por qué el de 75 % sobra, porque suena igual que el de 25 %), la forma del canal triangular y el ruido de la percusión.
+- **En el prototipo (2026-12-08, solo en el taller libre; M2 todavía no tiene escenas):** [`Mezclador.svelte`](../web/src/lib/prototipo/Mezclador.svelte), en la tercera mesa, con la matemática en [`armonicos.ts`](../web/src/lib/dsp/armonicos.ts) y sus pruebas contra la verificación de [modulos.md](modulos.md).
+  - **Formas:** cuadrada, triangular, sierra y pulso (de −1 a +1), y libre. La pantalla muestra dos periodos: la forma en gris y la suma parcial encima, con la opción de ver cada armónico.
+  - **Barras:** Cₙ y θₙ de n = 0 a 32. Las que faltan (más allá de N o apagadas) quedan punteadas. Un clic en una barra la elige.
+  - **Perillas:** armónicos (N, de 1 a 32), nota (55 a 880 Hz), ciclo de trabajo (de 2,5 % en 2,5 %: incluye 12,5, 25, 50 y 75 %), quitar los pares, y la amplitud, la fase y el encendido del armónico elegido. Mover la amplitud o la fase vuelve libre la forma.
+  - **La potencia:** el panel de arriba del televisor muestra el porcentaje de la potencia de la forma que reúnen los armónicos encendidos (Parseval), con marcas en 90 y 99 %. La pizarra compara la potencia por Parseval con la medida en el tiempo. Con la serie completa hasta N, aparece la oreja de Gibbs en porcentaje del salto.
+  - **El sonido:** «Tocar la nota» usa una PeriodicWave con los armónicos encendidos; el valor medio no llega al parlante, como en uno de verdad. «En la melodía» toca {cancion} con ese timbre en la melodía (el bajo y la percusión, como siempre) y se rehace si el timbre cambia mientras suena.
 
 ### Módulo 3 — Mesa de la DFT y espectrograma
 

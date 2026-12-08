@@ -92,9 +92,10 @@ export const PARTITURAS: Partitura[] = [
 /**
  * Las muestras de una vuelta de la canción, para tocarla en bucle: la melodía
  * y el bajo con una onda suave (seno con un poco de su doble), la percusión
- * con un golpecito corto.
+ * con un golpecito corto. Con `timbre` (una vuelta de onda, de pico 1), la
+ * melodía suena con esa forma: el timbre que armó el mezclador (M2).
  */
-export function muestrasCancion(notas: Nota[], fm: number): Float32Array {
+export function muestrasCancion(notas: Nota[], fm: number, timbre?: Float32Array): Float32Array {
   const largo = Math.round(PASOS * DURACION_PASO * fm);
   const m = new Float32Array(largo);
   const porPaso = Math.round(DURACION_PASO * fm);
@@ -118,7 +119,11 @@ export function muestrasCancion(notas: Nota[], fm: number): Float32Array {
       const t = k / fm;
       // Una nota larga se sostiene: cae al principio y luego se queda.
       const env = Math.min(1, t / 0.008) * Math.min(1, (dura - k) / (0.02 * fm)) * (0.35 + 0.65 * Math.exp(-t / 0.35));
-      m[inicio + k] += amp * env * (Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t));
+      const onda =
+        timbre && n.voz === 'melodia'
+          ? 0.8 * timbre[Math.floor(((f * t) % 1) * timbre.length)]
+          : Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t);
+      m[inicio + k] += amp * env * onda;
     }
   }
   return m;

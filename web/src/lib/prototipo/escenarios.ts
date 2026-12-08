@@ -6,12 +6,13 @@ import { franjaDelEstudiante } from './estudiante';
 import { clavesDeCancion, guardarCancion, leerCancion, PARTITURAS, type EstadoEditor } from './cancion';
 import Editor from './Editor.svelte';
 import Fasorscopio from './Fasorscopio.svelte';
+import Mezclador from './Mezclador.svelte';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
 import PrimeraMesaInstrumentos from './PrimeraMesaInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoOsciloscopio } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, dibujarTerceraMesa, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoMezclador, type EstadoOsciloscopio } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -272,6 +273,31 @@ export const SEGUNDA_MESA: Escenario<EstadoFasorscopio & Record<string, unknown>
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
   instrumentos: Fasorscopio as unknown as Escenario['instrumentos'],
+};
+
+/** La tercera mesa: el mezclador de armónicos, con la potencia y el parlante al lado (M2). */
+export const TERCERA_MESA: Escenario<EstadoMezclador & Record<string, unknown>> = {
+  stereo: { x: 2, y: 117 },
+  estadoInicial: () => ({
+    forma: 'cuadrada',
+    N: 5,
+    ciclo: 0.25,
+    f0: 220,
+    libres: Array.from({ length: 33 }, () => ({ C: 0, theta: 0 })),
+    apagados: [],
+    quitarPares: false,
+    verArmonicos: false,
+    elegido: 1,
+    controles: {},
+  }),
+  dibujar: (p) => dibujarTerceraMesa(p),
+  cosas: [
+    { nombre: 'El mezclador: la suma de armónicos y sus barras', x: 200, y: 48, w: 560, h: 552 },
+    { nombre: 'El tablero del mezclador, con su pizarra', x: 776, y: 48, w: 424, h: 552 },
+    { nombre: 'La potencia reunida y el parlante del televisor de pruebas', x: 1216, y: 112, w: 320, h: 488 },
+    { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
+  ],
+  instrumentos: Mezclador as unknown as Escenario['instrumentos'],
 };
 
 /** El mismo lugar, con el estado en que lo dejó la escena anterior. */
