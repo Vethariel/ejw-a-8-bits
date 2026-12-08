@@ -566,13 +566,15 @@
   <Parlante {onaccion} />
 </div>
 
-<div class="atajos papelito" aria-label="Atajos de teclado">
-  <span>Intro · seguir</span>
-  <span>Espacio · pausa</span>
-  <span>R · repetir</span>
-  <span>← → · banderitas</span>
-  <span>M · silencio</span>
-</div>
+{#if !estado.libre}
+  <div class="atajos papelito" aria-label="Atajos de teclado">
+    <span>Intro · seguir</span>
+    <span>Espacio · pausa</span>
+    <span>R · repetir</span>
+    <span>← → · banderitas</span>
+    <span>M · silencio</span>
+  </div>
+{/if}
 {#if estado.hoja === 'colgada'}
   <div class="colgada papelito">
     <strong>Lo que vas a poder hacer</strong>

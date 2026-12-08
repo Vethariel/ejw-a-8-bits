@@ -10,20 +10,33 @@
  *
  * Cada salida tiene su limitador. Nada suena antes del primer gesto
  * («Pulsa para empezar»).
+ *
+ * Encima de todo van los dos volúmenes de Ajustes, fuera de la ficción: el de
+ * Stereo (voz y sonidos de Stereo) y el de las herramientas (el parlante del
+ * televisor y la interfaz). El de las herramientas actúa después del medidor,
+ * así que la barrita y los retos en dB no cambian con él.
  */
 
-/** Volumen inicial medio bajo de la voz, antes de calibrar. Provisional: diseno.md, pendientes. */
-export const VOLUMEN_INICIAL_DB = -12;
+/** Los volúmenes de Ajustes, de 0 a 1. */
+export interface Ajustes {
+  stereo: number;
+  herramientas: number;
+}
+export const AJUSTES_INICIALES: Ajustes = { stereo: 1, herramientas: 0.5 };
+const CLAVE_AJUSTES = 'ejw8.ajustes';
+
+function leerAjustes(): Ajustes {
+  try {
+    const t = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_AJUSTES) : null;
+    if (t) return { ...AJUSTES_INICIALES, ...JSON.parse(t) };
+  } catch {
+    // Sin almacenamiento, valen los iniciales.
+  }
+  return { ...AJUSTES_INICIALES };
+}
 
 /** Rango de la perilla del parlante: del mínimo (un susurro) al máximo. */
 export const PERILLA_MIN_DB = -40;
-
-/**
- * Tras calibrar, la voz sigue la perilla con este ajuste: la voz está
- * normalizada a −24,5 dB RMS y el tono de referencia ronda los −13,5 dB RMS,
- * así que sin ajuste sonaría unos 11 dB más baja que el tono. Provisional.
- */
-export const AJUSTE_VOZ_DB = 11;
 
 /** Tono de referencia (M0-E02): siempre igual, para medir con calma. */
 export const TONO_REFERENCIA = { f: 1000, a: 0.3 };
@@ -45,11 +58,14 @@ class AudioTaller {
   private tvAnalizador!: AnalyserNode;
   private stereoVolumen!: GainNode;
   private interfazVolumen!: GainNode;
+  private herramientasVolumen!: GainNode;
   private voz: HTMLAudioElement | null = null;
   private tono: { osc: OscillatorNode; g: GainNode } | null = null;
   private muestras = new Float32Array(2048);
   silencio = false;
   vozActiva = true;
+  /** Los volúmenes de Ajustes; se guardan entre visitas. */
+  ajustes: Ajustes = leerAjustes();
   /** Posición de la perilla del parlante, de 0 a 1; se conserva entre pantallas. */
   perilla = 0.6;
   /** Dónde estaba la perilla antes de bajarla al mínimo para calibrar (M0-E02), hasta que se calibre. */
@@ -72,23 +88,38 @@ class AudioTaller {
       this.ctx = ctx;
       this.general = new GainNode(ctx, { gain: 1 });
       this.general.connect(ctx.destination);
+      this.herramientasVolumen = new GainNode(ctx, { gain: this.ajustes.herramientas });
+      this.herramientasVolumen.connect(this.general);
 
       this.tvVolumen = new GainNode(ctx, { gain: gananciaPerilla(this.perilla) });
       this.tvLimitador = limitador(ctx);
       this.tvAnalizador = new AnalyserNode(ctx, { fftSize: 2048 });
-      this.tvVolumen.connect(this.tvLimitador).connect(this.tvAnalizador).connect(this.general);
+      this.tvVolumen.connect(this.tvLimitador).connect(this.tvAnalizador).connect(this.herramientasVolumen);
 
-      this.stereoVolumen = new GainNode(ctx, { gain: this.gananciaVoz() });
+      this.stereoVolumen = new GainNode(ctx, { gain: this.ajustes.stereo });
       this.stereoVolumen.connect(limitador(ctx)).connect(this.general);
 
       this.interfazVolumen = new GainNode(ctx, { gain: db(-20) });
-      this.interfazVolumen.connect(limitador(ctx)).connect(this.general);
+      this.interfazVolumen.connect(limitador(ctx)).connect(this.herramientasVolumen);
 
       this.voz = new Audio();
       this.voz.preload = 'auto';
       ctx.createMediaElementSource(this.voz).connect(this.stereoVolumen);
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume();
+  }
+
+  /** Cambia un volumen de Ajustes (0 a 1) y lo guarda. */
+  fijarAjuste(cual: keyof Ajustes, v: number): void {
+    this.ajustes = { ...this.ajustes, [cual]: Math.min(1, Math.max(0, v)) };
+    try {
+      localStorage.setItem(CLAVE_AJUSTES, JSON.stringify(this.ajustes));
+    } catch {
+      // Sin almacenamiento, el ajuste vale hasta recargar.
+    }
+    if (!this.ctx) return;
+    const nodo = cual === 'stereo' ? this.stereoVolumen : this.herramientasVolumen;
+    nodo.gain.setTargetAtTime(this.ajustes[cual], this.ctx.currentTime, 0.03);
   }
 
   alternarSilencio(): boolean {
@@ -181,24 +212,18 @@ class AudioTaller {
     this.fuente = null;
   }
 
-  /** Mueve la perilla del parlante (0 a 1). Tras calibrar, la voz la sigue. */
+  /** Mueve la perilla del parlante (0 a 1). La voz de Stereo no la sigue: tiene su volumen en Ajustes. */
   fijarPerilla(v: number): void {
     this.perilla = Math.min(1, Math.max(0, v));
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
     this.tvVolumen.gain.setTargetAtTime(gananciaPerilla(this.perilla), t, 0.03);
-    if (this.calibrado) this.stereoVolumen.gain.setTargetAtTime(this.gananciaVoz(), t, 0.03);
   }
 
-  private gananciaVoz(): number {
-    return this.calibrado ? Math.min(1, gananciaPerilla(this.perilla) * db(AJUSTE_VOZ_DB)) : db(VOLUMEN_INICIAL_DB);
-  }
-
-  /** El estudiante confirmó su volumen (M0-E02-22): desde aquí, todo sale a su volumen. */
+  /** El estudiante confirmó su volumen (M0-E02-22): desde aquí, los experimentos salen a su volumen. */
   calibrar(): void {
     this.calibrado = true;
     this.perillaPrevia = null;
-    if (this.ctx) this.stereoVolumen.gain.setTargetAtTime(this.gananciaVoz(), this.ctx.currentTime, 0.05);
   }
 
   /** El tono de referencia, por el televisor. Si ya suena, no hace nada. */

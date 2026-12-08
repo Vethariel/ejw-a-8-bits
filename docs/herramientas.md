@@ -230,6 +230,8 @@ Al terminar un módulo, sus herramientas quedan abiertas en el **banco libre**, 
 
 El banco libre del módulo 8 es el **taller libre** del final de la narrativa: todas las herramientas encadenadas sobre la canción.
 
+**En el prototipo** (decisión del 2026-12-08, pensando en la presentación): el taller libre se abre desde el menú principal en cualquier momento, sin esperar a terminar un módulo. Muestra cada herramienta ya construida en su lugar del taller, con todos sus controles y sin guion; las mesas de los módulos siguientes aparecen tapadas hasta que su herramienta exista. Ver [`libre.ts`](../web/src/lib/prototipo/libre.ts).
+
 ## Lista de revisión por módulo
 
 Para dar por especificado un módulo:

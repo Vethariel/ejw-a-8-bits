@@ -173,8 +173,9 @@ Stereo no tiene boca ni cejas: lo que siente se ve en los ojos. Son formas simpl
    | > f_s/2 del dispositivo | Avisa que se oirá plegada (alias). |
 
 2. **Seguridad.** Toda salida pasa por un limitador. Ningún control puede producir un salto brusco de volumen.
-3. **El sonido nunca arranca solo.** Un experimento, un tono de prueba o la música solo suenan cuando el estudiante lo pide. Los sonidos breves del mundo, como un gesto de Stereo o su voz, pueden seguir a una acción del estudiante, con dos condiciones: salen al volumen del estudiante (antes de calibrar, al volumen inicial de la regla 4) y pasan por el limitador.
-4. **Pulsa para empezar.** El aplicativo abre en una pantalla de inicio que espera un clic o una tecla; el navegador, además, no deja sonar nada sin ese gesto. Desde ese clic, la voz de Stereo y los sonidos del mundo suenan a un **volumen inicial medio bajo**, por el limitador, y la pantalla avisa que el taller tiene sonido. Los experimentos y la consola siguen esperando a M0-E02: allí el tono de referencia arranca con el volumen al mínimo y el estudiante calibra el parlante. Desde entonces, todo sale a su volumen. La cabecera `sonido:` de una escena se refiere a lo que suena por el parlante del televisor, no a la voz: por eso M0-E01 dice `sonido: ninguno` y aun así Stereo habla.
+3. **El sonido nunca arranca solo.** Un experimento, un tono de prueba o la música solo suenan cuando el estudiante lo pide. Los sonidos breves del mundo, como un gesto de Stereo o su voz, pueden seguir a una acción del estudiante, con dos condiciones: salen al volumen que el estudiante eligió en Ajustes (regla 5) y pasan por el limitador.
+4. **Pulsa para empezar.** El aplicativo abre en un menú principal: seguir la historia donde quedó (o empezarla), entrar al taller libre o abrir los ajustes. El navegador no deja sonar nada sin un gesto, y el primer botón que se pulsa lo da. Desde ahí, la voz de Stereo suena a su volumen de Ajustes, por el limitador, y el menú avisa que el taller tiene sonido. Los experimentos y la consola siguen esperando a M0-E02: allí el tono de referencia arranca con el volumen al mínimo y el estudiante calibra el parlante. Desde entonces, los experimentos salen a su volumen. La cabecera `sonido:` de una escena se refiere a lo que suena por el parlante del televisor, no a la voz: por eso M0-E01 dice `sonido: ninguno` y aun así Stereo habla.
+5. **Ajustes: dos volúmenes.** Fuera de la ficción, un panel de ajustes (en el menú y en un botón de engranaje en cualquier escena) tiene dos volúmenes separados: el de **Stereo** (su voz y sus ruiditos; arranca en 100 %) y el de las **herramientas** (lo que sale por el parlante del televisor y los clics de la interfaz; arranca en 50 %). Se guardan entre visitas. El de las herramientas actúa después del medidor del parlante, de modo que las lecturas en dB de los retos no cambian. La voz de Stereo no sigue la perilla del parlante: así se oye clara desde la primera línea, también en una presentación.
 
 ### Las salidas del taller
 
@@ -226,14 +227,14 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - el valor del volumen medio bajo;
     - qué pasa con la voz mientras el estudiante calibra en M0-E02, cuando la perilla arranca al mínimo.
   - *Propuesta:*
-    - **La pantalla:** el título, «Pulsa para empezar», una línea que avisa que el taller tiene sonido y el interruptor de la voz.
+    - **La pantalla:** el título, el menú (continuar o empezar la historia, taller libre, ajustes), una línea que avisa que el taller tiene sonido y el interruptor de la voz.
     - **El volumen inicial:** se fija oyendo la voz ya filtrada y normalizada (−24,5 dB RMS) en un portátil y con audífonos. Se elige el nivel más bajo que todavía se entiende en un cuarto silencioso.
     - **La voz durante la calibración:** se queda en el volumen inicial hasta que el estudiante confirma la calibración. Desde entonces sigue la perilla del parlante, de modo que la voz nunca se apaga por tener la perilla al mínimo.
   - *En el prototipo (provisional, en [`audio.ts`](../web/src/lib/prototipo/audio.ts)):*
-    - **Voz antes de calibrar:** −12 dB.
+    - **Voz de Stereo:** el volumen de Stereo en Ajustes (100 % al empezar, 0 dB sobre la voz normalizada), antes y después de calibrar. *Cambio del 2026-12-08:* antes arrancaba a −12 dB y, tras calibrar, seguía la perilla con +11 dB; en las pruebas para la presentación sonaba demasiado baja al empezar.
     - **Perilla del parlante:** de −40 dB (el mínimo, un susurro) a 0 dB. En M0-E02 arranca al mínimo y se conserva entre mesas.
+    - **Volumen de las herramientas:** 50 % al empezar, después del medidor.
     - **Tono de referencia:** 1 kHz, amplitud 0,3.
-    - **Voz tras calibrar** (al pulsar «listo» en M0-E02-22): sigue la perilla con +11 dB, porque la voz está normalizada a −24,5 dB RMS y el tono de referencia ronda los −13,5 dB RMS. Sin ese ajuste sonaría mucho más baja que el tono.
   - *Listo cuando:* el valor está en dB en este documento y en el código, y Andrew entiende M0-E01 con voz sin tocar el volumen de su equipo.
   - *Quién:* Daniel; Andrew prueba.
 

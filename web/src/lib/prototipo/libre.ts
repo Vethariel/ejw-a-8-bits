@@ -1,0 +1,85 @@
+/**
+ * El taller libre (herramientas.md, «Explorar»): las herramientas ya
+ * presentadas, cada una en su lugar del taller y con todo destapado, sin
+ * guion. Las mesas de los módulos siguientes se listan tapadas hasta que su
+ * herramienta exista.
+ */
+import { leerCancion, PARTITURAS } from './cancion';
+import type { Escenario, EstadoEscenario } from './escenario';
+import { BANCO_EDITOR, OSCILOSCOPIO } from './escenarios';
+import { franjaDelEstudiante } from './estudiante';
+
+export interface EstacionLibre {
+  id: string;
+  nombre: string;
+  detalle: string;
+  escenario: Escenario<never>;
+  estado: () => EstadoEscenario;
+  /** Si lo que se hace aquí cambia la canción del estudiante y hay que guardarla. */
+  guardaCancion?: boolean;
+}
+
+/** La canción del estudiante o, si todavía no tiene, la primera sugerida. */
+function cancion() {
+  const c = leerCancion();
+  if (c?.notas.length) return c;
+  return { camino: 'sugerida' as const, partitura: PARTITURAS[0].id, notas: PARTITURAS[0].notas.map((n) => ({ ...n })) };
+}
+
+export const ESTACIONES_LIBRES: EstacionLibre[] = [
+  {
+    id: 'mesa',
+    nombre: 'Generador y osciloscopio',
+    detalle: 'El generador, el osciloscopio, el analizador y el parlante, con todos sus controles.',
+    escenario: OSCILOSCOPIO as unknown as Escenario<never>,
+    estado: () => {
+      const e = OSCILOSCOPIO.estadoInicial();
+      const { grave, agudo } = franjaDelEstudiante();
+      Object.assign(e, { osc: true, formula: true, verPeriodo: true, faseDestapada: true, hoja: 'nada', libre: true });
+      Object.assign(e, { analizadorMesa: true, analizador: true, barrido: true, rangoAmplio: true, avisos: true, avisosCompletos: true });
+      Object.assign(e, { oidoGrave: grave, oidoAgudo: agudo, agudoVisible: true, graveVisible: true, franja: true });
+      Object.assign(e.controles, { 'generador.frecuencia': 440, 'generador.amplitud': 0.5, 'generador.fase': 0 });
+      return e;
+    },
+  },
+  {
+    id: 'editor',
+    nombre: 'Editor de partituras',
+    detalle: 'La canción del juego: escribir notas, elegir una partitura sugerida y oírla.',
+    escenario: BANCO_EDITOR as unknown as Escenario<never>,
+    estado: () => ({ ...BANCO_EDITOR.estadoInicial(), editor: true, cancion: cancion() }),
+    guardaCancion: true,
+  },
+  {
+    id: 'esquema',
+    nombre: 'Esquema del chip',
+    detalle: 'Los planos de la EJW-8: el viaje de la canción y los bloques del chip que faltan.',
+    escenario: BANCO_EDITOR as unknown as Escenario<never>,
+    estado: () => ({
+      ...BANCO_EDITOR.estadoInicial(),
+      editor: true,
+      esquema: true,
+      partituraEnPlano: true,
+      siluetas: true,
+      latas: ['fuente', 'destino', 'transmisor', 'receptor', 'canal'],
+      peligros: true,
+      etiquetas: { partitura: 'fuente', chip: 'transmisor', cable: 'canal', parlante: 'receptor', oreja: 'destino' },
+      etiquetasReveladas: true,
+      zigzag: ['cable', 'parlante'],
+      zigzagRevelado: true,
+      cancion: cancion(),
+    }),
+  },
+];
+
+/** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
+export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
+  { modulo: 1, nombre: 'Fasorscopio' },
+  { modulo: 2, nombre: 'Mezclador de armónicos' },
+  { modulo: 3, nombre: 'Mesa de la DFT' },
+  { modulo: 4, nombre: 'Banco de filtros' },
+  { modulo: 5, nombre: 'Muestreador' },
+  { modulo: 6, nombre: 'Cuantizador' },
+  { modulo: 7, nombre: 'Modulador delta' },
+  { modulo: 8, nombre: 'Codificador y cinta' },
+];

@@ -5,25 +5,30 @@
   import { dibujarStereo } from './stereo';
   import { dibujarBanco } from './taller';
 
-  // «Pulsa para empezar» (diseno.md, Sonido 4). El primer gesto habilita el
-  // audio; desde ahí la voz de Stereo suena a un volumen medio bajo, y los
-  // experimentos siguen esperando a la calibración de M0-E02.
-  let { onempezar }: { onempezar: () => void } = $props();
+  // El menú principal (diseno.md, Sonido 4: «Pulsa para empezar»). El primer
+  // botón que se pulsa habilita el audio. Desde aquí se sigue la historia
+  // donde quedó, se empieza de nuevo, se entra al taller libre o se abren
+  // los ajustes.
+  let {
+    progreso,
+    onhistoria,
+    onlibre,
+    onajustes,
+  }: {
+    /** La escena donde quedó la historia, si ya se empezó. */
+    progreso: { id: string; titulo: string } | null;
+    onhistoria: (desde: 'continuar' | 'principio') => void;
+    onlibre: () => void;
+    onajustes: () => void;
+  } = $props();
 
   let voz = $state(audioTaller.vozActiva);
 
-  async function empezar() {
+  async function con(f: () => void) {
     audioTaller.vozActiva = voz;
     await audioTaller.iniciar();
     audioTaller.clic(true);
-    onempezar();
-  }
-
-  function teclado(e: KeyboardEvent) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab') return;
-    if (e.target instanceof HTMLElement && e.target.closest('.voz')) return;
-    e.preventDefault();
-    void empezar();
+    f();
   }
 
   function dibujar(p: Pincel, t: number) {
@@ -32,8 +37,6 @@
   }
 </script>
 
-<svelte:window onkeydown={teclado} />
-
 <div class="inicio">
   <Lienzo {dibujar} />
   <div class="velo"></div>
@@ -41,8 +44,21 @@
   <div class="titulo papel-laton escalon">
     <h1>e<sup>jω</sup> a 8 bits</h1>
     <p class="sub">El taller de Stereo</p>
-    <button type="button" class="empezar" onclick={empezar}>Pulsa para empezar</button>
-    <p class="aviso">Este taller tiene sonido. La voz de Stereo empieza bajita; el volumen se ajusta en el parlante de pruebas.</p>
+    <nav class="menu" aria-label="Menú principal">
+      {#if progreso}
+        <!-- svelte-ignore a11y_autofocus -->
+        <button type="button" class="opcion principal" autofocus onclick={() => con(() => onhistoria('continuar'))}>
+          Continuar la historia <span class="donde">{progreso.id} · {progreso.titulo}</span>
+        </button>
+        <button type="button" class="opcion" onclick={() => con(() => onhistoria('principio'))}>Empezar desde el principio</button>
+      {:else}
+        <!-- svelte-ignore a11y_autofocus -->
+        <button type="button" class="opcion principal" autofocus onclick={() => con(() => onhistoria('principio'))}>Empezar la historia</button>
+      {/if}
+      <button type="button" class="opcion" onclick={() => con(onlibre)}>Taller libre</button>
+      <button type="button" class="opcion" onclick={() => con(onajustes)}>Ajustes</button>
+    </nav>
+    <p class="aviso">Este taller tiene sonido. Los volúmenes de Stereo y de las herramientas están en Ajustes.</p>
     <label class="voz">
       <input type="checkbox" bind:checked={voz} />
       Voz de Stereo
@@ -63,7 +79,7 @@
   .titulo {
     position: absolute;
     left: 50%;
-    top: 170px;
+    top: 120px;
     transform: translateX(-50%);
     width: 760px;
     padding: 48px 56px 36px;
@@ -77,25 +93,43 @@
     line-height: 1.3;
   }
   .sub {
-    margin: 12px 0 36px;
+    margin: 12px 0 28px;
     font-family: var(--fuente-pixel);
     font-size: 14px;
     color: var(--t-laton-oscuro);
   }
-  .empezar {
+  .menu {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  .opcion {
     border: 0;
     background: none;
-    padding: 8px 16px;
+    padding: 6px 16px;
     font-family: var(--fuente-pixel);
+    font-size: 16px;
+    color: var(--t-tinta);
+    cursor: pointer;
+  }
+  .opcion:hover,
+  .opcion:focus-visible {
+    color: var(--t-cobre);
+  }
+  .opcion:hover::before,
+  .opcion:focus-visible::before {
+    content: '▶ ';
+  }
+  .principal {
     font-size: 20px;
     color: var(--t-cobre);
-    cursor: pointer;
-    animation: parpadeo 1.1s steps(2) infinite;
   }
-  @keyframes parpadeo {
-    50% {
-      opacity: 0.25;
-    }
+  .donde {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    color: var(--t-laton-oscuro);
   }
   .aviso {
     margin: 32px 0 14px;

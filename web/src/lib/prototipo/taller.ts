@@ -478,6 +478,8 @@ export interface EstadoOsciloscopio {
   marcaPeriodo: boolean;
   hoja: 'nada' | 'colgada';
   controles: Record<string, number>;
+  /** En el taller libre: sin la etiqueta de atajos de las escenas. */
+  libre?: boolean;
   /** La perilla de la fase, destapada (M0-E06-05): la fórmula gana «+ φ». */
   faseDestapada?: boolean;
   /** La línea del instante cero (M0-E06-09). */
