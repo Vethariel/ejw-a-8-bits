@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA, QUINTA_MESA, SEXTA_MESA, SEPTIMA_MESA, OCTAVA_MESA } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA, QUINTA_MESA, SEXTA_MESA, SEPTIMA_MESA, OCTAVA_MESA, NOVENA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -119,9 +119,15 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
     escenario: OCTAVA_MESA as unknown as Escenario<never>,
     estado: () => ({ ...OCTAVA_MESA.estadoInicial(), libre: true }),
   },
+  {
+    id: 'lineal',
+    nombre: 'Codificador de línea',
+    detalle: 'La partitura en bits, codificada en on-off, polar, bipolar o Manchester (NRZ o RZ): su forma de onda, su DEP, las rachas sin transiciones, las violaciones bipolares y la cinta sonando.',
+    escenario: NOVENA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...NOVENA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 8, nombre: 'Codificador y cinta' },
 ];

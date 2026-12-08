@@ -216,6 +216,14 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *construir* la forma de onda de una secuencia; *marcar* el primer nulo de la DEP; *reconocer* un código de oído.
 - **Explorar:** grabar la canción en la cinta y oírla cargar con distintos códigos.
 - **Construir el chip:** diseña la **interfaz de cinta**: el código con que la consola guarda y carga la partitura del estudiante.
+- **En el prototipo (2026-12-08, solo en el taller libre; M8 todavía no tiene escenas):** [`CodificadorLinea.svelte`](../web/src/lib/prototipo/CodificadorLinea.svelte), en la novena mesa, con la matemática en [`lineal.ts`](../web/src/lib/dsp/lineal.ts), probada contra la verificación de [modulos.md](modulos.md).
+  - **Secuencias:** la partitura del estudiante en bits (por nota: voz 2 bits, fila 4, paso 4 y largo 2), 32 bits escritos a mano (un clic cambia cada bit) o 2048 bits al azar.
+  - **Códigos:** on-off, polar, bipolar (AMI) y Manchester, en NRZ o RZ (Manchester no usa RZ), con una tasa de 100 a 4800 bits/s.
+  - **Arriba:** 32 bits y su forma de onda, con las rachas sin transiciones (4 bits o más) en ámbar y las violaciones bipolares en rosa. Las flechas pasan la vista por la secuencia.
+  - **El error del canal:** cambia lo que viaja en el bit 11 de la vista. En el bipolar aparece una violación; en los demás, el error pasa sin que nada lo note.
+  - **Abajo a la izquierda:** la DEP estimada (periodograma promediado) contra la teórica de Lathi, con rayas en el on-off. Con la partitura no calzan del todo, porque sus bits no son al azar.
+  - **Abajo a la derecha:** los mismos 16 bits en los cuatro códigos.
+  - **«Oír la cinta»** toca la secuencia codificada en bucle, a la tasa elegida.
 
 ## Construcción del chip
 

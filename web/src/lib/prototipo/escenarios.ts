@@ -12,12 +12,13 @@ import BancoFiltros from './BancoFiltros.svelte';
 import Muestreador from './Muestreador.svelte';
 import Cuantizador from './Cuantizador.svelte';
 import ModuladorDelta from './ModuladorDelta.svelte';
+import CodificadorLinea from './CodificadorLinea.svelte';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
 import PrimeraMesaInstrumentos from './PrimeraMesaInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, dibujarTerceraMesa, dibujarCuartaMesa, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoMezclador, type EstadoDft, type EstadoFiltros, type EstadoMuestreo, type EstadoCuantizador, type EstadoDelta, type EstadoOsciloscopio } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, dibujarTerceraMesa, dibujarCuartaMesa, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoMezclador, type EstadoDft, type EstadoFiltros, type EstadoMuestreo, type EstadoCuantizador, type EstadoDelta, type EstadoLineal, type EstadoOsciloscopio } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -391,6 +392,29 @@ export const OCTAVA_MESA: Escenario<EstadoDelta & Record<string, unknown>> = {
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
   instrumentos: ModuladorDelta as unknown as Escenario['instrumentos'],
+};
+
+/** La novena mesa: el codificador de línea y la cinta, con su pizarra y el parlante al lado (M8). */
+export const NOVENA_MESA: Escenario<EstadoLineal & Record<string, unknown>> = {
+  stereo: { x: 2, y: 117 },
+  estadoInicial: () => ({
+    codigo: 'polar',
+    rz: false,
+    tasa: 1200,
+    secuencia: 'partitura',
+    mano: [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+    error: false,
+    desde: 0,
+    controles: {},
+  }),
+  dibujar: (p) => dibujarCuartaMesa(p),
+  cosas: [
+    { nombre: 'El codificador de línea: los bits, su forma de onda y su DEP', x: 136, y: 48, w: 816, h: 552 },
+    { nombre: 'El tablero de perillas del codificador', x: 960, y: 48, w: 256, h: 552 },
+    { nombre: 'La pizarra y el parlante del televisor de pruebas', x: 1224, y: 112, w: 312, h: 488 },
+    { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
+  ],
+  instrumentos: CodificadorLinea as unknown as Escenario['instrumentos'],
 };
 
 /** El mismo lugar, con el estado en que lo dejó la escena anterior. */

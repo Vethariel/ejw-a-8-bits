@@ -517,6 +517,24 @@ export interface EstadoDelta {
   libre?: boolean;
 }
 
+export interface EstadoLineal {
+  codigo: 'on-off' | 'polar' | 'bipolar' | 'manchester';
+  /** RZ: el pulso dura medio bit. Manchester no lo usa. */
+  rz: boolean;
+  /** La tasa de bits, en bits por segundo (audible). */
+  tasa: number;
+  secuencia: 'partitura' | 'mano' | 'azar';
+  /** Los 32 bits escritos a mano. */
+  mano: number[];
+  /** Un error inyectado en el canal, en el bit 10 de lo que se ve. */
+  error: boolean;
+  /** Desde qué bit se ve la secuencia. */
+  desde: number;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {
