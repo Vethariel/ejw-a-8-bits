@@ -532,4 +532,23 @@ export interface EstadoOsciloscopio {
   hojaFranja?: boolean;
   /** Desde M0-E10, la perilla de la frecuencia llega más abajo y más arriba. */
   rangoAmplio?: boolean;
+  /** M0-E11: el osciloscopio a un segundo por pantalla y con la altura agrandada. */
+  escalaLenta?: boolean;
+  /** M0-E11: el panel de avisos del televisor; completo, con los letreros apagados a la vista. */
+  avisos?: boolean;
+  avisosCompletos?: boolean;
+  avisoParpadea?: boolean;
+  /** M0-E11-92: la etiqueta «¿Y se oye?» en la esquina del osciloscopio. */
+  etiqueta?: boolean;
+  /** M0-E12: los botoncitos del osciloscopio, encendidos. */
+  puntitos?: boolean;
+  escaloncitos?: boolean;
+  /** M0-E12: la pantalla congelada, con la onda que había al congelarla. */
+  congelado?: { f: number; A: number } | null;
+  /** M0-E12: la altura agrandada, para que se vean las siete rayitas. */
+  alturaGrande?: boolean;
+  /** M0-E12: las cuatro ventanitas del reto de reconocer, y lo que marcó el estudiante en cada una. */
+  ventanitas?: string[] | null;
+  clasificacion?: Record<string, { tiempo: 'continua' | 'discreta' | null; valores: 'analogica' | 'digital' | null }>;
+  ventanitasReveladas?: boolean;
 }

@@ -52,7 +52,7 @@
     {:else if escena}
       <!-- La escena sale de docs/guion/<módulo>/<escena>.md y su puesta en escena. -->
       {#await cargarEscena(escena.id) then pasos}
-        <Escena {pasos} escenario={escena.escenario} id={escena.id} {siguiente} onfin={() => ir(siguiente?.id ?? 'mesa-e05')} />
+        <Escena {pasos} escenario={escena.escenario} id={escena.id} {siguiente} onfin={() => ir(siguiente?.id ?? 'inicio')} />
       {:catch error}
         <p class="falla">No se pudo cargar {escena.id}: {error.message}</p>
       {/await}

@@ -6,7 +6,9 @@
   import Perilla from './Perilla.svelte';
   import PipPantalla from './PipPantalla.svelte';
   import Analizador from './Analizador.svelte';
+  import Ventanitas from './Ventanitas.svelte';
   import { hercios } from './hercios';
+  import { oidoDelEstudiante } from './estudiante';
   import { formulaPip, muestrasVentana, type Transformacion } from './pip';
   import type { EstadoOsciloscopio } from './taller';
 
@@ -30,7 +32,12 @@
   let sonando = $state(false);
 
   // Pantalla: ventana fija de 10 ms, para que «más vueltas» se vea más juntas.
-  const VENTANA = 0.01;
+  // M0-E11: a un segundo por pantalla, con la altura agrandada (0,3 casi la llena).
+  const VENTANA = $derived(estado.escalaLenta ? 1 : 0.01);
+  const ALTURA = $derived(estado.escalaLenta ? 3 : estado.alturaGrande ? 2.5 : 1);
+  /** Cuándo empezó a sonar el tono, y el reloj que redibuja la línea que corre. */
+  let inicioTono = 0;
+  let reloj = $state(0);
   const PW = 312;
   // Con el analizador en la mesa (M0-E10), el osciloscopio ocupa la mitad de arriba del marco.
   const PH = $derived(estado.analizadorMesa ? 86 : 180);
@@ -121,8 +128,8 @@
     barrido = null;
     audioTaller.pararTono();
     estado.controles['generador.barrido'] = fr;
-    if (estado.direccionBarrido === 'bajar') estado.oidoGrave = fr;
-    else estado.oidoAgudo = fr;
+    if (estado.direccionBarrido === 'bajar') estado.oidoGrave = oidoDelEstudiante.grave = fr;
+    else estado.oidoAgudo = oidoDelEstudiante.agudo = fr;
   }
   function avanzarBarrido(ahora: number) {
     if (!barrido) return;
@@ -131,6 +138,22 @@
     const x = Math.min(1, (ahora - barrido.inicio) / barrido.dura);
     estado.controles['generador.frecuencia'] = 1000 * Math.pow(barrido.hasta / 1000, x);
     if (x >= 1) detenerBarrido();
+  }
+
+  // Los avisos de audibilidad: solo con el tono sonando.
+  const encendidos = $derived({ infra: sonando && f < 20, quizas: sonando && f >= 16000 && f <= 20000, ultra: sonando && f > 20000 });
+
+  /** Los botoncitos del osciloscopio (M0-E12): miran la onda en puntitos o en escaloncitos. */
+  function alternarModo(modo: 'puntitos' | 'escaloncitos') {
+    audioTaller.clic(true);
+    estado[modo] = !estado[modo];
+    onaccion(modo === 'puntitos' ? 'osciloscopio.puntitos' : 'osciloscopio.escalones');
+  }
+  /** Congelar la pantalla: el dibujo se queda aunque el tono se calle (M0-E12-07). */
+  function congelar() {
+    audioTaller.clic(true);
+    estado.congelado = estado.congelado ? null : { f, A: sonando ? A : 0 };
+    onaccion('osciloscopio.congelar');
   }
 
   function fijar(ancla: string, v: number) {
@@ -145,7 +168,8 @@
       sonando = false;
     } else {
       audioTaller.pararTono();
-      audioTaller.tocarTono(f, A);
+      // Por debajo de 20 Hz, un arranque brusco haría que el parlante diera un golpe que sí se oye.
+      audioTaller.tocarTono(f, A, f < 20 ? 0.5 : 0.03);
       sonando = true;
     }
     onaccion('generador.tocar');
@@ -212,14 +236,37 @@
     // El eje de tiempo va atado al reloj del generador, no al disparo: así la fase se ve (herramientas.md).
     const valor = (fr: number, a: number, grados: number) => (x: number) =>
       a * Math.cos((2 * Math.PI * fr * x * VENTANA) / PW + (grados * Math.PI) / 180);
-    const enOnda = (v: (x: number) => number) => (x: number) => yc - v(x) * escalaOnda;
+    const enOnda = (v: (x: number) => number) => (x: number) => yc - v(x) * escalaOnda * ALTURA;
     if (estado.sombra) trazar(ctx, enOnda(valor(estado.sombra.f, estado.sombra.A, estado.sombra.fase)), '#8f8ab0', 3, 0.55);
     if (estado.lineaCero) {
       ctx.fillStyle = '#e8e6f5';
       ctx.fillRect(0, 0, 2, PH);
     }
-    const amp = sonando ? A : 0;
-    const v = valor(f, amp, fase);
+    if (estado.escalaLenta && !dividido) {
+      // La línea que corre dibuja la onda mientras ocurre, de izquierda a derecha;
+      // a la derecha de la línea queda la pasada anterior (M0-E11-21).
+      const t = sonando ? (reloj - inicioTono) / 1000 : 0;
+      const cursor = t % 1;
+      const base = t - cursor;
+      const y = (x: number) => {
+        const frac = x / PW;
+        const tau = frac <= cursor ? base + frac : base - 1 + frac;
+        if (!sonando || tau < 0) return yc;
+        const a = A * (1 - Math.exp(-tau / 0.5));
+        return yc - a * Math.cos(2 * Math.PI * f * tau) * escalaOnda * ALTURA;
+      };
+      trazar(ctx, y, '#3ee0d0', 5, 0.18);
+      trazar(ctx, y, '#3ee0d0', 2, 1);
+      if (sonando) {
+        ctx.fillStyle = '#ff5ca8';
+        ctx.fillRect(Math.round(cursor * PW) - 1, 0, 2, PH);
+      }
+      return;
+    }
+    // Congelada (M0-E12-07), la pantalla guarda la onda que había al congelarla.
+    const amp = estado.congelado ? estado.congelado.A : sonando ? A : 0;
+    const v = valor(estado.congelado ? estado.congelado.f : f, amp, fase);
+    const fDibujo = estado.congelado ? estado.congelado.f : f;
     // La media de la onda es cero: lo de arriba y lo de abajo, del mismo color (M0-E07-10).
     if (estado.mediaCero) {
       ctx.fillStyle = 'rgb(62 224 208 / 0.18)';
@@ -234,8 +281,30 @@
       ctx.fillStyle = '#ffd23f';
       ctx.fillRect(0, Math.round(yc - amp * Math.SQRT1_2 * escalaOnda), PW, 1);
     }
-    trazar(ctx, enOnda(v), '#3ee0d0', 5, 0.18);
-    trazar(ctx, enOnda(v), '#3ee0d0', 2, 1);
+    if ((estado.puntitos || estado.escaloncitos) && !dividido) {
+      // Los botoncitos solo cambian cómo mira la pantalla: detrás queda la sombra gris de la curva lisa.
+      trazar(ctx, enOnda(v), '#8f8ab0', 2, 0.55);
+      if (estado.puntitos) {
+        // Ocho puntitos por vuelta, cada uno con su palito hasta la línea del centro (M0-E12-16).
+        const paso = (PW * (1 / fDibujo / 8)) / VENTANA;
+        for (let x = 0; x <= PW; x += paso) {
+          const y = enOnda(v)(x);
+          ctx.fillStyle = '#3ee0d0';
+          ctx.fillRect(Math.round(x), Math.min(y, yc), 1, Math.abs(y - yc));
+          ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 5, 5);
+        }
+      }
+      if (estado.escaloncitos) {
+        // Siete rayitas parejas de −0,3 a 0,3; la curva se pega a la más cercana (M0-E12-23).
+        ctx.fillStyle = 'rgb(255 210 63 / 0.35)';
+        for (let k = -3; k <= 3; k++) ctx.fillRect(0, Math.round(yc - k * 0.1 * escalaOnda * ALTURA), PW, 1);
+        const escalon = (x: number) => Math.max(-0.3, Math.min(0.3, Math.round(v(x) / 0.1) * 0.1));
+        trazar(ctx, enOnda(escalon), '#3ee0d0', 2, 1);
+      }
+    } else {
+      trazar(ctx, enOnda(v), '#3ee0d0', 5, 0.18);
+      trazar(ctx, enOnda(v), '#3ee0d0', 2, 1);
+    }
 
     if (dividido) {
       const enCuadrado = (c: number) => YB - c * ESCALA_CUADRADO;
@@ -261,6 +330,7 @@
   }
   $effect(() => {
     void [f, A, fase, sonando, marca, marcaVisible, dividido, estado.osc, estado.marcaPeriodo, estado.sombra, estado.lineaCero];
+    void [estado.congelado, estado.puntitos, estado.escaloncitos, ALTURA, reloj, PH];
     void [estado.mediaCero, estado.mediaCuadrado, estado.lineaRms];
     dibujar();
   });
@@ -298,7 +368,10 @@
   onMount(() => {
     const leer = (t: number) => {
       avanzarBarrido(t);
-      sonando = audioTaller.fuente === 'generador';
+      const s = audioTaller.fuente === 'generador';
+      if (s && !sonando) inicioTono = t;
+      sonando = s;
+      if (estado.escalaLenta && sonando) reloj = t;
       raf = requestAnimationFrame(leer);
     };
     raf = requestAnimationFrame(leer);
@@ -327,8 +400,11 @@
 {:else if estado.osc}
   <div class="pantalla fosforo" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y}px" style:height="{PANTALLA.h}px">
     <canvas bind:this={lienzo} width={PW} height={PH} style:height="{PANTALLA.h}px"></canvas>
-    <span class="escala">1 ms por división</span>
+    <span class="escala">{estado.escalaLenta ? '0,1 s' : '1 ms'} por división</span>
+    {#if estado.etiqueta}<span class="etiqueta-trato papelito">¿Y se oye?</span>{/if}
   </div>
+  <span class="ancla" data-ancla="osciloscopio.curva" style:left="{PANTALLA.x + PANTALLA.w * 0.3}px" style:top="{centroOnda - altoOnda * ALTURA}px" style:width="{PANTALLA.w * 0.2}px" style:height="{altoOnda * ALTURA * 2}px"></span>
+  <span class="ancla" data-ancla="osciloscopio.rayitas" data-lado="der" style:left="{PANTALLA.x + PANTALLA.w - 60}px" style:top="{centroOnda - 0.3 * escalaOnda * ALTURA * 2}px" style:width="40px" style:height="{0.6 * escalaOnda * ALTURA * 2}px"></span>
   <span class="ancla" data-ancla="osciloscopio.ciclo" style:left="{PANTALLA.x}px" style:top="{centroOnda - altoOnda}px" style:width="{anchoVuelta}px" style:height="{altoOnda * 2}px"></span>
   <span class="ancla" data-ancla="osciloscopio.periodo" style:left="{PANTALLA.x}px" style:top="{centroOnda - altoOnda}px" style:width="{anchoVuelta}px" style:height="10px"></span>
   <span class="ancla" data-ancla="osciloscopio.altura" data-lado="der" style:left="{PANTALLA.x + 2}px" style:top="{centroOnda - altoOnda}px" style:width="8px" style:height="{altoOnda}px"></span>
@@ -362,8 +438,37 @@
   <span class="ancla" data-ancla="osciloscopio.inicio" data-lado="der" style:left="{PANTALLA.x}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="4px" style:height="40px"></span>
   <span class="ancla" data-ancla="osciloscopio.marca_periodo" data-lado="der" style:left="{PANTALLA.x + (PANTALLA.w * 0.0025) / VENTANA - 4}px" style:top="{PANTALLA.y + PANTALLA.h - 70}px" style:width="8px" style:height="40px"></span>
 {/if}
+{#if estado.ventanitas}
+  <Ventanitas {estado} x={PANTALLA.x} y={PANTALLA.y} />
+{/if}
 {#if estado.analizadorMesa}
   <Analizador {estado} {f} {A} {sonando} {onaccion} x={PANTALLA.x} y={340} />
+{/if}
+{#if estado.analizadorMesa}
+  <!-- Dos botoncitos que llevan ahí desde el primer día: puntitos y escaloncitos (M0-E11-102, M0-E12). -->
+  <button type="button" class="botoncito congelar" data-ancla="osciloscopio.congelar" aria-pressed={!!estado.congelado} onclick={congelar} title="Congelar">
+    <span class="dibujo-congelar">❚❚</span>
+  </button>
+  <button type="button" class="botoncito" data-ancla="osciloscopio.puntitos" aria-pressed={!!estado.puntitos} onclick={() => alternarModo('puntitos')} title="Puntitos">
+    <span class="dibujo-puntitos"></span>
+  </button>
+  <button type="button" class="botoncito escalones" data-ancla="osciloscopio.escalones" aria-pressed={!!estado.escaloncitos} onclick={() => alternarModo('escaloncitos')} title="Escaloncitos">
+    <span class="dibujo-escalones"></span>
+  </button>
+{/if}
+{#if estado.avisos}
+  <!-- El panel de avisos del televisor (diseno.md, Sonido 1): solo con el tono sonando. -->
+  <div class="avisos" data-ancla="parlante.avisos" data-lado="izq" class:parpadea={estado.avisoParpadea}>
+    <span class="placa">AVISOS</span>
+    <ul>
+      {#each [{ k: 'infra', t: 'No audible (infrasonido)' }, { k: 'quizas', t: 'Podría no oírse' }, { k: 'ultra', t: 'No audible (ultrasonido)' }] as l (l.k)}
+        {#if estado.avisosCompletos || encendidos[l.k as keyof typeof encendidos]}
+          <li class:encendido={encendidos[l.k as keyof typeof encendidos]}><span class="lucecita ambar" class:encendida={encendidos[l.k as keyof typeof encendidos]}></span>{l.t}</li>
+        {/if}
+      {/each}
+      {#if estado.avisosCompletos}<li class="tapado"><span class="lucecita ambar"></span><span class="papelito">?</span></li>{/if}
+    </ul>
+  </div>
 {/if}
 {#if estado.numerosTapados}
   <!-- El panel de avisos, tapado mientras se mide de oído (M0-E10-47). -->
@@ -381,7 +486,7 @@
 {:else if estado.formula}
   <div class="pizarra" data-ancla="formula.phi" data-lado="izq">
     {@html ecuacion}
-    {#if estado.verPeriodo && !estado.numerosTapados}<span class="periodo">T = 1/f = {numero(periodo * 1000, 2)} ms</span>{/if}
+    {#if estado.verPeriodo && !estado.numerosTapados}<span class="periodo">T = 1/f = {periodo >= 0.1 ? `${numero(periodo, 1)} s` : `${numero(periodo * 1000, 2)} ms`}</span>{/if}
     {#if estado.formulaPotencia}<span class="linea" data-ancla="formula.P" data-lado="izq">{@html lineaP}</span>{/if}
     {#if estado.formulaRms}<span class="linea">{@html lineaRms}</span>{/if}
     {#if estado.formulaDb}<span class="linea">{@html lineaDb}</span>{/if}
@@ -512,6 +617,95 @@
     font-size: 15px;
     color: #3a3a6a;
     transform: rotate(-2deg);
+  }
+  .etiqueta-trato {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    padding: 2px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transform: rotate(7deg);
+  }
+  .botoncito {
+    position: absolute;
+    left: 652px;
+    top: 526px;
+    width: 36px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: #3a2a1c;
+    box-shadow: 0 0 0 3px #c9a03a;
+    cursor: pointer;
+  }
+  .botoncito.congelar {
+    left: 652px;
+  }
+  .botoncito:not(.congelar):not(.escalones) {
+    left: 700px;
+  }
+  .botoncito.escalones {
+    left: 748px;
+  }
+  .dibujo-congelar {
+    font-size: 11px;
+    color: #3ee0d0;
+  }
+  .botoncito[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 3px #ffd23f,
+      0 0 10px #ffd23f;
+  }
+  .dibujo-puntitos {
+    width: 20px;
+    height: 12px;
+    background: radial-gradient(circle, #3ee0d0 2px, transparent 2.5px) 0 0 / 5px 6px;
+  }
+  .dibujo-escalones {
+    width: 20px;
+    height: 12px;
+    background: linear-gradient(#3ee0d0, #3ee0d0) 0 9px / 5px 2px no-repeat, linear-gradient(#3ee0d0, #3ee0d0) 5px 6px / 5px 2px no-repeat,
+      linear-gradient(#3ee0d0, #3ee0d0) 10px 3px / 5px 2px no-repeat, linear-gradient(#3ee0d0, #3ee0d0) 15px 0 / 5px 2px no-repeat;
+  }
+  .avisos {
+    position: absolute;
+    left: 1244px;
+    top: 136px;
+    width: 268px;
+    display: grid;
+    gap: 6px;
+  }
+  .avisos ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+  }
+  .avisos li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2a1a10;
+    opacity: 0.55;
+  }
+  .avisos li.encendido {
+    opacity: 1;
+  }
+  .avisos .papelito {
+    padding: 0 10px;
+  }
+  .parpadea li.encendido {
+    animation: parpadeo 0.5s steps(2) 4;
+  }
+  @keyframes parpadeo {
+    50% {
+      opacity: 0.2;
+    }
   }
   .trapito-avisos {
     position: absolute;

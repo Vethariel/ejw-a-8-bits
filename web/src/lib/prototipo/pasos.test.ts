@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
 import { pasosDeEscena } from './pasos';
 import { extension, formulaPip, muestrasVentana, SIN_CAMBIOS } from './pip';
+import { clavesDeCancion, muestrasCancion, PARTITURAS } from './cancion';
 
 const docs = join(__dirname, '..', '..', '..', '..', 'docs', 'guion');
 const pasos = pasosDeEscena(readFileSync(join(docs, 'm0', 'M0-E01.md'), 'utf8'), readFileSync(join(docs, 'puesta', 'M0-E01.md'), 'utf8'));
@@ -122,5 +123,73 @@ describe('el pip y sus transformaciones', () => {
     // Medio segundo después del cero, que está a un segundo del borde.
     expect(primera / fm).toBeCloseTo(1.5, 2);
     expect(Math.max(...muestras.map(Math.abs))).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe('M0-E10 y M0-E11: el oído del estudiante', () => {
+  const leer = (id: string) =>
+    pasosDeEscena(readFileSync(join(docs, 'm0', `${id}.md`), 'utf8'), readFileSync(join(docs, 'puesta', `${id}.md`), 'utf8'));
+
+  it('compara la apuesta con la medida y confirma el barrido con «listo»', () => {
+    const e10 = leer('M0-E10');
+    const apuesta = e10.find((p) => p.id === 'M0-E10-44');
+    expect(apuesta).toMatchObject({ t: 'reto', valor: 'analizador.apuesta', relativo: 'generador.barrido' });
+    expect(e10.find((p) => p.id === 'M0-E10-50')).toMatchObject({ t: 'pedir', modo: 'ajuste', ancla: 'generador.barrido', reto: 'M0-E10-49' });
+    expect(e10.find((p) => p.id === 'M0-E10-76')).toMatchObject({ t: 'pedir', modo: 'ajuste', ancla: 'generador.barrido', reto: 'M0-E10-75' });
+  });
+
+  it('reacciona en el momento a la opinión y la reconoce al corregirse', () => {
+    const e11 = leer('M0-E11');
+    const reto = e11.find((p) => p.id === 'M0-E11-15');
+    if (reto?.t !== 'reto') throw new Error('no es un reto');
+    expect(reto.mecanica).toBe('detectar-error');
+    expect(reto.reaccion.map((r) => r.claves[0])).toEqual(['a', 'b', 'c']);
+    expect(e11.find((p) => p.id === 'M0-E11-68')).toMatchObject({ t: 'variante', reto: 'M0-E11-15' });
+    expect(e11.find((p) => p.id === 'M0-E11-91')).toMatchObject({ t: 'pedir', modo: 'clic', ancla: 'osciloscopio.esquina' });
+  });
+});
+
+describe('M0-E12 a M0-E15: ventanitas, la canción, los planos y el botón', () => {
+  const leer = (id: string) =>
+    pasosDeEscena(readFileSync(join(docs, 'm0', `${id}.md`), 'utf8'), readFileSync(join(docs, 'puesta', `${id}.md`), 'utf8'));
+
+  it('agrupa las retroalimentaciones de cada ventanita', () => {
+    const reto = leer('M0-E12').find((p) => p.id === 'M0-E12-31');
+    if (reto?.t !== 'reto') throw new Error('no es un reto');
+    expect(Object.keys(reto.grupos ?? {})).toEqual(['lisa', 'puntitos-libres', 'escalera', 'puntitos-en-rayitas']);
+    expect(reto.grupos?.['puntitos-libres'].map((r) => r.voz)).toContain('M0-E12-31-retro-puntitos-libres-marca-digital');
+  });
+
+  it('ramifica las líneas según {cancion} y pide el camino en el editor', () => {
+    const e13 = leer('M0-E13');
+    const l45 = e13.find((p) => p.id === 'M0-E13-45');
+    expect(l45).toMatchObject({ t: 'variante', variable: 'cancion' });
+    if (l45?.t !== 'variante') return;
+    expect(l45.variantes.map((v) => v.claves[0])).toEqual(['escrita', 'sugerida-con-cambios', 'sugerida-sin-cambios']);
+    expect(e13.find((p) => p.id === 'M0-E13-17')).toMatchObject({ t: 'pedir', modo: 'clic', ancla: 'editor.camino' });
+    expect(e13.find((p) => p.id === 'M0-E13-36')).toMatchObject({ t: 'esperar', rotulos: ['listo'] });
+  });
+
+  it('confirma los dos retos del plano con «listo» y termina con «Empezamos»', () => {
+    const e14 = leer('M0-E14');
+    expect(e14.find((p) => p.id === 'M0-E14-28')).toMatchObject({ t: 'pedir', modo: 'ajuste', ancla: 'esquema.etiquetas', reto: 'M0-E14-27' });
+    expect(e14.find((p) => p.id === 'M0-E14-44')).toMatchObject({ t: 'pedir', modo: 'ajuste', ancla: 'esquema.zigzag', reto: 'M0-E14-43' });
+    expect(leer('M0-E15').find((p) => p.id === 'M0-E15-48')).toMatchObject({ t: 'esperar', rotulos: ['Empezamos'] });
+  });
+});
+
+describe('la canción', () => {
+  it('distingue la sugerida tal cual de la sugerida con cambios', () => {
+    const p = PARTITURAS[0];
+    const tal = { camino: 'sugerida' as const, partitura: p.id, notas: p.notas.map((n) => ({ ...n })) };
+    expect(clavesDeCancion(tal)).toEqual(['sugerida', 'sugerida-sin-cambios']);
+    expect(clavesDeCancion({ ...tal, notas: tal.notas.slice(1) })).toEqual(['sugerida', 'sugerida-con-cambios']);
+    expect(clavesDeCancion({ camino: 'escrita', partitura: null, notas: [] })).toEqual(['escrita']);
+  });
+
+  it('toca una vuelta de unos 3 s sin pasarse del limitador', () => {
+    const m = muestrasCancion(PARTITURAS[0].notas, 8000);
+    expect(m.length / 8000).toBeCloseTo(16 * 0.19, 1);
+    expect(Math.max(...m.map(Math.abs))).toBeLessThan(1);
   });
 });

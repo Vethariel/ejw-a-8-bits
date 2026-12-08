@@ -2,6 +2,9 @@
  * Los lugares del taller del prototipo y qué escena ocurre en cada uno.
  */
 import { audioTaller } from './audio';
+import { franjaDelEstudiante } from './estudiante';
+import { clavesDeCancion, guardarCancion, leerCancion, PARTITURAS, type EstadoEditor } from './cancion';
+import Editor from './Editor.svelte';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
@@ -38,6 +41,47 @@ export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
   marca(e) {
     e.foco = null;
   },
+};
+
+/** El banco con la tabla del editor de partituras y su tecladito (M0-E13). */
+export const BANCO_EDITOR: Escenario<EstadoBanco & EstadoEditor> = {
+  ...(BANCO as unknown as Escenario<EstadoBanco & EstadoEditor>),
+  // La EJW-8 con la tapa cerrada; a su lado, la tela doblada.
+  estadoInicial: () => ({
+    tela: false,
+    tapa: false,
+    placa: false,
+    foco: null,
+    editor: false,
+    tira: false,
+    cancion: leerCancion() ?? { camino: null, partitura: null, notas: [] },
+  }),
+  efecto(nombre, e) {
+    if (nombre === 'abrir-editor') e.editor = true;
+    else if (nombre === 'parar-vista-previa') audioTaller.pararVentana();
+    else if (nombre === 'guardar-cancion') guardarCancion(JSON.parse(JSON.stringify(e.cancion)));
+    else if (nombre === 'tira') e.tira = true;
+    // M0-E14: los planos de la EJW-8.
+    else if (nombre === 'abrir-esquema') Object.assign(e, { esquema: true, rollo: false });
+    else if (nombre.startsWith('lata-')) {
+      const nuevas = nombre.slice(5).split('-');
+      e.latas = [...((e.latas as string[] | undefined) ?? []), ...nuevas];
+    } else if (['partitura-en-plano', 'peligros', 'siluetas', 'lapiz', 'cargable'].includes(nombre)) {
+      const campo = { 'partitura-en-plano': 'partituraEnPlano', peligros: 'peligros', siluetas: 'siluetas', lapiz: 'lapiz', cargable: 'cargable' }[nombre]!;
+      (e as Record<string, unknown>)[campo] = true;
+    } else if (nombre === 'revelar-etiquetas') e.etiquetasReveladas = true;
+    else if (nombre === 'revelar-zigzag') e.zigzagRevelado = true;
+    // M0-E15: nada suena.
+    else if (nombre === 'reiniciar-ejw') e.leyendo = performance.now();
+    else if (nombre === 'cerrar-placa') e.placa = false;
+    else if (nombre === 'primera-silueta') e.primeraSilueta = true;
+  },
+  mostrar(que, e) {
+    BANCO.mostrar?.(que, e);
+    if (que === 'esquema') Object.assign(e, { esquema: true, rollo: false });
+  },
+  variable: (nombre, e) => (nombre === 'cancion' ? clavesDeCancion(e.cancion) : []),
+  instrumentos: Editor as unknown as Escenario<EstadoBanco & EstadoEditor>['instrumentos'],
 };
 
 /** Junto al televisor de pruebas, con el panel del parlante (M0-E02). */
@@ -177,12 +221,28 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
     else if (nombre === 'destapar-grave') Object.assign(e, { numerosTapados: false, graveVisible: true });
     else if (nombre === 'franja') e.franja = true;
     else if (nombre === 'apuntar-franja') e.hojaFranja = true;
+    // M0-E11: lo que se ve y no se oye.
+    else if (nombre === 'escala-lenta') e.escalaLenta = true;
+    else if (nombre === 'escala-normal') e.escalaLenta = false;
+    else if (nombre === 'parpadear-aviso') e.avisoParpadea = true;
+    else if (nombre === 'avisos-completos') Object.assign(e, { avisosCompletos: true, avisoParpadea: false });
+    else if (nombre === 'pegar-etiqueta') e.etiqueta = true;
+    // M0-E12: el viaje de la canción.
+    else if (nombre === 'ventanitas') {
+      // Las cuatro, en desorden (M0-E12-30); el botoncito de los escaloncitos se apaga.
+      const orden = ['lisa', 'puntitos-libres', 'escalera', 'puntitos-en-rayitas'].sort(() => Math.random() - 0.5);
+      Object.assign(e, { ventanitas: orden, clasificacion: {}, ventanitasReveladas: false, escaloncitos: false, puntitos: false });
+    } else if (nombre === 'revelar-ventanitas') e.ventanitasReveladas = true;
+    else if (nombre === 'cerrar-ventanitas') Object.assign(e, { ventanitas: null, congelado: null, escaloncitos: true });
+    else if (nombre === 'apagar-escalones') Object.assign(e, { escaloncitos: false, puntitos: false });
   },
   mostrar(que, e) {
     if (que === 'formula') e.formula = true;
     else if (que === 'osciloscopio.cuadrado') e.cuadrado = true;
     else if (que === 'osciloscopio.lupa') e.lupa = true;
   },
+  // La esquina del osciloscopio, donde se pega la etiqueta del trato (M0-E11-91).
+  anclas: { 'osciloscopio.esquina': { x: 760, y: 152, w: 96, h: 48 } },
   instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
 };
 
@@ -281,6 +341,57 @@ export const ESCENAS: { id: string; titulo: string; escenario: Escenario }[] = [
       e.controles['generador.frecuencia'] = 400;
       e.controles['generador.amplitud'] = 0.285;
       e.controles['generador.fase'] = 0;
+    }),
+  },
+  {
+    id: 'M0-E11',
+    titulo: 'Lo que se ve y no se oye',
+    // M0-E10 termina con la franja sombreada en el analizador y el tono callado, a 0,3,
+    // en la frecuencia donde lo dejó el barrido. Sin barrido, la franja va de 20 Hz a 20 kHz.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      const { grave, agudo } = franjaDelEstudiante();
+      Object.assign(e, { osc: true, formula: true, verPeriodo: true, faseDestapada: true });
+      Object.assign(e, { analizadorMesa: true, analizador: true, barrido: true, rangoAmplio: true, avisos: true });
+      Object.assign(e, { oidoGrave: grave, oidoAgudo: agudo, agudoVisible: true, graveVisible: true, franja: true, hojaFranja: true });
+      e.controles['generador.frecuencia'] = grave;
+      e.controles['generador.amplitud'] = 0.3;
+      e.controles['generador.fase'] = 0;
+    }),
+  },
+  {
+    id: 'M0-E12',
+    titulo: 'El viaje de la canción',
+    // M0-E11 termina con la etiqueta «¿Y se oye?» pegada, los avisos a la vista y el tono callado a 400 Hz y 0,3.
+    escenario: continuando(OSCILOSCOPIO, (e) => {
+      const { grave, agudo } = franjaDelEstudiante();
+      Object.assign(e, { osc: true, formula: true, verPeriodo: true, faseDestapada: true, alturaGrande: true });
+      Object.assign(e, { analizadorMesa: true, analizador: true, barrido: true, rangoAmplio: true, avisos: true, avisosCompletos: true, etiqueta: true });
+      Object.assign(e, { oidoGrave: grave, oidoAgudo: agudo, agudoVisible: true, graveVisible: true, franja: true, hojaFranja: true });
+      e.controles['generador.frecuencia'] = 400;
+      e.controles['generador.amplitud'] = 0.3;
+      e.controles['generador.fase'] = 0;
+    }),
+  },
+  { id: 'M0-E13', titulo: 'La canción del juego', escenario: BANCO_EDITOR as unknown as Escenario },
+  {
+    id: 'M0-E14',
+    titulo: 'El esquema vacío',
+    // M0-E13 termina con la tabla del editor callada junto a la consola, la tira clavada en el tablero y Stereo con el rollo de los planos.
+    escenario: continuando(BANCO_EDITOR as unknown as Escenario<EstadoBanco & EstadoEditor>, (e) => {
+      Object.assign(e, { editor: true, tira: true, rollo: true });
+      // Sin canción guardada (se entró directo a esta escena), el plano lleva la primera partitura sugerida.
+      if (!e.cancion.notas.length) e.cancion = { camino: 'sugerida', partitura: PARTITURAS[0].id, notas: PARTITURAS[0].notas.map((n) => ({ ...n })) };
+    }),
+  },
+  {
+    id: 'M0-E15',
+    titulo: 'Nada suena',
+    // M0-E14 termina con los planos abiertos, el lápiz junto a la primera silueta, {cancion} cargada y la consola girada hacia ti.
+    escenario: continuando(BANCO_EDITOR as unknown as Escenario<EstadoBanco & EstadoEditor>, (e) => {
+      Object.assign(e, { editor: true, tira: true, esquema: true, partituraEnPlano: true, lapiz: true, cargable: true, cargada: true, girada: true });
+      Object.assign(e, { latas: ['fuente', 'destino', 'transmisor', 'receptor', 'canal'], peligros: true, etiquetasReveladas: true, zigzagRevelado: true });
+      e.etiquetas = { partitura: 'fuente', chip: 'transmisor', cable: 'canal', parlante: 'receptor', oreja: 'destino' };
+      if (!e.cancion.notas.length) e.cancion = { camino: 'sugerida', partitura: PARTITURAS[0].id, notas: PARTITURAS[0].notas.map((n) => ({ ...n })) };
     }),
   },
 ];

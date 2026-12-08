@@ -12,6 +12,8 @@
   import { dibujarStereo, type Mirada, type Ojos, type Pose } from './stereo';
   import ManualPagina from './ManualPagina.svelte';
   import { manualEstudiante, PAGINAS } from './manual';
+  import { franjaDelEstudiante } from './estudiante';
+  import { hercios } from './hercios';
 
   // Motor de escenas del prototipo: corre los pasos de una escena del guion
   // (docs/guion/<módulo>/<escena>.md con su puesta en escena) sobre un
@@ -158,6 +160,12 @@
   let paginaAbierta = $state<string | null>(null);
   let manualDelEstudiante = $state(manualEstudiante.paginas.length > 0);
   let leyendoManual = $state(false);
+  /** Lo que Stereo apuntó a lápiz en una página del estudiante (M0-E11-79). */
+  function margenDe(pagina: string | undefined): string | undefined {
+    if (pagina !== 'limites-oido') return undefined;
+    const { grave, agudo } = franjaDelEstudiante();
+    return `tu franja: de ${hercios(grave)} a ${hercios(agudo)}`;
+  }
   /** La página que se lee del manual del estudiante. */
   let hoja = $state(0);
 
@@ -202,6 +210,7 @@
       // Una página nueva en el manual del estudiante (M0-E09-83).
       const pagina = nombre.slice('pagina-'.length);
       if (!manualEstudiante.paginas.includes(pagina)) manualEstudiante.paginas.push(pagina);
+      hoja = manualEstudiante.paginas.indexOf(pagina);
       manualDelEstudiante = true;
     }
   }
@@ -238,6 +247,7 @@
         else if (paso.que === 'manual-estudiante') {
           const pagina = paso.pagina ?? 'decibelios';
           if (!manualEstudiante.paginas.includes(pagina)) manualEstudiante.paginas.push(pagina);
+          hoja = manualEstudiante.paginas.indexOf(pagina);
           manualDelEstudiante = true;
         } else escenario.mostrar?.(paso.que, estado);
         anotaciones = [];
@@ -322,6 +332,20 @@
           return;
         case 'retro': {
           const reto = RETOS.get(paso.reto);
+          // Varias retroalimentaciones seguidas, las que calculó el instrumento (M0-E14-30: los errores en el orden del viaje).
+          const multiples = (estado as { multiples?: Record<string, string[]> }).multiples;
+          if (reto?.valor && multiples?.[reto.valor] && paso.grupo === 'retro') {
+            cola = multiples[reto.valor].flatMap((c) => reto.retro.filter((r) => r.claves.includes(c)));
+            if (decirDeLaCola(paso)) return;
+            break;
+          }
+          // Una retroalimentación por ventanita, una tras otra (M0-E12-34).
+          if (reto?.grupos && paso.grupo === 'retro') {
+            const lista = (estado as { reconocido?: { grupo: string; claves: string[] }[] }).reconocido ?? [];
+            cola = lista.flatMap(({ grupo, claves }) => claves.flatMap((c) => reto.grupos?.[grupo]?.filter((r) => r.claves.includes(c)) ?? []));
+            if (decirDeLaCola(paso)) return;
+            break;
+          }
           // Una apuesta se compara con lo que se midió después (M0-E10-58).
           if (reto?.relativo && reto.rangos && marcados.has(reto.id)) {
             const ref = valorDe(reto.relativo);
@@ -347,7 +371,9 @@
           return;
         }
         case 'variante': {
-          const r = respuestaPara(paso.variantes, respuestas.get(paso.reto));
+          // Según una decisión (M0-E13: «sugerida, con cambios»), gana el valor más preciso que tenga línea.
+          const claves = paso.variable ? (escenario.variable?.(paso.variable, estado) ?? []) : [respuestas.get(paso.reto)];
+          const r = claves.reduce<Respuesta | undefined>((hallada, c) => respuestaPara(paso.variantes, c) ?? hallada, undefined);
           if (!r) break;
           prepararLinea({ ...paso, t: 'dialogo', texto: r.texto });
           decir(r.texto, r.voz);
@@ -471,6 +497,18 @@
     ejecutar();
   }
 
+  /** Las retroalimentaciones que faltan por decir, una tras otra. */
+  let cola: Respuesta[] = [];
+  function decirDeLaCola(paso: Paso): boolean {
+    const r = cola.shift();
+    if (!r) return false;
+    const logrado = r.claves.includes('acierto') || r.claves.includes('logrado');
+    const base = paso.t === 'retro' ? paso : { id: r.voz };
+    prepararLinea({ ...base, id: r.voz, t: 'dialogo', texto: r.texto, ojos: logrado ? 'feliz' : 'tierno', mira: 'frente' });
+    decir(r.texto, r.voz);
+    return true;
+  }
+
   function avanzar() {
     if (pausado || pidiendo || retoActivo || abEligiendo || botones.length || terminado || !esperando) return;
     audioTaller.callar();
@@ -478,6 +516,7 @@
     esperando = false;
     for (const m of momentos) mirar(m.ojos, m.mira, m.mejillas);
     momentos = [];
+    if (cola.length && decirDeLaCola(PASOS[i - 1])) return;
     if (volverA !== null && volverA >= 0) i = volverA;
     volverA = null;
     ejecutar();
@@ -612,6 +651,7 @@
     ab = null;
     paginaAbierta = null;
     volverA = null;
+    cola = [];
     botones = [];
     pausado = false;
     terminado = false;
@@ -878,6 +918,7 @@
         doblada={false}
         oncerrar={() => (leyendoManual = false)}
         onpasar={total > 1 ? () => (hoja = (hoja + 1) % total) : undefined}
+        margen={margenDe(manualEstudiante.paginas[hoja % Math.max(1, total)])}
       />
     {/if}
   {/if}
@@ -903,8 +944,8 @@
         <p>Fin de {id}. Sigue en {siguiente.id}, «{siguiente.titulo}».</p>
         <button type="button" class="boton-laton" onclick={onfin}>Seguir</button>
       {:else}
-        <p>Fin de {id}.</p>
-        <button type="button" class="boton-laton" onclick={onfin}>Ver la primera mesa</button>
+        <p>Fin de {id}: aquí termina el módulo 0 del prototipo.</p>
+        <button type="button" class="boton-laton" onclick={onfin}>Volver al inicio</button>
       {/if}
     </div>
   {/if}

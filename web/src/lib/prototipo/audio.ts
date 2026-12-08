@@ -150,12 +150,13 @@ class AudioTaller {
     return this.tono !== null;
   }
 
-  tocarTono(f: number, a: number): void {
+  /** `fundido`: constante de tiempo de la entrada, en segundos (un tono de 5 Hz entra en unos 2 s, M0-E11-20). */
+  tocarTono(f: number, a: number, fundido = 0.03): void {
     const ctx = this.ctx;
     if (!ctx || this.tono) return;
     const osc = new OscillatorNode(ctx, { type: 'sine', frequency: f });
     const g = new GainNode(ctx, { gain: 0 });
-    g.gain.setTargetAtTime(a, ctx.currentTime, 0.03);
+    g.gain.setTargetAtTime(a, ctx.currentTime, fundido);
     osc.connect(g).connect(this.tvVolumen);
     osc.start();
     this.tono = { osc, g };
@@ -231,6 +232,7 @@ class AudioTaller {
     const buffer = new AudioBuffer({ length: muestras.length, sampleRate: ctx.sampleRate, numberOfChannels: 1 });
     buffer.copyToChannel(muestras as Float32Array<ArrayBuffer>, 0);
     const fuente = new AudioBufferSourceNode(ctx, { buffer });
+    this.bucle = false;
     fuente.connect(this.tvVolumen);
     fuente.onended = () => {
       if (this.ventana === fuente) this.ventana = null;
@@ -240,6 +242,25 @@ class AudioTaller {
     this.inicioVentana = ctx.currentTime;
     this.duracionVentana = buffer.duration;
   }
+
+  /** Una vuelta de muestras en bucle, hasta que se pare (M0-E13: la vista previa de {cancion}). */
+  tocarBucle(muestras: Float32Array, desde = 0): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.pararVentana();
+    const buffer = new AudioBuffer({ length: muestras.length, sampleRate: ctx.sampleRate, numberOfChannels: 1 });
+    buffer.copyToChannel(muestras as Float32Array<ArrayBuffer>, 0);
+    const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: true });
+    const g = new GainNode(ctx, { gain: 0 });
+    g.gain.setTargetAtTime(1, ctx.currentTime, 0.01);
+    fuente.connect(g).connect(this.tvVolumen);
+    fuente.start(ctx.currentTime, desde * buffer.duration);
+    this.ventana = fuente;
+    this.inicioVentana = ctx.currentTime - desde * buffer.duration;
+    this.duracionVentana = buffer.duration;
+    this.bucle = true;
+  }
+  private bucle = false;
 
   pararVentana(): void {
     if (!this.ventana) return;
@@ -251,7 +272,13 @@ class AudioTaller {
   /** Cuánto lleva la ventana que suena, de 0 a 1; null si no suena ninguna. */
   progresoVentana(): number | null {
     if (!this.ctx || !this.ventana) return null;
-    return Math.min(1, (this.ctx.currentTime - this.inicioVentana) / this.duracionVentana);
+    const p = (this.ctx.currentTime - this.inicioVentana) / this.duracionVentana;
+    return this.bucle ? p % 1 : Math.min(1, p);
+  }
+
+  /** Si suena un bucle (la vista previa de la canción). */
+  get enBucle(): boolean {
+    return this.bucle && this.ventana !== null;
   }
 
   /** El chirrido de la rodilla de Stereo: por su salida, no mueve el medidor (M0-E02). */

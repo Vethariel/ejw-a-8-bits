@@ -11,7 +11,15 @@
     doblada = true,
     oncerrar,
     onpasar,
-  }: { pagina: PaginaManual; doblada?: boolean; oncerrar?: () => void; onpasar?: () => void } = $props();
+    margen,
+  }: {
+    pagina: PaginaManual;
+    doblada?: boolean;
+    oncerrar?: () => void;
+    onpasar?: () => void;
+    /** Lo que Stereo apuntó a lápiz en la copia del estudiante (M0-E11-79: su franja). */
+    margen?: string;
+  } = $props();
 
   let dibujo: HTMLCanvasElement | undefined = $state();
   $effect(() => {
@@ -19,6 +27,51 @@
     if (!ctx) return;
     const p = new Pincel(ctx);
     ctx.clearRect(0, 0, 88, 44);
+    if (pagina.dibujo === 'latas') {
+      // El teléfono de latas, con dos flechitas que entran en la cuerda.
+      p.disco(6, 24, 3, T.tinta);
+      p.rect(12, 17, 10, 14, T.tinta);
+      p.rect(13, 18, 8, 12, T.papel);
+      p.rect(22, 24, 44, 1, T.tinta);
+      p.rect(66, 17, 10, 14, T.tinta);
+      p.rect(67, 18, 8, 12, T.papel);
+      p.disco(82, 24, 3, T.tinta);
+      p.linea(36, 8, 40, 22, T.sello);
+      p.linea(52, 40, 48, 26, T.sello);
+      return;
+    }
+    if (pagina.dibujo === 'ventanitas') {
+      // Las cuatro ventanitas: columnas continua / discreta; filas analógica / digital.
+      const onda = (t: number) => 5 * Math.sin(2 * Math.PI * 1.2 * t) + 2 * Math.sin(2 * Math.PI * 3 * t + 1);
+      const pegada = (v: number) => Math.round(v / 3) * 3;
+      [0, 1].forEach((fila) =>
+        [0, 1].forEach((col) => {
+          const x0 = 4 + col * 44;
+          const y0 = 11 + fila * 22;
+          p.rect(x0, y0 - 9, 38, 19, T.tinta);
+          p.rect(x0 + 1, y0 - 8, 36, 17, T.papel);
+          for (let k = 0; k < 36; k++) {
+            if (col === 1 && k % 4) continue;
+            const v = onda(k / 36);
+            p.px(x0 + 1 + k, Math.round(y0 - (fila ? pegada(v) : v)), T.sello);
+          }
+        }),
+      );
+      return;
+    }
+    if (pagina.dibujo === 'franja') {
+      // El mapa de frecuencias con una oreja sobre la franja y, a cada lado, una onda sin oreja (M0-E11-48).
+      p.rect(2, 36, 84, 1, T.tinta);
+      p.rect(26, 14, 36, 22, T.sello);
+      p.rect(27, 15, 34, 20, T.papel);
+      p.disco(44, 24, 7, T.tinta);
+      p.disco(44, 24, 5, T.papel);
+      p.disco(45, 24, 3, T.tinta);
+      p.disco(45, 24, 2, T.papel);
+      for (let x = 2; x < 22; x++) p.px(x, 26 + Math.round(4 * Math.sin(x / 3)), T.tinta);
+      for (let x = 66; x < 86; x++) p.px(x, 26 + Math.round(3 * Math.sin(x * 1.6)), T.tinta);
+      return;
+    }
     if (pagina.dibujo === 'pip') {
       // El pip en sus tres versiones: movido, apretado y dado vuelta, cada uno junto a su línea del cero.
       const pip = (x0: number, largo: number, alReves: boolean) => {
@@ -55,12 +108,19 @@
   <p class="cuenta" data-ancla="manual.pagina.recuadro" data-lado="der">{pagina.ideas[0]}</p>
   <div class="abajo">
     <canvas bind:this={dibujo} width="88" height="44" data-ancla="manual.pagina.dibujo" data-lado="der"></canvas>
-    <ul data-ancla="manual.pagina.nota" data-lado="der">
+    <ul data-ancla={pagina.nota ? 'manual.pagina.ideas' : 'manual.pagina.nota'} data-lado="der">
       {#each pagina.ideas.slice(1) as idea (idea)}
         <li>{idea}</li>
       {/each}
     </ul>
   </div>
+  {#if pagina.nota && doblada}
+    <!-- La nota a mano en el margen, subrayada dos veces: la letra es de Stereo. -->
+    <p class="nota-mano" data-ancla="manual.pagina.nota" data-lado="izq">{pagina.nota}</p>
+  {/if}
+  {#if margen}
+    <p class="nota-mano lapiz" data-ancla="manual.pagina.margen" data-lado="izq">{margen}</p>
+  {/if}
   <p class="cita">Para seguir leyendo: {pagina.cita}</p>
   {#if onpasar}
     <button type="button" class="boton-laton pasar" onclick={onpasar}>Otra página</button>
@@ -142,6 +202,22 @@
     font-size: 15px;
     font-style: italic;
     color: #5a4e44;
+  }
+  .nota-mano {
+    position: absolute;
+    right: 28px;
+    top: 64px;
+    width: 190px;
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Segoe Print', cursive;
+    font-size: 16px;
+    color: #2a3a8a;
+    text-decoration: underline double;
+    transform: rotate(4deg);
+  }
+  .nota-mano.lapiz {
+    color: #4a4a4a;
+    text-decoration: none;
   }
   .cerrar {
     position: absolute;

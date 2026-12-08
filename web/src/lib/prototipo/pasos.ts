@@ -79,13 +79,18 @@ export type Paso =
       rangos?: { clave: string; desde: number; hasta: number }[];
       /** Los rangos son proporciones de este control, medido después (puesta: «relativo»). */
       relativo?: string;
+      /** Retroalimentaciones agrupadas por ventanita (M0-E12-31): lisa → acierto, marca-discreta… */
+      grupos?: Record<string, Respuesta[]>;
       /** En comparar A/B: el control, las dos versiones y la que se busca (la segunda de la puesta). */
       ab?: { control: string; valores: [number, number]; busca: number };
     }
   /** Stereo dice la retroalimentación (o la reacción) de lo que respondió el estudiante. */
   | ({ id: string; t: 'retro'; reto: string; grupo: 'retro' | 'reaccion' } & Expresion)
-  /** Una línea que cambia según la respuesta a un reto («dialogo: segun reto …»). */
-  | ({ id: string; t: 'variante'; reto: string; variantes: Respuesta[] } & Expresion)
+  /**
+   * Una línea que cambia según la respuesta a un reto («dialogo: segun reto …»)
+   * o según una decisión del estudiante («dialogo: segun {cancion}», M0-E13).
+   */
+  | ({ id: string; t: 'variante'; reto: string; variable?: string; variantes: Respuesta[] } & Expresion)
   /** Pone un control en un valor, de golpe o en dos segundos (puesta: fija, anima). */
   | { id: string; t: 'control'; ancla: string; valor: number; ms: number }
   /** Espera un clic para seguir, o uno de los botones con rótulo («listo»). */
@@ -134,6 +139,13 @@ function respuestas(base: string, nodos: Nodo[]): Respuesta[] {
     });
 }
 
+/** Las retroalimentaciones agrupadas: una opción que agrupa otras (M0-E12-31: cada ventanita). */
+function gruposDe(id: string, nodos: Nodo[]): Record<string, Respuesta[]> | undefined {
+  const grupos = nodos.filter((n) => !n.citado && n.hijos.length);
+  if (!grupos.length) return undefined;
+  return Object.fromEntries(grupos.map((g) => [claveDeVoz(g.clave), respuestas(`${id}-retro-${claveDeVoz(g.clave)}`, g.hijos)]));
+}
+
 /** La meta de un pedido de control: «= 440» o «hasta 330» → 440 o 330. */
 function metaDe(meta: string | undefined): number | undefined {
   const m = meta?.match(/^(?:=|hasta)\s*(-?\d+(?:[.,]\d+)?)/);
@@ -175,7 +187,9 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         }
         const segun = p.valor.match(/^segun reto (\S+)$/);
         if (segun) pasos.push({ id: p.id, t: 'variante', reto: segun[1], variantes: respuestas(p.id, p.hijos), ...expresion });
-        // «segun respuesta» y «segun {variable}» llegan con su escena.
+        const variable = p.valor.match(/^segun \{([a-z_]+)\}$/);
+        if (variable) pasos.push({ id: p.id, t: 'variante', reto: '', variable: variable[1], variantes: respuestas(p.id, p.hijos), ...expresion });
+        // «segun respuesta» llega con su escena.
         break;
       }
       case 'reto': {
@@ -194,6 +208,7 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
           valor: rangos?.valor,
           rangos: rangos?.rangos,
           relativo: rangos?.relativo,
+          grupos: gruposDe(p.id, hijo('retro')?.hijos ?? []),
           ab: ab ? { control: ab[1], valores: [Number(ab[2]), Number(ab[3])], busca: Number(ab[3]) } : undefined,
         });
         ajuste = rangos?.valor ? { id: p.id, valor: rangos.valor } : null;
@@ -234,6 +249,8 @@ export function pasosDeEscena(guion: string, puestaMd?: string): Paso[] {
         const salvoCallado = inicio.salvo === 'callado' || undefined;
         for (const pedido of clasificarPedido(p.valor)) {
           if (pedido.tipo === 'clic') pasos.push({ id: p.id, t: 'pedir', modo: 'clic', ancla: pedido.ancla, salvoSonando, salvoCallado });
+          // «clic en «Empezamos»» (M0-E15-48): un botón con rótulo en el cuadro.
+          else if (pedido.tipo === 'botones') pasos.push({ id: p.id, t: 'esperar', rotulos: pedido.rotulos });
           else if (pedido.tipo === 'ab') {
             // «Oír A y B, y elegir» justo después de un reto lo resuelve el propio reto;
             // «oír A y B» suelto espera a que se oigan las dos otra vez (M0-E08-43).

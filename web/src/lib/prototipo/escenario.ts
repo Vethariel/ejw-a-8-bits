@@ -34,6 +34,8 @@ export interface Escenario<E extends EstadoEscenario = EstadoEscenario> {
   /** Un efecto de la puesta en escena propio de este lugar. */
   efecto?(nombre: string, estado: E): void;
   mostrar?(que: string, estado: E): void;
+  /** Los valores de una decisión del estudiante para `segun {variable}`, del más general al más preciso. */
+  variable?(nombre: string, estado: E): string[];
   /** Al cerrar una sección. */
   marca?(estado: E): void;
   /** Instrumentos en HTML (paneles, perillas); avisan qué ancla tocó el estudiante. */

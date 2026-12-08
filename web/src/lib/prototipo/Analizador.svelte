@@ -31,6 +31,8 @@
   const PH = H / 2;
   const F_MIN = 20;
   const F_MAX = 20000;
+  // Lo que se sale del mapa no tiene raya: una flechita en el borde, con su frecuencia (M0-E11-21).
+  const fuera = $derived(sonando ? (f < F_MIN * 0.98 ? 'izq' : f > F_MAX * 1.02 ? 'der' : null) : null);
   /** Altura del eje, en píxeles del lienzo: debajo van los números. */
   const EJE = PH - 14;
   const aX = (fr: number) => (Math.log10(Math.min(F_MAX, Math.max(F_MIN, fr)) / F_MIN) / Math.log10(F_MAX / F_MIN)) * PW;
@@ -131,7 +133,7 @@
     {#if !tapados}
       {#each [estado.oidoAgudo, estado.oidoGrave] as m, k (k)}
         {#if m && (k === 0 ? estado.agudoVisible : estado.graveVisible)}
-          <span class="cifra" style:left="{px(m)}px">{hercios(m)}</span>
+          <span class="cifra" style:left="{px(m)}px" style:top="{k === 0 ? 4 : 26}px" style:transform={px(m) < 50 ? 'none' : px(m) > W - 50 ? 'translateX(-100%)' : 'translateX(-50%)'}>{hercios(m)}</span>
         {/if}
       {/each}
     {/if}
@@ -157,6 +159,11 @@
       <span class="lectura" style:left="{px(apuesta ?? 10000)}px">{hercios(apuesta ?? 10000)}</span>
     {/if}
   </div>
+  {#if fuera}
+    <span class="flechita {fuera}" data-ancla="analizador.flechita" data-lado={fuera === 'izq' ? 'der' : 'izq'} style:left="{fuera === 'izq' ? x + 4 : x + W - 64}px" style:top="{y + 60}px">
+      {fuera === 'izq' ? '◀' : ''} {hercios(f)} {fuera === 'der' ? '▶' : ''}
+    </span>
+  {/if}
   <!-- Anclas: la raya (con su frecuencia en vivo), el eje y la franja. -->
   <span
     class="ancla"
@@ -174,7 +181,7 @@
 {:else}
   <div class="vidrio" style:left="{x}px" style:top="{y}px"><span class="rotulo">ANALIZADOR</span></div>
 {/if}
-<button type="button" class="interruptor" data-ancla="analizador.interruptor" aria-label="Interruptor del analizador" aria-pressed={!!estado.analizador} onclick={encender} style:left="{x + 520}px" style:top="{y + 180}px">
+<button type="button" class="interruptor" data-ancla="analizador.interruptor" aria-label="Interruptor del analizador" aria-pressed={!!estado.analizador} onclick={encender} style:left="{x + 40}px" style:top="{y + 182}px">
   <span class="lucecita ambar" class:encendida={estado.analizador}></span>
 </button>
 
@@ -196,7 +203,7 @@
   .rotulo {
     position: absolute;
     left: 10px;
-    top: 6px;
+    bottom: 26px;
     font-family: var(--fuente-pixel);
     font-size: 9px;
     color: #8f8ab0;
@@ -217,6 +224,7 @@
     top: 4px;
     transform: translateX(-50%);
     padding: 0 4px;
+    white-space: nowrap;
     font-size: 14px;
     font-weight: 700;
     color: #12101f;
@@ -244,6 +252,15 @@
     background: #3a2a1c;
     box-shadow: 0 0 0 3px #c9a03a;
     cursor: pointer;
+  }
+  .flechita {
+    position: absolute;
+    padding: 2px 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #12101f;
+    background: #ffd23f;
+    z-index: 2;
   }
   .ancla {
     position: absolute;
