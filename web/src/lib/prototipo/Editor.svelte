@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { audioTaller } from './audio';
-  import { DURACION_PASO, FILAS, muestrasCancion, PARTITURAS, PASOS, type EstadoEditor, type Nota, type Voz } from './cancion';
+  import { DURACION_PASO, FILAS, largoDe, muestrasCancion, notaEn, PARTITURAS, PASOS, type EstadoEditor, type Nota, type Voz } from './cancion';
   import Parlante from './Parlante.svelte';
   import Esquema from './Esquema.svelte';
 
@@ -15,7 +15,8 @@
   let sonando = $state(false);
   let paso = $state<number | null>(null);
 
-  const hay = (n: Nota) => estado.cancion.notas.some((m) => m.voz === n.voz && m.fila === n.fila && m.paso === n.paso);
+  /** La nota que ocupa esa celda (la empieza o la sigue), si hay. */
+  const en = (n: Nota) => notaEn(estado.cancion.notas, n.voz, n.fila, n.paso);
 
   function avisarPrimeras() {
     const c = estado.cancion;
@@ -23,11 +24,88 @@
     if (c.camino === 'sugerida' && c.partitura) onaccion('editor.primeras');
   }
 
+  /** Con el teclado (Intro o Espacio sobre una celda): pone una nota de un paso, o quita la que hay. */
   function alternar(n: Nota) {
     const c = estado.cancion;
-    c.notas = hay(n) ? c.notas.filter((m) => !(m.voz === n.voz && m.fila === n.fila && m.paso === n.paso)) : [...c.notas, n];
+    const hay = en(n);
+    c.notas = hay ? c.notas.filter((m) => m !== hay) : [...c.notas, { ...n, largo: 1 }];
+    cambio();
+  }
+  function cambio() {
     if (sonando) volverATocar();
     avisarPrimeras();
+  }
+
+  // ── Con el ratón (M0-E13-13): un clic pone una nota; arrastrándola, se mueve
+  // o, desde el borde derecho de su final, se alarga; un clic sobre ella la borra.
+  type Arrastre = { modo: 'mover' | 'alargar'; indice: number; agarre: number; movido: boolean; nueva: boolean };
+  let arrastre: Arrastre | null = null;
+
+  function celdaBajo(e: PointerEvent, voz: Voz): { fila: number; paso: number } | null {
+    const el = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest<HTMLElement>('.celda');
+    if (!el || el.dataset.voz !== voz) return null;
+    return { fila: Number(el.dataset.fila), paso: Number(el.dataset.paso) };
+  }
+
+  function agarrar(e: PointerEvent, n: Nota) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const c = estado.cancion;
+    let indice = c.notas.findIndex((m) => m === en(n));
+    let modo: Arrastre['modo'] = 'mover';
+    let nueva = false;
+    if (indice < 0) {
+      // Una nota nueva: arrastrando a la derecha, se alarga mientras se pone.
+      c.notas = [...c.notas, { ...n, largo: 1 }];
+      indice = c.notas.length - 1;
+      modo = 'alargar';
+      nueva = true;
+      audioTaller.clic(true);
+    } else {
+      const nota = c.notas[indice];
+      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const final = n.paso === nota.paso + largoDe(nota) - 1;
+      if (n.voz !== 'percusion' && final && (e.clientX - r.left) / r.width > 0.55) modo = 'alargar';
+    }
+    arrastre = { modo, indice, agarre: n.paso - c.notas[indice].paso, movido: false, nueva };
+    const mover = (ev: PointerEvent) => arrastrar(ev, n.voz);
+    const soltar = () => {
+      window.removeEventListener('pointermove', mover);
+      window.removeEventListener('pointerup', soltar);
+      window.removeEventListener('pointercancel', soltar);
+      if (arrastre && !arrastre.movido && !arrastre.nueva) {
+        // Un clic sin arrastrar sobre una nota la borra.
+        audioTaller.clic(true);
+        const quitar = estado.cancion.notas[arrastre.indice];
+        estado.cancion.notas = estado.cancion.notas.filter((m) => m !== quitar);
+      }
+      arrastre = null;
+      cambio();
+    };
+    window.addEventListener('pointermove', mover);
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+  }
+
+  function arrastrar(e: PointerEvent, voz: Voz) {
+    if (!arrastre) return;
+    const celda = celdaBajo(e, voz);
+    if (!celda) return;
+    const notas = [...estado.cancion.notas];
+    const nota = { ...notas[arrastre.indice] };
+    if (arrastre.modo === 'alargar') {
+      const largo = Math.max(1, Math.min(PASOS - nota.paso, celda.paso - nota.paso + 1));
+      if (largo === largoDe(nota)) return;
+      nota.largo = largo;
+    } else {
+      const paso = Math.max(0, Math.min(PASOS - largoDe(nota), celda.paso - arrastre.agarre));
+      if (paso === nota.paso && celda.fila === nota.fila) return;
+      nota.paso = paso;
+      nota.fila = celda.fila;
+    }
+    notas[arrastre.indice] = nota;
+    estado.cancion.notas = notas;
+    arrastre.movido = true;
   }
 
   function elegirCamino(camino: 'escrita' | 'sugerida') {
@@ -115,7 +193,7 @@
       <!-- La consola la lee en silencio: una rayita recorre las tres filas (M0-E15-07). -->
       <div class="lectura" aria-hidden="true">
         {#each estado.cancion.notas as n (`${n.voz}${n.fila}${n.paso}`)}
-          <span class="punto" class:encendido={pasoLeido === n.paso} style:left="{(n.paso / PASOS) * 100}%" style:top="{n.voz === 'melodia' ? 2 + (11 - n.fila) * 1.6 : n.voz === 'bajo' ? 24 + (6 - n.fila) * 1.6 : 38 + n.fila * 3}px"></span>
+          <span class="punto" class:encendido={pasoLeido !== null && pasoLeido >= n.paso && pasoLeido < n.paso + largoDe(n)} style:width="{(largoDe(n) / PASOS) * 100}%" style:left="{(n.paso / PASOS) * 100}%" style:top="{n.voz === 'melodia' ? 2 + (11 - n.fila) * 1.6 : n.voz === 'bajo' ? 24 + (6 - n.fila) * 1.6 : 38 + n.fila * 3}px"></span>
         {/each}
         <span class="rayita-lectura" style:left="{((pasoLeido ?? 0) / PASOS) * 100}%"></span>
       </div>
@@ -156,16 +234,24 @@
               <span class="rotulo" data-ancla={voz === 'melodia' && fila === filas.midi.length - 1 ? 'editor.altura' : undefined} data-lado="izq">{filas.rotulos[fila]}</span>
               {#each { length: PASOS } as _, k (k)}
                 {@const n = { voz, fila, paso: k }}
+                {@const ocupa = en(n)}
                 <button
                   type="button"
                   class="celda"
                   class:tiempo={k % 4 === 0}
-                  class:puesta={hay(n)}
-                  class:suena={paso === k && hay(n)}
+                  class:puesta={!!ocupa}
+                  class:cabeza={ocupa?.paso === k}
+                  class:cola={!!ocupa && ocupa.paso + largoDe(ocupa) - 1 === k && largoDe(ocupa) > 1}
+                  class:alargable={!!ocupa && voz !== 'percusion' && ocupa.paso + largoDe(ocupa) - 1 === k}
+                  class:suena={paso === k && !!ocupa}
                   class:columna={paso === k}
+                  data-voz={voz}
+                  data-fila={fila}
+                  data-paso={k}
                   aria-label="{filas.nombre}, {filas.rotulos[fila]}, paso {k + 1}"
-                  aria-pressed={hay(n)}
-                  onclick={() => alternar(n)}
+                  aria-pressed={!!ocupa}
+                  onpointerdown={(e) => agarrar(e, n)}
+                  onclick={(e) => e.detail === 0 && alternar(n)}
                 ></button>
               {/each}
             {/each}
@@ -196,7 +282,7 @@
   <!-- La tira impresa, clavada en el tablero junto a la nota de la fábrica (M0-E13-49). -->
   <div class="tira" title="La partitura impresa en pixelitos">
     {#each estado.cancion.notas.filter((n) => n.voz !== 'percusion') as n (`${n.voz}${n.fila}${n.paso}`)}
-      <span style:left="{n.paso * 7 + 4}px" style:top="{n.voz === 'melodia' ? 34 - n.fila * 2 : 52 - n.fila * 2}px"></span>
+      <span style:width="{7 * (n.largo ?? 1) - 2}px" style:left="{n.paso * 7 + 4}px" style:top="{n.voz === 'melodia' ? 34 - n.fila * 2 : 52 - n.fila * 2}px"></span>
     {/each}
   </div>
 {/if}
@@ -354,6 +440,16 @@
   }
   .celda.puesta {
     background: #3ee0d0;
+  }
+  .celda.puesta:not(.cabeza) {
+    border-left-color: #3ee0d0;
+  }
+  .celda.alargable {
+    box-shadow: inset -3px 0 0 #1f8a80;
+    cursor: ew-resize;
+  }
+  .celda.puesta {
+    cursor: grab;
   }
   .celda.suena {
     background: #ffd23f;

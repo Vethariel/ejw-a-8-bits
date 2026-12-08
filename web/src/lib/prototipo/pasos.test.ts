@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { LINEAS_VOZ } from '#lib/voz/lineas.ts';
 import { pasosDeEscena } from './pasos';
 import { extension, formulaPip, muestrasVentana, SIN_CAMBIOS } from './pip';
-import { clavesDeCancion, muestrasCancion, PARTITURAS } from './cancion';
+import { clavesDeCancion, muestrasCancion, notaEn, PARTITURAS } from './cancion';
 
 const docs = join(__dirname, '..', '..', '..', '..', 'docs', 'guion');
 const pasos = pasosDeEscena(readFileSync(join(docs, 'm0', 'M0-E01.md'), 'utf8'), readFileSync(join(docs, 'puesta', 'M0-E01.md'), 'utf8'));
@@ -185,6 +185,18 @@ describe('la canción', () => {
     expect(clavesDeCancion(tal)).toEqual(['sugerida', 'sugerida-sin-cambios']);
     expect(clavesDeCancion({ ...tal, notas: tal.notas.slice(1) })).toEqual(['sugerida', 'sugerida-con-cambios']);
     expect(clavesDeCancion({ camino: 'escrita', partitura: null, notas: [] })).toEqual(['escrita']);
+  });
+
+  it('las notas largas ocupan sus pasos y suenan más tiempo', () => {
+    const larga = { voz: 'melodia' as const, fila: 4, paso: 2, largo: 3 };
+    expect(notaEn([larga], 'melodia', 4, 4)).toBe(larga);
+    expect(notaEn([larga], 'melodia', 4, 5)).toBeUndefined();
+    const fm = 8000;
+    const sonando = (m: Float32Array) => m.reduce((s, v) => s + (Math.abs(v) > 1e-3 ? 1 : 0), 0);
+    expect(sonando(muestrasCancion([larga], fm))).toBeGreaterThan(2.5 * sonando(muestrasCancion([{ ...larga, largo: 1 }], fm)));
+    const p = PARTITURAS[0];
+    const alargada = p.notas.map((n, k) => (k === 0 ? { ...n, largo: 2 } : { ...n }));
+    expect(clavesDeCancion({ camino: 'sugerida', partitura: p.id, notas: alargada })).toContain('sugerida-con-cambios');
   });
 
   it('toca una vuelta de unos 3 s sin pasarse del limitador', () => {

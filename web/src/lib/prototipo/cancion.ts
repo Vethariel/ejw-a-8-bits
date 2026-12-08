@@ -11,7 +11,14 @@ export interface Nota {
   /** Fila dentro de su voz: 0 es la de más abajo (la más grave). */
   fila: number;
   paso: number;
+  /** Cuántos pasos dura; 1 si no se dice. La percusión siempre dura uno. */
+  largo?: number;
 }
+
+export const largoDe = (n: Nota) => (n.voz === 'percusion' ? 1 : Math.max(1, n.largo ?? 1));
+/** La nota de una voz que suena en esa fila y ese paso (la empieza o la sigue). */
+export const notaEn = (notas: Nota[], voz: Voz, fila: number, paso: number) =>
+  notas.find((n) => n.voz === voz && n.fila === fila && paso >= n.paso && paso < n.paso + largoDe(n));
 
 export const PASOS = 16;
 /** Segundos por paso: 16 pasos dan una vuelta de unos 3 s. */
@@ -106,10 +113,11 @@ export function muestrasCancion(notas: Nota[], fm: number): Float32Array {
     }
     const f = hz(FILAS[n.voz].midi[n.fila]);
     const amp = n.voz === 'melodia' ? 0.22 : 0.2;
-    const dura = Math.round(DURACION_PASO * 0.92 * fm);
+    const dura = Math.round(DURACION_PASO * (largoDe(n) - 0.08) * fm);
     for (let k = 0; k < dura && inicio + k < largo; k++) {
       const t = k / fm;
-      const env = Math.min(1, t / 0.008) * Math.min(1, (dura - k) / (0.02 * fm)) * Math.exp(-t / 0.35);
+      // Una nota larga se sostiene: cae al principio y luego se queda.
+      const env = Math.min(1, t / 0.008) * Math.min(1, (dura - k) / (0.02 * fm)) * (0.35 + 0.65 * Math.exp(-t / 0.35));
       m[inicio + k] += amp * env * (Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t));
     }
   }
@@ -117,7 +125,7 @@ export function muestrasCancion(notas: Nota[], fm: number): Float32Array {
 }
 
 const iguales = (a: Nota[], b: Nota[]) => {
-  const clave = (n: Nota) => `${n.voz}:${n.fila}:${n.paso}`;
+  const clave = (n: Nota) => `${n.voz}:${n.fila}:${n.paso}:${largoDe(n)}`;
   const sa = new Set(a.map(clave));
   return a.length === b.length && b.every((n) => sa.has(clave(n)));
 };

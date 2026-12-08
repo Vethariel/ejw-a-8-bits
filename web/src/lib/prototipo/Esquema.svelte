@@ -120,7 +120,7 @@
         {#if d === 'partitura'}
           {#if estado.partituraEnPlano}
             <svg viewBox="0 0 100 80" class="pixeles">
-              {#each notas as n (`${n.voz}${n.fila}${n.paso}`)}<rect x={n.paso * 6 + 2} y={yNota(n)} width="5" height="3" fill="#3a3a5a" />{/each}
+              {#each notas as n (`${n.voz}${n.fila}${n.paso}`)}<rect x={n.paso * 6 + 2} y={yNota(n)} width={6 * (n.largo ?? 1) - 1} height="3" fill="#3a3a5a" />{/each}
             </svg>
           {:else}
             <span class="interrogacion">?</span>
