@@ -1540,5 +1540,685 @@ export const LINEAS_VOZ: LineaVoz[] = [
     "id": "M0-E11-68-c",
     "escena": "M0-E11",
     "texto": "Tú pensaste que le faltaba fuerza. Le faltaba rapidez: tan por debajo de tu franja, el volumen no lo arregla."
+  },
+  {
+    "id": "M0-E11-71",
+    "escena": "M0-E11",
+    "texto": "Este letrero estuvo encendido desde el primer segundo, y yo de espaldas. Antes de que lo explique: ¿qué crees que quiere decir?"
+  },
+  {
+    "id": "M0-E11-72-retro-a",
+    "escena": "M0-E11",
+    "texto": "Eso es. El tono está ahí: la pantalla lo dibuja y la barrita lo mide. El que no llega es tu oído, porque le queda demasiado grave."
+  },
+  {
+    "id": "M0-E11-72-retro-b",
+    "escena": "M0-E11",
+    "texto": "Mira la barrita: sigue arriba. El parlante recibe el tono sin problema; el aviso habla de tu oído, no de él."
+  },
+  {
+    "id": "M0-E11-72-retro-c",
+    "escena": "M0-E11",
+    "texto": "Subirle no sirve: ni a un volumen sano para tus oídos se oiría. Por eso el aviso explica la causa, en vez de pedirte más volumen."
+  },
+  {
+    "id": "M0-E11-72-retro-d",
+    "escena": "M0-E11",
+    "texto": "¿Y si el taller lo escondiera? Te quedarías sin ver qué pasa. El aviso dice por qué no suena, y la gráfica se queda para estudiarlo."
+  },
+  {
+    "id": "M0-E11-75",
+    "escena": "M0-E11",
+    "texto": "El panel tiene más. Por encima de 20 kHz avisa «no audible», por agudo; entre 16 y 20 kHz, «podría no oírse»: depende del oído."
+  },
+  {
+    "id": "M0-E11-76",
+    "escena": "M0-E11",
+    "texto": "Con cualquiera encendido, la pantalla sigue dibujando la señal. El del papelito es otro aviso: ese lo destapamos más adelante."
+  },
+  {
+    "id": "M0-E11-80",
+    "escena": "M0-E11",
+    "texto": "Tu tercera página. En el margen te apunté tu franja: así, delante de cualquier gráfica, sabes qué parte te toca oír."
+  },
+  {
+    "id": "M0-E11-83",
+    "escena": "M0-E11",
+    "texto": "¿Sabes qué me hace gracia? Que yo, sin orejas, siempre me he fiado de pantallas y barritas. Son lo único que tengo."
+  },
+  {
+    "id": "M0-E11-84",
+    "escena": "M0-E11",
+    "texto": "Y hoy no me mintieron: el tono estaba ahí. Pero no podían decirme lo único que me faltaba saber: si tú lo oías."
+  },
+  {
+    "id": "M0-E11-86",
+    "escena": "M0-E11",
+    "texto": "A ti también te puede pasar, ¿eh? En otras mesas habrá gráficas preciosas de cosas que no suenan como parecen."
+  },
+  {
+    "id": "M0-E11-87",
+    "escena": "M0-E11",
+    "texto": "Así que te propongo un trato. Cuando algo se vea muy claro en una pantalla, te pregunto qué oyes antes de cantar victoria."
+  },
+  {
+    "id": "M0-E11-88",
+    "escena": "M0-E11",
+    "texto": "Y tú, si me ves con la perilla en la mano y los ojos brillantes, mira también los avisos y tu franja. No solo la gráfica."
+  },
+  {
+    "id": "M0-E11-90",
+    "escena": "M0-E11",
+    "texto": "Para la esquina del osciloscopio. Pégala tú, que el trato es de los dos."
+  },
+  {
+    "id": "M0-E11-95",
+    "escena": "M0-E11",
+    "texto": "Ya puedes callar nuestro trueno. Bueno… el que nunca llegó a sonar."
+  },
+  {
+    "id": "M0-E11-101",
+    "escena": "M0-E11",
+    "texto": "Mira este de la hoja: curvas lisas, de puntos sueltos o de escalones. Dice «el viaje que hará tu canción»."
+  },
+  {
+    "id": "M0-E11-103",
+    "escena": "M0-E11",
+    "texto": "Y estos dos botoncitos llevan ahí desde el primer día, y nunca los hemos tocado. ¿Qué crees que dibujan?"
+  },
+  {
+    "id": "M0-E12-03",
+    "escena": "M0-E12",
+    "texto": "Primero, algo que dibujar. Enciende el tono de siempre y congela la pantalla. Luego lo callas: el dibujo se queda."
+  },
+  {
+    "id": "M0-E12-11",
+    "escena": "M0-E12",
+    "texto": "Mira esta curva: no tiene ni un hueco. Elige el instante que quieras, por pequeño que sea, y ahí tiene una altura."
+  },
+  {
+    "id": "M0-E12-12",
+    "escena": "M0-E12",
+    "texto": "Una señal así, que existe en todo instante, se llama continua. Todas las que hemos visto en esta mesa lo eran."
+  },
+  {
+    "id": "M0-E12-14",
+    "escena": "M0-E12",
+    "texto": "Ahora sí: pulsa el botoncito de los puntitos."
+  },
+  {
+    "id": "M0-E12-18",
+    "escena": "M0-E12",
+    "texto": "La misma curva, pero mirada solo en instantes separados, como si la pantalla parpadeara. Entre puntito y puntito, nada."
+  },
+  {
+    "id": "M0-E12-19",
+    "escena": "M0-E12",
+    "texto": "Una señal que solo existe en instantes separados se llama discreta. Continua o discreta habla del tiempo: del cuándo."
+  },
+  {
+    "id": "M0-E12-21",
+    "escena": "M0-E12",
+    "texto": "Apaga los puntitos y pulsa el de los escaloncitos."
+  },
+  {
+    "id": "M0-E12-25",
+    "escena": "M0-E12",
+    "texto": "Ahora no le falta ningún instante, pero solo puede tomar las alturas de esas siete rayitas. Se pega a la más cercana."
+  },
+  {
+    "id": "M0-E12-26",
+    "escena": "M0-E12",
+    "texto": "Si solo puede tomar unos pocos valores permitidos, la señal es digital. Si puede tomar cualquiera, como la curva lisa, es analógica."
+  },
+  {
+    "id": "M0-E12-27",
+    "escena": "M0-E12",
+    "texto": "Analógica o digital habla de los valores: del cuánto. Y el cuándo y el cuánto se preguntan por separado."
+  },
+  {
+    "id": "M0-E12-29",
+    "escena": "M0-E12",
+    "texto": "Te pongo cuatro ventanitas con una onda nueva. En cada una, dos preguntas: ¿continua o discreta? ¿Analógica o digital?"
+  },
+  {
+    "id": "M0-E12-31-retro-lisa-acierto",
+    "escena": "M0-E12",
+    "texto": "Continua y analógica. Ningún hueco en el tiempo, y cruza las rayitas sin pararse en ninguna."
+  },
+  {
+    "id": "M0-E12-31-retro-lisa-marca-discreta",
+    "escena": "M0-E12",
+    "texto": "¿Ves algún hueco en esa curva? Pon el dedo en cualquier instante: ahí hay curva. Es continua."
+  },
+  {
+    "id": "M0-E12-31-retro-lisa-marca-digital",
+    "escena": "M0-E12",
+    "texto": "Síguela con la vista: pasa por encima y por debajo de las rayitas, sin quedarse en ellas. Toma cualquier altura: es analógica."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-libres-acierto",
+    "escena": "M0-E12",
+    "texto": "Discreta, pero analógica: esa era la difícil. Cada puntito cae a la altura que le toca, esté o no sobre una rayita."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-libres-marca-digital",
+    "escena": "M0-E12",
+    "texto": "Los huecos entre puntitos hablan del tiempo, no de los valores. Mira sus alturas: muchos caen entre dos rayitas. Es analógica."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-libres-marca-continua",
+    "escena": "M0-E12",
+    "texto": "Entre puntito y puntito no hay nada: la señal solo existe en esos instantes. Por eso es discreta."
+  },
+  {
+    "id": "M0-E12-31-retro-escalera-acierto",
+    "escena": "M0-E12",
+    "texto": "¡Esa es la escalera! Continua, porque no le falta ningún instante, y digital, porque solo se apoya en las rayitas."
+  },
+  {
+    "id": "M0-E12-31-retro-escalera-marca-discreta",
+    "escena": "M0-E12",
+    "texto": "Los saltos parecen cortes, pero entre salto y salto la línea sigue, plana. No le falta ningún instante: es continua."
+  },
+  {
+    "id": "M0-E12-31-retro-escalera-marca-analogica",
+    "escena": "M0-E12",
+    "texto": "¿Hay algún tramo de la escalera fuera de las rayitas? Ninguno. Solo usa esas siete alturas: es digital."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-en-rayitas-acierto",
+    "escena": "M0-E12",
+    "texto": "Las dos cosas a la vez: puntitos sueltos, y cada uno pegado a una rayita. Discreta y digital."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-en-rayitas-marca-analogica",
+    "escena": "M0-E12",
+    "texto": "Fíjate dónde caen los puntitos: cada uno, justo sobre una rayita. Ninguno entre dos. Es digital."
+  },
+  {
+    "id": "M0-E12-31-retro-puntitos-en-rayitas-marca-continua",
+    "escena": "M0-E12",
+    "texto": "Aunque estén sobre las rayitas, entre un puntito y otro hay hueco. El tiempo sigue partido: es discreta."
+  },
+  {
+    "id": "M0-E12-36",
+    "escena": "M0-E12",
+    "texto": "Esta es mi favorita. Tiene huecos en el tiempo y, aun así, sus valores son libres. Tener huecos no la hace digital."
+  },
+  {
+    "id": "M0-E12-40",
+    "escena": "M0-E12",
+    "texto": "Trato es trato: antes de cantar victoria, ¿y se oye? Los escaloncitos siguen encendidos. Toca el tono y cuéntame."
+  },
+  {
+    "id": "M0-E12-44-retro-a",
+    "escena": "M0-E12",
+    "texto": "Igual, ¿verdad? Estos botoncitos solo cambian cómo mira la pantalla. Al parlante le sigue llegando la curva lisa."
+  },
+  {
+    "id": "M0-E12-44-retro-b",
+    "escena": "M0-E12",
+    "texto": "Apaga y enciende los escaloncitos mientras suena: el sonido no se mueve. Los botoncitos solo cambian cómo mira la pantalla."
+  },
+  {
+    "id": "M0-E12-46",
+    "escena": "M0-E12",
+    "texto": "Una escalera de verdad, que le llegue al parlante, la fabricaremos en otra mesa. Y ahí te vuelvo a preguntar qué oyes."
+  },
+  {
+    "id": "M0-E12-51",
+    "escena": "M0-E12",
+    "texto": "Mira tu manual: las cuatro ventanitas, con su cuándo y su cuánto. Ya van cuatro páginas."
+  },
+  {
+    "id": "M0-E12-53",
+    "escena": "M0-E12",
+    "texto": "¿Sabes por qué la hoja dice «el viaje que hará tu canción»? Porque todo esto lo va a vivir tu canción, de verdad."
+  },
+  {
+    "id": "M0-E12-54",
+    "escena": "M0-E12",
+    "texto": "Dentro de un chip no caben curvas lisas. Allí todo son puntitos y escalones: es lo único que sabe guardar."
+  },
+  {
+    "id": "M0-E12-55",
+    "escena": "M0-E12",
+    "texto": "En otras mesas vamos a convertir sonidos de verdad en puntitos y escalones. Cuántos de cada uno… eso lo vas a decidir tú."
+  },
+  {
+    "id": "M0-E12-58",
+    "escena": "M0-E12",
+    "texto": "Imagínala: tu canción, nota por nota, hecha puntitos y escalones dentro de la EJW-8, hasta salir por ese televisor."
+  },
+  {
+    "id": "M0-E12-60",
+    "escena": "M0-E12",
+    "texto": "Y todavía no existe. Ni una nota."
+  },
+  {
+    "id": "M0-E12-62",
+    "escena": "M0-E12",
+    "texto": "Al llegar te pedí que la fueras pensando. ¿Ya te suena algo en la cabeza?"
+  },
+  {
+    "id": "M0-E13-03",
+    "escena": "M0-E13",
+    "texto": "Cuando entraste por esa puerta te hice la gran pregunta del taller, y te pedí que no me respondieras todavía. ¿Te acuerdas?"
+  },
+  {
+    "id": "M0-E13-05",
+    "escena": "M0-E13",
+    "texto": "Pues ya no hace falta esperar. Te la hago otra vez, ahora en serio: ¿qué va a tocar el juego de la EJW-8?"
+  },
+  {
+    "id": "M0-E13-08",
+    "escena": "M0-E13",
+    "texto": "Para responder, esto. Lo guardé aquí cuando empezamos la EJW-8, esperando a alguien que trajera una canción."
+  },
+  {
+    "id": "M0-E13-12",
+    "escena": "M0-E13",
+    "texto": "Tres filas, una por voz: la melodía, el bajo que la sostiene y la percusión, los golpes. Más arriba en su fila, más aguda la nota."
+  },
+  {
+    "id": "M0-E13-13",
+    "escena": "M0-E13",
+    "texto": "Un clic pone una nota; arrastrándola, la mueves o la alargas, y otro clic la borra. Es cortita: al final, vuelve a empezar."
+  },
+  {
+    "id": "M0-E13-16",
+    "escena": "M0-E13",
+    "texto": "Puedes escribirla desde cero, o sacar una partitura vieja de este cajoncito y cambiarle lo que quieras. Las dos valen igual."
+  },
+  {
+    "id": "M0-E13-18-escrita",
+    "escena": "M0-E13",
+    "texto": "¡Desde cero! Empieza por la melodía: es la que alguien va a ir tarareando después de apagar la consola."
+  },
+  {
+    "id": "M0-E13-18-sugerida",
+    "escena": "M0-E13",
+    "texto": "Te abro el cajoncito. Son melodías de hace más de cien años: ya son de todo el mundo, y se pueden cambiar sin pedir permiso."
+  },
+  {
+    "id": "M0-E13-23",
+    "escena": "M0-E13",
+    "texto": "Este tecladito de pruebas la toca por el parlante, con un sonido sencillo, para escribir con calma. Suena solo si tú lo pulsas."
+  },
+  {
+    "id": "M0-E13-29-escrita",
+    "escena": "M0-E13",
+    "texto": "Ahí está. Unas pocas notas, y ya tiene algo que se pega. Es la primera música que suena en el taller desde que llegaste."
+  },
+  {
+    "id": "M0-E13-29-sugerida",
+    "escena": "M0-E13",
+    "texto": "¡Esa me la sé! La tarareo cada vez que se me enreda un cable… y desafino. Qué gusto oírla aquí, en el banco."
+  },
+  {
+    "id": "M0-E13-31",
+    "escena": "M0-E13",
+    "texto": "Eso que suena es el tecladito de pruebas, no la EJW-8. Ella, por ahora, solo escucha."
+  },
+  {
+    "id": "M0-E13-33-escrita",
+    "escena": "M0-E13",
+    "texto": "Ahora dale un bajo que la sostenga y unos golpes que marquen el paso. Tócala cuantas veces quieras mientras tanto."
+  },
+  {
+    "id": "M0-E13-33-sugerida",
+    "escena": "M0-E13",
+    "texto": "Ahora hazla tuya: cambia una nota, el final, los golpes… lo que te pida el oído. Tócala cuantas veces quieras."
+  },
+  {
+    "id": "M0-E13-38",
+    "escena": "M0-E13",
+    "texto": "¿Ya está? Tócala una vez más y déjala dar vueltas. Esta vez la escucho sin decir nada."
+  },
+  {
+    "id": "M0-E13-43",
+    "escena": "M0-E13",
+    "texto": "Te lo pregunté al llegar: ¿qué va a tocar el juego? Y mira: la respuesta lleva un rato dando vueltas por el parlante."
+  },
+  {
+    "id": "M0-E13-45-escrita",
+    "escena": "M0-E13",
+    "texto": "Cada una de esas notas la pusiste tú. Antes de hoy no existía en ningún sitio, y ahora va a ser la canción de una consola."
+  },
+  {
+    "id": "M0-E13-45-sugerida-con-cambios",
+    "escena": "M0-E13",
+    "texto": "Esa melodía tiene más de cien años, pero esta versión, con tus cambios, no la había tocado nadie hasta hoy."
+  },
+  {
+    "id": "M0-E13-45-sugerida-sin-cambios",
+    "escena": "M0-E13",
+    "texto": "Entre todas, escogiste esta. Desde hoy, en este taller, cuando alguien la tararee, va a ser la canción de la EJW-8."
+  },
+  {
+    "id": "M0-E13-46",
+    "escena": "M0-E13",
+    "texto": "Algún día alguien va a encender esta consola en su casa, y lo primero que va a oír es esto que está sonando ahora."
+  },
+  {
+    "id": "M0-E13-50",
+    "escena": "M0-E13",
+    "texto": "Para que la fábrica sepa qué va a sonar. Ya tenían cajas, cartuchos y carteles… y ahora, también la canción."
+  },
+  {
+    "id": "M0-E13-52",
+    "escena": "M0-E13",
+    "texto": "Se guarda en tu navegador, como te conté en el paseo. Y si mañana se te ocurre otra nota, el editor sigue aquí."
+  },
+  {
+    "id": "M0-E13-55",
+    "escena": "M0-E13",
+    "texto": "Ahora la toca el tecladito, las tres voces con su sonido sencillo de pruebas. En la EJW-8 no va a ser así."
+  },
+  {
+    "id": "M0-E13-56",
+    "escena": "M0-E13",
+    "texto": "Melodía, bajo y golpes: cada voz va a tener su propia parte del chip, y va a sonar con ella cuando el chip la tenga."
+  },
+  {
+    "id": "M0-E13-58",
+    "escena": "M0-E13",
+    "texto": "El día que las tres suenen desde aquí dentro…"
+  },
+  {
+    "id": "M0-E13-60",
+    "escena": "M0-E13",
+    "texto": "Ese día te aviso. Aunque seguro que antes me oyes la rodilla chirriar de la emoción."
+  },
+  {
+    "id": "M0-E13-62",
+    "escena": "M0-E13",
+    "texto": "Ya la puedes parar. Tranquilidad, que no se va a ningún lado."
+  },
+  {
+    "id": "M0-E13-66",
+    "escena": "M0-E13",
+    "texto": "Ya sabemos qué va a sonar. Falta ver por dónde va a pasar tu canción para llegar hasta el televisor. Para eso, los planos."
+  },
+  {
+    "id": "M0-E13-68",
+    "escena": "M0-E13",
+    "texto": "Son los planos de la EJW-8, los de mi mejor letra. Sujeta tú esa punta, que si no, se enrolla sola."
+  },
+  {
+    "id": "M0-E14-05",
+    "escena": "M0-E14",
+    "texto": "Tu canción sujetando los planos de su propia consola. Me gusta cómo queda."
+  },
+  {
+    "id": "M0-E14-07",
+    "escena": "M0-E14",
+    "texto": "Este es el viaje que va a hacer tu canción, de punta a punta. Lo dibujé cuando empezamos la EJW-8."
+  },
+  {
+    "id": "M0-E14-09",
+    "escena": "M0-E14",
+    "texto": "Aquí empieza. Cuando lo dibujé no sabía qué iba a sonar, así que puse un signo de interrogación. Un poco triste, ¿no?"
+  },
+  {
+    "id": "M0-E14-12",
+    "escena": "M0-E14",
+    "texto": "Mucho mejor. Ahora el viaje ya tiene algo que llevar."
+  },
+  {
+    "id": "M0-E14-16",
+    "escena": "M0-E14",
+    "texto": "Primero, el margen: un teléfono de latas. Es un sistema de comunicación, o sea, algo que lleva un mensaje de un sitio a otro."
+  },
+  {
+    "id": "M0-E14-18",
+    "escena": "M0-E14",
+    "texto": "Todos tienen cinco partes. La fuente es donde nace el mensaje: aquí, quien habla. El destino es donde termina: quien escucha."
+  },
+  {
+    "id": "M0-E14-19",
+    "escena": "M0-E14",
+    "texto": "El transmisor convierte el mensaje en una señal que pueda viajar: esta lata cambia la voz por temblores de la cuerda."
+  },
+  {
+    "id": "M0-E14-20",
+    "escena": "M0-E14",
+    "texto": "El receptor hace lo contrario: la otra lata vuelve a convertir esos temblores en voz, para el destino."
+  },
+  {
+    "id": "M0-E14-21",
+    "escena": "M0-E14",
+    "texto": "Y la cuerda es el canal: el camino por donde viaja la señal, del transmisor al receptor."
+  },
+  {
+    "id": "M0-E14-23",
+    "escena": "M0-E14",
+    "texto": "Sí, «canal», la palabra de mi sueño. Pero mis dos canales de salida son por dónde sale el sonido, uno a cada lado."
+  },
+  {
+    "id": "M0-E14-24",
+    "escena": "M0-E14",
+    "texto": "Este canal es el camino del viaje. Si algún día me oyes decir «canal» con los ojos brillantes, ya sabes cuál es."
+  },
+  {
+    "id": "M0-E14-26",
+    "escena": "M0-E14",
+    "texto": "Ahora, nuestro viaje. Ponle a cada dibujo del plano el nombre de su parte. Las latas te pueden echar una mano."
+  },
+  {
+    "id": "M0-E14-27-retro-acierto",
+    "escena": "M0-E14",
+    "texto": "¡Las cinco en su sitio! Y eso que aquí no hay ninguna lata a la vista."
+  },
+  {
+    "id": "M0-E14-27-retro-fuente-en-el-chip",
+    "escena": "M0-E14",
+    "texto": "¿Quién inventó la canción, el chip o tú? El chip la lee y la convierte en señal. El mensaje nace en tu partitura: esa es la fuente."
+  },
+  {
+    "id": "M0-E14-27-retro-transmisor-y-receptor-cambiados",
+    "escena": "M0-E14",
+    "texto": "Sigue las flechas. El chip está al principio y convierte tu partitura en señal; el parlante está al final y la vuelve sonido."
+  },
+  {
+    "id": "M0-E14-27-retro-receptor-y-destino-cambiados",
+    "escena": "M0-E14",
+    "texto": "El parlante no escucha nada: convierte la señal en sonido, como la segunda lata. Quien escucha es la oreja del final: el destino."
+  },
+  {
+    "id": "M0-E14-27-retro-canal-fuera-del-cable",
+    "escena": "M0-E14",
+    "texto": "Ese dibujo es una parada del viaje. La cuerda de nuestras latas es el tramo largo: el cable que va de la consola al televisor."
+  },
+  {
+    "id": "M0-E14-27-retro-cualquier-otra-mezcla",
+    "escena": "M0-E14",
+    "texto": "Empieza por tu partitura y ve de flecha en flecha, como la voz por las latas: quien habla, lata, cuerda, lata, quien escucha."
+  },
+  {
+    "id": "M0-E14-32",
+    "escena": "M0-E14",
+    "texto": "Un momento… Este canal es el cable del suelo. ¡El que me hizo tropezar dos veces! Así que por ahí va a pasar tu canción."
+  },
+  {
+    "id": "M0-E14-34",
+    "escena": "M0-E14",
+    "texto": "Y la oreja la dibujé de memoria. Nunca he tenido una, así que salió un poco torcida. Como la etiqueta del osciloscopio."
+  },
+  {
+    "id": "M0-E14-37",
+    "escena": "M0-E14",
+    "texto": "En el viaje, a la señal le pueden pasar dos cosas. Si la cuerda queda floja o roza algo, la voz llega deformada."
+  },
+  {
+    "id": "M0-E14-38",
+    "escena": "M0-E14",
+    "texto": "Eso es distorsión: la señal cambia de forma por el camino. Nadie le agrega nada, pero ya no es la que salió."
+  },
+  {
+    "id": "M0-E14-39",
+    "escena": "M0-E14",
+    "texto": "Y si alguien da golpecitos en la cuerda, llegan mezclados con la voz. Eso es ruido: algo ajeno, casi siempre al azar, que se le suma."
+  },
+  {
+    "id": "M0-E14-42",
+    "escena": "M0-E14",
+    "texto": "Ahora tú, con el lápiz: ¿en qué partes de nuestro viaje se le puede deformar o ensuciar la canción? Puede haber más de una."
+  },
+  {
+    "id": "M0-E14-43-retro-logrado",
+    "escena": "M0-E14",
+    "texto": "Ahí, justo. Por el cable se puede colar un zumbido, y un parlante poco fiel le cambia la forma a lo que recibe."
+  },
+  {
+    "id": "M0-E14-43-retro-falta-el-canal",
+    "escena": "M0-E14",
+    "texto": "¿Y el cable del suelo? Con un contacto flojo, o pasando junto a otro aparato, se le pega a la señal un chisporroteo: ruido."
+  },
+  {
+    "id": "M0-E14-43-retro-falta-el-receptor",
+    "escena": "M0-E14",
+    "texto": "Acuérdate del barrido: tu parlante también tenía su borde. El del televisor puede no ser fiel y deformar lo que recibe: distorsión."
+  },
+  {
+    "id": "M0-E14-43-retro-marca-la-fuente",
+    "escena": "M0-E14",
+    "texto": "Tu partitura son notas escritas: todavía no viaja. Lo que hay ahí es lo que tú quisiste poner, no algo que se le pegó en el camino."
+  },
+  {
+    "id": "M0-E14-43-retro-marca-el-destino",
+    "escena": "M0-E14",
+    "texto": "¿La oreja? Tiene su franja, eso ya lo mediste, pero no le añade nada a la señal: oye lo que le llega. Ahí el viaje ya terminó."
+  },
+  {
+    "id": "M0-E14-43-retro-marca-el-transmisor",
+    "escena": "M0-E14",
+    "texto": "Y el chip, bien visto: un transmisor mal hecho también deforma lo que fabrica. Por eso lo vamos a construir con tanto cuidado."
+  },
+  {
+    "id": "M0-E14-49",
+    "escena": "M0-E14",
+    "texto": "Tu manual estrena página: el teléfono de latas, con sus cinco partes y sus dos peligros."
+  },
+  {
+    "id": "M0-E14-51",
+    "escena": "M0-E14",
+    "texto": "Y ahora mira el transmisor. El cable ya existe, el televisor también, y tu canción. Lo que falta está casi todo aquí dentro."
+  },
+  {
+    "id": "M0-E14-53",
+    "escena": "M0-E14",
+    "texto": "Cada silueta es un bloque del chip, y están todos vacíos. Cada uno se llena en una mesa, y ahí le borraremos su signo de interrogación."
+  },
+  {
+    "id": "M0-E14-55",
+    "escena": "M0-E14",
+    "texto": "Visto así, de golpe, parece muchísimo, ¿verdad? La noche que lo dibujé, a mí también me lo pareció."
+  },
+  {
+    "id": "M0-E14-58",
+    "escena": "M0-E14",
+    "texto": "Pero no se hace de golpe. Se hace mesa por mesa, y en cada una tu canción va a dar un paso más hacia ese televisor."
+  },
+  {
+    "id": "M0-E14-60",
+    "escena": "M0-E14",
+    "texto": "Te lo dejo aquí. El primer signo de interrogación del chip lo vas a borrar tú."
+  },
+  {
+    "id": "M0-E14-63",
+    "escena": "M0-E14",
+    "texto": "¿Y esa cinta de la esquina? Es otro canal, otro camino que hará tu canción antes del lanzamiento. Eso es cosa de la última mesa."
+  },
+  {
+    "id": "M0-E14-64",
+    "escena": "M0-E14",
+    "texto": "La de los cables enredados, sí. Por la cinta o por el cable, tu canción tiene que terminar sonando en ese televisor."
+  },
+  {
+    "id": "M0-E14-67",
+    "escena": "M0-E14",
+    "texto": "Bueno. El camino ya lo conoces. Ahora quiero tu canción donde empieza: dentro de la EJW-8, lista para que el chip la lea."
+  },
+  {
+    "id": "M0-E14-71",
+    "escena": "M0-E14",
+    "texto": "Ya está dentro. Y fíjate: la EJW-8 tiene un botón de tocar que todavía no ha pulsado nadie."
+  },
+  {
+    "id": "M0-E15-03",
+    "escena": "M0-E15",
+    "texto": "Ese botón te toca a ti. La canción la trajiste tú, y a la consola le quitaste la tela tú."
+  },
+  {
+    "id": "M0-E15-05",
+    "escena": "M0-E15",
+    "texto": "Yo me pongo aquí, con el micrófono pegado al parlante. No me quiero perder la primera nota."
+  },
+  {
+    "id": "M0-E15-14",
+    "escena": "M0-E15",
+    "texto": "Mi micrófono no capta nada. ¿Y tú? ¿Oyes algo?"
+  },
+  {
+    "id": "M0-E15-16",
+    "escena": "M0-E15",
+    "texto": "Yo tampoco. Y la barrita, mira: ni se ha enterado."
+  },
+  {
+    "id": "M0-E15-20",
+    "escena": "M0-E15",
+    "texto": "Ya. Ya lo sé. Por mucho cariño que le ponga al botón…"
+  },
+  {
+    "id": "M0-E15-21",
+    "escena": "M0-E15",
+    "texto": "Sin chip, ni un pitido. Lo dije yo el primer día, aquí mismo. Y aun así tenía que probarlo."
+  },
+  {
+    "id": "M0-E15-25",
+    "escena": "M0-E15",
+    "texto": "Fíjate: la consola sí la está leyendo. Se sabe cada nota de tu canción y cuándo le toca a cada una."
+  },
+  {
+    "id": "M0-E15-27",
+    "escena": "M0-E15",
+    "texto": "Lo que no tiene es con qué decirlas. Tu canción está entera ahí dentro, dando vueltas, y no puede sonar ni una nota."
+  },
+  {
+    "id": "M0-E15-31",
+    "escena": "M0-E15",
+    "texto": "Tengo unas ganas de oírla salir de aquí… No del tecladito: de aquí dentro, por ese cable, hasta ese televisor."
+  },
+  {
+    "id": "M0-E15-36",
+    "escena": "M0-E15",
+    "texto": "Todas estas siluetas son lo que le falta. Pero hay una que va antes que las demás: esta."
+  },
+  {
+    "id": "M0-E15-37",
+    "escena": "M0-E15",
+    "texto": "Es la que le da voz a la consola. Yo empezaría por aquí: que suene una nota, aunque sea una sola."
+  },
+  {
+    "id": "M0-E15-38",
+    "escena": "M0-E15",
+    "texto": "Lo que hay dentro te lo enseño en la próxima mesa. Hoy solo quería que supieras por dónde vamos a empezar."
+  },
+  {
+    "id": "M0-E15-40",
+    "escena": "M0-E15",
+    "texto": "Y el lápiz se queda aquí. Ese signo de interrogación es tuyo, ¿te acuerdas? El día que suene, lo borras."
+  },
+  {
+    "id": "M0-E15-43",
+    "escena": "M0-E15",
+    "texto": "No la pares. Que se la vaya aprendiendo."
+  },
+  {
+    "id": "M0-E15-46",
+    "escena": "M0-E15",
+    "texto": "¿Empezamos por esa?"
   }
 ];

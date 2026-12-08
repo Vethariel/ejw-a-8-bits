@@ -38,7 +38,7 @@ En [`web/static/voz/`](../../../web/static/voz/), un archivo por línea, con el 
 - `original/`: la voz tal como la generó ElevenLabs (MP3, 128 kbps). Se guarda porque es lo que tiene la licencia y porque no se podría regenerar si la voz deja de estar disponible.
 - `stereo/`: la misma línea con el filtro de robot (MP3, 128 kbps).
 
-Generados el 2026-12-07, una toma por línea: M0-E01 a M0-E10 completas y M0-E11 hasta M0-E11-68-c (33 de sus 50 líneas). En total, 307 líneas y 36 minutos de voz. Faltan 17 líneas de M0-E11 (desde la 71, el reto del letrero) y M0-E12 a M0-E15: se generan cuando se renueven los créditos del plan (hacia el 7 de enero de 2027).
+Generados el 2026-12-07 y el 2026-12-08, una toma por línea: **el módulo 0 está completo** (M0-E01 a M0-E15), 443 líneas y 52 minutos de voz. M0-E11-71 en adelante y M0-E12 a M0-E15 se generaron el 2026-12-08 con el plan Creator.
 
 ## Prueba de etiquetas (2026-12-07)
 
@@ -73,7 +73,7 @@ ElevenLabs cobra por carácter enviado, etiquetas incluidas.
 | M0-E03 | 19 | 1923 | 2059 |
 | **Total generado** | **58** | **5969** | **6561** |
 
-Preparadas con etiquetas el 2026-12-07; generadas ese mismo día de M0-E04 a M0-E11-68-c (unos 37 300 créditos del mes, con las pruebas de etiquetas):
+Preparadas con etiquetas el 2026-12-07; generadas ese mismo día de M0-E04 a M0-E11-68-c (unos 37 300 créditos del mes, con las pruebas de etiquetas) y el 2026-12-08 el resto, de M0-E11-71 a M0-E15 (16 402 créditos del plan Creator):
 
 | Escena | Líneas | Caracteres sin etiquetas | Con etiquetas |
 |---|---|---|---|
@@ -108,4 +108,4 @@ El plan Starter da 38 567 caracteres al mes.
 
 **Decisiones del equipo (2026-12-07):**
 - **Se generan también las retroalimentaciones**, las reacciones y las variantes de los retos: cada estudiante oye solo la de la opción que eligió, pero todas llevan voz.
-- **El presupuesto lo decide Daniel.** Lo previsto es seguir con el plan Starter y subir de plan cuando se acaben los créditos.
+- **El presupuesto lo decide Daniel.** Lo previsto era seguir con el plan Starter y subir de plan cuando se acabaran los créditos. El 2026-12-08 la cuenta pasó al plan Creator (121 634 créditos al mes).
