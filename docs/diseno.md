@@ -244,7 +244,7 @@ Andrew tiene pendiente recorrer el módulo 0 completo (punto de control de [guio
     - **Líneas con variables:** quedan solo como texto (11 líneas en los módulos 0 y 1).
     - **Se generan también las retroalimentaciones**, reacciones y variantes de los retos.
     - **Presupuesto:** lo decide Daniel. Lo previsto es seguir con el plan Starter y subir de plan cuando se acaben los créditos. Faltan unos 71 500 caracteres con etiquetas para M0-E04 a M1-E12; el plan Starter da 38 567 al mes.
-  - *Hecho:* M0-E01 a M0-E03 generadas (6561 caracteres). M0-E04 a M0-E15 preparadas con etiquetas, sin generar (385 líneas, 45 840 caracteres, incluidas las retroalimentaciones). `npm run voz:plantilla` crea la plantilla de una escena y `npm run guion` comprueba que cada línea de voz diga lo mismo que el guion. El prototipo pide la voz solo de las líneas que ya tienen audio; las demás se leen como texto.
+  - *Hecho:* M0-E01 a M0-E10 generadas completas, y M0-E11 hasta la línea 68 (307 líneas con audio, 2026-12-07). M0-E11-71 en adelante y M0-E12 a M0-E15 tienen etiquetas y esperan créditos (el plan se renueva hacia el 7 de enero de 2027). `npm run voz:plantilla` crea la plantilla de una escena y `npm run guion` comprueba que cada línea de voz diga lo mismo que el guion. El prototipo pide la voz solo de las líneas que ya tienen audio; las demás se leen como texto.
   - *Falta:* generar M0-E04 a M0-E08 y preparar las etiquetas de las escenas siguientes, en orden. El sonido corto de la rejilla para las líneas sin voz sigue pendiente.
   - *Listo cuando:* los módulos 0 y 1 suenan completos en el prototipo.
   - *Quién:* Daniel genera; el escritor y el evaluador preparan las etiquetas.

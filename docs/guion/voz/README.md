@@ -38,7 +38,7 @@ En [`web/static/voz/`](../../../web/static/voz/), un archivo por línea, con el 
 - `original/`: la voz tal como la generó ElevenLabs (MP3, 128 kbps). Se guarda porque es lo que tiene la licencia y porque no se podría regenerar si la voz deja de estar disponible.
 - `stereo/`: la misma línea con el filtro de robot (MP3, 128 kbps).
 
-Generados el 2026-12-07: M0-E01 a M0-E03, 58 líneas, una toma cada una; 6,4 minutos de voz.
+Generados el 2026-12-07, una toma por línea: M0-E01 a M0-E10 completas y M0-E11 hasta M0-E11-68-c (33 de sus 50 líneas). En total, 307 líneas y 36 minutos de voz. Faltan 17 líneas de M0-E11 (desde la 71, el reto del letrero) y M0-E12 a M0-E15: se generan cuando se renueven los créditos del plan (hacia el 7 de enero de 2027).
 
 ## Prueba de etiquetas (2026-12-07)
 
@@ -73,7 +73,7 @@ ElevenLabs cobra por carácter enviado, etiquetas incluidas.
 | M0-E03 | 19 | 1923 | 2059 |
 | **Total generado** | **58** | **5969** | **6561** |
 
-Preparadas con etiquetas, sin generar todavía:
+Preparadas con etiquetas el 2026-12-07; generadas ese mismo día de M0-E04 a M0-E11-68-c (unos 37 300 créditos del mes, con las pruebas de etiquetas):
 
 | Escena | Líneas | Caracteres sin etiquetas | Con etiquetas |
 |---|---|---|---|
