@@ -5,12 +5,13 @@ import { audioTaller } from './audio';
 import { franjaDelEstudiante } from './estudiante';
 import { clavesDeCancion, guardarCancion, leerCancion, PARTITURAS, type EstadoEditor } from './cancion';
 import Editor from './Editor.svelte';
+import Fasorscopio from './Fasorscopio.svelte';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
 import PrimeraMesaInstrumentos from './PrimeraMesaInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoMesas, type EstadoOsciloscopio } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoOsciloscopio } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -244,6 +245,33 @@ export const OSCILOSCOPIO: Escenario<EstadoOsciloscopio & Record<string, unknown
   // La esquina del osciloscopio, donde se pega la etiqueta del trato (M0-E11-91).
   anclas: { 'osciloscopio.esquina': { x: 760, y: 152, w: 96, h: 48 } },
   instrumentos: OsciloscopioInstrumentos as unknown as Escenario['instrumentos'],
+};
+
+/** La segunda mesa: el fasorscopio, con el analizador y el parlante al lado (M1). */
+export const SEGUNDA_MESA: Escenario<EstadoFasorscopio & Record<string, unknown>> = {
+  stereo: { x: 2, y: 117 },
+  estadoInicial: () => ({
+    fasores: [
+      { encendido: true, f: 1, A: 0.3, fase: 0, horario: false },
+      { encendido: false, f: 2, A: 0.2, fase: 0, horario: false },
+      { encendido: false, f: 3, A: 0.15, fase: 0, horario: false },
+    ],
+    elegido: 0,
+    conjugado: false,
+    suma: false,
+    lateral: false,
+    lenta: false,
+    bilateral: true,
+    controles: {},
+  }),
+  dibujar: (p) => dibujarSegundaMesa(p),
+  cosas: [
+    { nombre: 'El fasorscopio: la pantalla redonda y su tira', x: 208, y: 48, w: 448, h: 552 },
+    { nombre: 'El tablero de los fasores, con su pizarra', x: 664, y: 48, w: 536, h: 552 },
+    { nombre: 'El analizador y el parlante del televisor de pruebas', x: 1216, y: 112, w: 320, h: 488 },
+    { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
+  ],
+  instrumentos: Fasorscopio as unknown as Escenario['instrumentos'],
 };
 
 /** El mismo lugar, con el estado en que lo dejó la escena anterior. */

@@ -79,7 +79,7 @@ class AudioTaller {
   /** El medidor tapado con el trapito, para decidir de oído (M0-E08-32). */
   medidorTapado = false;
   /** Qué suena ahora por el televisor, si algo. */
-  fuente: 'generador' | 'referencia' | null = null;
+  fuente: 'generador' | 'referencia' | 'fasores' | null = null;
 
   /** Se llama en el gesto de «Pulsa para empezar». */
   async iniciar(): Promise<void> {
@@ -164,7 +164,7 @@ class AudioTaller {
   /** Clic de latón: corto y bajo. Calla si suena el televisor. */
   clic(agudo = false): void {
     const ctx = this.ctx;
-    if (!ctx || this.tono) return;
+    if (!ctx || this.tono || this.fasores) return;
     const t = ctx.currentTime;
     const osc = new OscillatorNode(ctx, { type: 'square', frequency: agudo ? 1400 : 900 });
     osc.frequency.exponentialRampToValueAtTime(agudo ? 1800 : 420, t + 0.04);
@@ -187,6 +187,7 @@ class AudioTaller {
   tocarTono(f: number, a: number, fundido = 0.03): void {
     const ctx = this.ctx;
     if (!ctx || this.tono) return;
+    this.pararFasores();
     const osc = new OscillatorNode(ctx, { type: 'sine', frequency: f });
     const g = new GainNode(ctx, { gain: 0 });
     g.gain.setTargetAtTime(a, ctx.currentTime, fundido);
@@ -238,6 +239,69 @@ class AudioTaller {
   callarParlante(): void {
     this.pararTono();
     this.pararVentana();
+    this.pararFasores();
+  }
+
+  // ── Los fasores (M1, el fasorscopio) ────────────────────────────────
+  // Cada fasor suena como A·cos(2πft + ψ) = A cos ψ · cos 2πft − A sen ψ · sen 2πft:
+  // un oscilador coseno y uno seno, arrancados juntos y con la misma
+  // frecuencia, con una ganancia cada uno. Así la fase cambia sin chasquidos
+  // y dos fasores de igual frecuencia en contrafase se cancelan de verdad.
+  private fasores: { cos: OscillatorNode; sen: OscillatorNode; gc: GainNode; gs: GainNode }[] | null = null;
+  private salidaFasores: GainNode | null = null;
+
+  /** Empieza a sonar la suma de los fasores; todos arrancan con su ángulo en cero, ahora. */
+  tocarFasores(lista: readonly { f: number; A: number; psi: number }[]): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.pararTono();
+    this.pararVentana();
+    this.pararFasores();
+    const coseno = new PeriodicWave(ctx, { real: [0, 1], imag: [0, 0], disableNormalization: true });
+    const salida = new GainNode(ctx, { gain: 0 });
+    salida.gain.setTargetAtTime(1, ctx.currentTime, 0.02);
+    salida.connect(this.tvVolumen);
+    const t = ctx.currentTime + 0.01;
+    this.fasores = lista.map(({ f, A, psi }) => {
+      const cos = new OscillatorNode(ctx, { periodicWave: coseno, frequency: f });
+      const sen = new OscillatorNode(ctx, { type: 'sine', frequency: f });
+      const gc = new GainNode(ctx, { gain: A * Math.cos(psi) });
+      const gs = new GainNode(ctx, { gain: -A * Math.sin(psi) });
+      cos.connect(gc).connect(salida);
+      sen.connect(gs).connect(salida);
+      cos.start(t);
+      sen.start(t);
+      return { cos, sen, gc, gs };
+    });
+    this.salidaFasores = salida;
+    this.fuente = 'fasores';
+  }
+
+  /** Sigue a las perillas: la frecuencia cambia al instante (el ángulo sigue continuo); amplitud y fase, suaves. */
+  ajustarFasores(lista: readonly { f: number; A: number; psi: number }[]): void {
+    if (!this.ctx || !this.fasores) return;
+    const t = this.ctx.currentTime;
+    lista.forEach(({ f, A, psi }, k) => {
+      const v = this.fasores?.[k];
+      if (!v) return;
+      v.cos.frequency.setValueAtTime(f, t);
+      v.sen.frequency.setValueAtTime(f, t);
+      v.gc.gain.setTargetAtTime(A * Math.cos(psi), t, 0.015);
+      v.gs.gain.setTargetAtTime(-A * Math.sin(psi), t, 0.015);
+    });
+  }
+
+  pararFasores(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.fasores || !this.salidaFasores) return;
+    this.salidaFasores.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+    for (const v of this.fasores) {
+      v.cos.stop(ctx.currentTime + 0.15);
+      v.sen.stop(ctx.currentTime + 0.15);
+    }
+    this.fasores = null;
+    this.salidaFasores = null;
+    if (this.fuente === 'fasores') this.fuente = null;
   }
 
   // ── La ventana del pip (M0-E09) ────────────────────────────────────

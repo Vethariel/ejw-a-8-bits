@@ -337,6 +337,71 @@ export function dibujarMesa(p: Pincel, { generador = true, oscApagado = false, a
 }
 
 /**
+ * La segunda mesa (M1): el fasorscopio en su marco de latón (la pantalla
+ * redonda arriba y la tira debajo las pone el HTML), el tablero con la
+ * pizarra y el frente de perillas, y el televisor de pruebas con el
+ * analizador arriba y el parlante abajo, como en la primera mesa.
+ * Pantalla en píxeles 58–158 × 17–117; tira, 58–158 × 120–146.
+ */
+export function dibujarSegundaMesa(p: Pincel): void {
+  pared(p);
+  tuberia(p);
+  piso(p);
+  bancoDeTrabajo(p, 44, 384, 150);
+
+  // El fasorscopio: marco de latón remachado.
+  p.caja(52, 12, 112, 138, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(55, 15, 106, 132, T.latonOscuro, T.laton);
+  for (let y = 18; y < 146; y += 12) {
+    p.px(54, y, T.latonClaro);
+    p.px(161, y, T.latonClaro);
+  }
+  p.rect(57, 16, 102, 102, T.contorno);
+  p.rect(57, 119, 102, 28, T.contorno);
+
+  // El tablero: madera, con la pizarra arriba y el frente de latón de las perillas.
+  p.caja(166, 12, 134, 138, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(170, 17, 126, 42, T.contorno);
+  p.rect(171, 18, 124, 40, '#1f2b26');
+  p.trama(171, 18, 124, 40, '#25332d');
+  p.caja(170, 62, 126, 84, T.laton, T.latonClaro, T.latonOscuro);
+
+  // Televisor de pruebas: arriba, el analizador; abajo, el parlante.
+  p.caja(304, 28, 80, 122, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(308, 32, 72, 36, T.latonOscuro, T.laton);
+  p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
+}
+
+/** Un fasor del fasorscopio: largo A, giro f (vueltas por segundo), fase en grados y sentido. */
+export interface FasorMesa {
+  encendido: boolean;
+  f: number;
+  A: number;
+  fase: number;
+  /** Gira con las agujas del reloj: e^{−jωt}. */
+  horario: boolean;
+}
+
+export interface EstadoFasorscopio {
+  fasores: FasorMesa[];
+  /** El fasor cuyas perillas están a la vista. */
+  elegido: number;
+  /** Cada fasor como su par conjugado: dos flechas de la mitad de largo. */
+  conjugado: boolean;
+  /** Las flechas una tras otra, y la flecha suma del centro a la última punta. */
+  suma: boolean;
+  /** La lamparita lateral: la sombra en el eje imaginario. */
+  lateral: boolean;
+  /** El caracol: la cámara lenta. */
+  lenta: boolean;
+  /** El analizador en modo bilateral (dos caras). */
+  bilateral: boolean;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
+/**
  * Junto al televisor de pruebas (M0-E02): el televisor grande, con su pantalla
  * apagada y, a la derecha, el hueco del panel del parlante (lo pone el HTML).
  * Panel en píxeles 186–286 × 44–158 (×4 en el escenario).

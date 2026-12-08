@@ -107,6 +107,13 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* dónde estará el fasor suma; *ajustar* la fase para cancelar dos tonos; *reconocer* la octava.
 - **Explorar:** armar acordes, batidos e interferencias con varios fasores.
 - **Construir el chip:** diseña el **oscilador**: el estudiante fija cuánto avanza la fase por ciclo de reloj para cada nota y arma la tabla de afinación del chip.
+- **En el prototipo (2026-12-08, solo en el taller libre; las escenas de M1 todavía no se juegan):** [`Fasorscopio.svelte`](../web/src/lib/prototipo/Fasorscopio.svelte), en la segunda mesa.
+  - **Tres fasores**, cada uno con encendido, giro (0,25 a 2000 vueltas por segundo, con casilla para el valor exacto), largo (0 a 0,5), fase (de 5° en 5°) y sentido.
+  - **Botones:** conjugado, suma (flechas una tras otra y la flecha suma), lamparita lateral (sombra en el eje imaginario), cámara lenta, desde cero y parlantito.
+  - **La cámara lenta** deja al fasor más rápido en media vuelta por segundo y muestra el factor («×1/880»). Por encima de unas seis vueltas por segundo en pantalla, la flecha se dibuja como un disco de luz y su sombra como una raya.
+  - **La tira** está debajo de la pantalla, con el mismo eje real: arriba es ahora y hacia abajo, lo que ya pasó. Su duración es automática (dos vueltas y media del fasor más rápido) o se fija con − y +. *Pendiente:* el giro de un cuarto de vuelta para verla como el osciloscopio (M1-E04).
+  - **El sonido:** cada fasor suena como un oscilador coseno y uno seno con ganancias A cos ψ y −A sen ψ. Así la fase cambia sin chasquidos y dos fasores iguales en contrafase se cancelan de verdad. Al encender el parlantito, la pantalla y el sonido arrancan juntos desde cero. «Desde cero» los vuelve a alinear si la cámara lenta los separó.
+  - **El analizador** muestra una cara o dos (por omisión, dos), con el valor de cada raya. Callado, las rayas se ven tenues: es lo que sonaría.
 
 ### Módulo 2 — Mezclador de armónicos
 

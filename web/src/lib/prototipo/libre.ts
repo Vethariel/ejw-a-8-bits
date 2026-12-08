@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -70,11 +70,17 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
       cancion: cancion(),
     }),
   },
+  {
+    id: 'fasorscopio',
+    nombre: 'Fasorscopio',
+    detalle: 'Hasta tres fasores girando: su sombra en el eje real, el par conjugado, la suma, la cámara lenta y su espectro de dos caras.',
+    escenario: SEGUNDA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...SEGUNDA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 1, nombre: 'Fasorscopio' },
   { modulo: 2, nombre: 'Mezclador de armónicos' },
   { modulo: 3, nombre: 'Mesa de la DFT' },
   { modulo: 4, nombre: 'Banco de filtros' },
