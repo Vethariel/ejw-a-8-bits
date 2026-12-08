@@ -200,6 +200,13 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* dónde habrá sobrecarga; *ajustar* E para equilibrar los dos ruidos; *comparar* el tren de bits con el de PCM.
 - **Explorar:** codificar la voz propia con un bit por muestra.
 - **Construir el chip:** diseña el **canal delta** de 1 bit: el escalón E y la tasa con que la consola reproduce el sonido grabado.
+- **En el prototipo (2026-12-08, solo en el taller libre; M7 todavía no tiene escenas):** [`ModuladorDelta.svelte`](../web/src/lib/prototipo/ModuladorDelta.svelte), en la octava mesa, con la matemática en [`delta.ts`](../web/src/lib/dsp/delta.ts), probada contra la verificación de [modulos.md](modulos.md).
+  - **Fuentes:** un tono (A = 0,5), un golpe de percusión sintetizado (con silencio antes y después), la canción o **tu voz**: «Grabar» toma 2 s del micrófono (por ejemplo, diciendo «pa»).
+  - **Perillas:** escalón E (0,002 a 0,2) y f_s del modulador (8 a 128 kHz).
+  - **Arriba:** la señal, la escalera de ±E, la sobrecarga de pendiente en rosa y el ruido granular en ámbar, con el tren de bits debajo. Muestra dos vueltas del tono, o 12 ms alrededor de la pendiente más fuerte.
+  - **Abajo a la izquierda:** la pendiente |ṁ(t)| contra la línea E·f_s, en rosa donde la pasa.
+  - **Abajo a la derecha:** delta frente a PCM de 8 bits a la misma tasa de bits (f_s/8 muestras por segundo), con 48 bits de cada uno y la SNR de los dos.
+  - **El receptor:** la escalera sostenida y filtrada sin retraso (pasa bajas de orden 4 en el menor de 8 kHz y 0,2·f_s). «Sin modular» compara con el original.
 
 ### Módulo 8 — Codificador de línea y cinta
 

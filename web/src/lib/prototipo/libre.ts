@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA, QUINTA_MESA, SEXTA_MESA, SEPTIMA_MESA } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA, QUINTA_MESA, SEXTA_MESA, SEPTIMA_MESA, OCTAVA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -112,10 +112,16 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
     escenario: SEPTIMA_MESA as unknown as Escenario<never>,
     estado: () => ({ ...SEPTIMA_MESA.estadoInicial(), libre: true }),
   },
+  {
+    id: 'delta',
+    nombre: 'Modulador delta',
+    detalle: 'Un tono, un golpe, la canción o tu voz con un bit por muestra: la escalera de ±E, la sobrecarga de pendiente, el ruido granular y el tren de bits frente a PCM.',
+    escenario: OCTAVA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...OCTAVA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 7, nombre: 'Modulador delta' },
   { modulo: 8, nombre: 'Codificador y cinta' },
 ];

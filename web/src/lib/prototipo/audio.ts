@@ -474,6 +474,29 @@ class AudioTaller {
     return this.mic.analizador;
   }
 
+  /**
+   * Graba unos segundos del micrófono y los devuelve como muestras a la tasa
+   * del taller (M7: «codificar la voz propia»). No suena mientras graba.
+   */
+  async grabarMicrofono(segundos: number): Promise<Float32Array> {
+    await this.iniciar();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    try {
+      const grabadora = new MediaRecorder(stream);
+      const partes: Blob[] = [];
+      grabadora.ondataavailable = (e) => partes.push(e.data);
+      const fin = new Promise<void>((listo) => (grabadora.onstop = () => listo()));
+      grabadora.start();
+      await new Promise((listo) => setTimeout(listo, segundos * 1000));
+      grabadora.stop();
+      await fin;
+      const audio = await this.ctx!.decodeAudioData(await new Blob(partes).arrayBuffer());
+      return audio.getChannelData(0).slice();
+    } finally {
+      for (const t of stream.getTracks()) t.stop();
+    }
+  }
+
   cerrarMicrofono(): void {
     if (!this.mic) return;
     this.mic.fuente.disconnect();

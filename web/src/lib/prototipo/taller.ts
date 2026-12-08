@@ -502,6 +502,21 @@ export interface EstadoCuantizador {
   libre?: boolean;
 }
 
+export interface EstadoDelta {
+  fuente: 'tono' | 'golpe' | 'cancion' | 'voz';
+  /** El escalón E (la escala completa es 1). */
+  E: number;
+  /** La tasa de muestreo del modulador, en Hz. */
+  fs: number;
+  /** El tono de prueba, en Hz. */
+  f: number;
+  /** Sin modular: para comparar. */
+  puente: boolean;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {
