@@ -142,6 +142,10 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* en qué bin caerá un tono; *ajustar* N para separar dos notas cercanas; *reconocer* eventos en un espectrograma.
 - **Explorar:** el espectrograma del micrófono (o de la muestra de voz cantada): cantar, silbar o hablar y mirar.
 - **Construir el chip:** no agrega un bloque: es el analizador del taller. Con él el estudiante revisa la canción canal por canal y descubre el problema de la salida al televisor, que abre el módulo 4.
+- **En el prototipo (2026-12-08, solo en el taller libre; M3 todavía no tiene escenas):** [`MesaDft.svelte`](../web/src/lib/prototipo/MesaDft.svelte), en la cuarta mesa, con tres vistas en la misma pantalla y la matemática en [`transformada.ts`](../web/src/lib/dsp/transformada.ts), probada contra la verificación de [modulos.md](modulos.md).
+  - **Pulso y sinc:** arriba el tren de pulsos; abajo las rayas T₀·|Dₙ| sobre la curva |X(f)| = τ|sinc(fτ)|. Perillas: periodo (de 1,25 τ a 32 τ, y al final ∞: un pulso solo, espectro continuo), ancho τ, posición t₀ y una palanca para ver la fase (desplazar cambia la fase y no el módulo). El tren se puede oír: suena a 1/T₀.
+  - **Bins de la DFT:** N muestras (8 a 1024) a f_s = 8000 Hz de uno o dos tonos, y sus bins de 0 a N/2, con una línea punteada donde está de verdad cada tono. La pizarra dice Δf y en qué bin cae el tono, o entre cuáles se fuga. Tiene ventana rectangular o de Hann, y un botón «al bin» que lleva el tono al bin más cercano.
+  - **Espectrograma:** desplazamiento continuo de unos 6 s. La fuente es la canción, el generador (con su perilla de tono) o el micrófono, y N va de 256 a 16 384. El eje es logarítmico (40 Hz a 12 kHz) o lineal (hasta 6 kHz). El micrófono va solo al analizador y nunca sale por el parlante. *Pendiente:* la muestra libre de voz cantada para quien no quiera usar el micrófono.
 
 ### Módulo 4 — Banco de filtros
 

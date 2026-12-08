@@ -407,6 +407,47 @@ export function dibujarTerceraMesa(p: Pincel): void {
   p.caja(308, 71, 72, 75, T.latonOscuro, T.laton);
 }
 
+/**
+ * La cuarta mesa (M3): la mesa de la DFT, con una pantalla grande en su marco
+ * (las vistas las pone el HTML: arriba el tiempo y abajo la frecuencia, o el
+ * espectrograma entero), un tablero angosto de perillas y el televisor de
+ * pruebas con una pizarra arriba y el parlante abajo.
+ * Pantalla en píxeles 55–249 × 22–145.
+ */
+export function dibujarCuartaMesa(p: Pincel): void {
+  pared(p);
+  tuberia(p);
+  piso(p);
+  bancoDeTrabajo(p, 44, 384, 150);
+
+  p.caja(50, 12, 204, 138, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(53, 15, 198, 132, T.latonOscuro, T.laton);
+  for (let x = 56; x < 250; x += 12) p.px(x, 147, T.latonClaro);
+  p.rect(55, 22, 194, 123, T.contorno);
+
+  p.caja(256, 12, 48, 138, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(258, 15, 44, 132, T.laton, T.latonClaro, T.latonOscuro);
+
+  p.caja(306, 28, 78, 122, T.madera, T.maderaClara, T.maderaOscura);
+  p.rect(309, 31, 72, 38, T.contorno);
+  p.rect(310, 32, 70, 36, '#1f2b26');
+  p.trama(310, 32, 70, 36, '#25332d');
+  p.caja(310, 72, 70, 74, T.latonOscuro, T.laton);
+}
+
+export interface EstadoDft {
+  modo: 'pulso' | 'bins' | 'espectrograma';
+  /** El pulso: ancho τ y posición t₀ en ms; periodo como múltiplo de τ (Infinity: un pulso solo). */
+  pulso: { razon: number; tau: number; t0: number; fase: boolean };
+  /** Los bins: tono f (y un segundo f2), N y la ventana. f_s fija. */
+  bins: { f: number; N: number; segundo: boolean; f2: number; hann: boolean };
+  /** El espectrograma: fuente, tamaño de la ventana, tono del generador y eje. */
+  espectro: { fuente: 'cancion' | 'generador' | 'microfono'; N: number; f: number; log: boolean };
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {

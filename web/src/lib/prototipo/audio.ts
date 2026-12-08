@@ -403,6 +403,61 @@ class AudioTaller {
     return this.bucle && this.ventana !== null;
   }
 
+  // ── El espectrograma (M3) ───────────────────────────────────────────
+  private espectroTv: AnalyserNode | null = null;
+  private mic: { stream: MediaStream; analizador: AnalyserNode; fuente: MediaStreamAudioSourceNode } | null = null;
+  private sumidero: GainNode | null = null;
+
+  /** Un nodo mudo hacia la salida: mantiene vivos los analizadores que no suenan. */
+  private enSumidero(nodo: AudioNode): void {
+    const ctx = this.ctx!;
+    if (!this.sumidero) {
+      this.sumidero = new GainNode(ctx, { gain: 0 });
+      this.sumidero.connect(ctx.destination);
+    }
+    nodo.connect(this.sumidero);
+  }
+
+  /** Un analizador sobre lo que sale por el parlante del televisor, antes del volumen de Ajustes. */
+  analizadorTv(fftSize: number): AnalyserNode | null {
+    const ctx = this.ctx;
+    if (!ctx) return null;
+    if (!this.espectroTv) {
+      this.espectroTv = new AnalyserNode(ctx, { fftSize, smoothingTimeConstant: 0 });
+      this.tvAnalizador.connect(this.espectroTv);
+      this.enSumidero(this.espectroTv);
+    }
+    this.espectroTv.fftSize = fftSize;
+    return this.espectroTv;
+  }
+
+  /**
+   * El micrófono, solo hacia un analizador: nunca sale por el parlante (no hay
+   * acople). Pide permiso al navegador; si no lo dan, lanza el error.
+   */
+  async abrirMicrofono(fftSize: number): Promise<AnalyserNode> {
+    await this.iniciar();
+    const ctx = this.ctx!;
+    if (!this.mic) {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const fuente = ctx.createMediaStreamSource(stream);
+      const analizador = new AnalyserNode(ctx, { fftSize, smoothingTimeConstant: 0 });
+      fuente.connect(analizador);
+      this.enSumidero(analizador);
+      this.mic = { stream, analizador, fuente };
+    }
+    this.mic.analizador.fftSize = fftSize;
+    return this.mic.analizador;
+  }
+
+  cerrarMicrofono(): void {
+    if (!this.mic) return;
+    this.mic.fuente.disconnect();
+    this.mic.analizador.disconnect();
+    for (const t of this.mic.stream.getTracks()) t.stop();
+    this.mic = null;
+  }
+
   /** El chirrido de la rodilla de Stereo: por su salida, no mueve el medidor (M0-E02). */
   rodilla(): void {
     const ctx = this.ctx;

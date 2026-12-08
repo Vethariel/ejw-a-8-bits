@@ -6,7 +6,7 @@
  */
 import { leerCancion, PARTITURAS } from './cancion';
 import type { Escenario, EstadoEscenario } from './escenario';
-import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA } from './escenarios';
+import { BANCO_EDITOR, OSCILOSCOPIO, SEGUNDA_MESA, TERCERA_MESA, CUARTA_MESA } from './escenarios';
 import { franjaDelEstudiante } from './estudiante';
 
 export interface EstacionLibre {
@@ -84,11 +84,17 @@ export const ESTACIONES_LIBRES: EstacionLibre[] = [
     escenario: TERCERA_MESA as unknown as Escenario<never>,
     estado: () => ({ ...TERCERA_MESA.estadoInicial(), libre: true }),
   },
+  {
+    id: 'dft',
+    nombre: 'Mesa de la DFT',
+    detalle: 'El pulso y su sinc al alargar el periodo, los bins de la DFT y la fuga, y el espectrograma en vivo de la canción, el generador o el micrófono.',
+    escenario: CUARTA_MESA as unknown as Escenario<never>,
+    estado: () => ({ ...CUARTA_MESA.estadoInicial(), libre: true }),
+  },
 ];
 
 /** Las mesas que siguen tapadas: una por módulo, con su herramienta (herramientas.md). */
 export const MESAS_TAPADAS: { modulo: number; nombre: string }[] = [
-  { modulo: 3, nombre: 'Mesa de la DFT' },
   { modulo: 4, nombre: 'Banco de filtros' },
   { modulo: 5, nombre: 'Muestreador' },
   { modulo: 6, nombre: 'Cuantizador' },
