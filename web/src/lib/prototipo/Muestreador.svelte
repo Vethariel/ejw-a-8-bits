@@ -3,7 +3,7 @@
   import katex from 'katex';
   import { butterworth, respuesta } from '#lib/dsp/filtros.ts';
   import { alias, bucleTono, CORTE_RELATIVO, muestrearBucle, ORDEN_FILTROS } from '#lib/dsp/muestreo.ts';
-  import { binsDft, hann } from '#lib/dsp/transformada.ts';
+  import { espectroPromedio } from '#lib/dsp/transformada.ts';
   import { audioTaller } from './audio';
   import { leerCancion, muestrasCancion, PARTITURAS } from './cancion';
   import { hercios } from './hercios';
@@ -73,26 +73,7 @@
   // ── El espectro de la canción: promedio de muchas DFT (antes y después) ──
   let espectrosCancion = $state.raw<{ entra: Float64Array; sale: Float64Array } | null>(null);
   const NW = 4096;
-  function welch(x: Float32Array, y: Float32Array) {
-    const w = hann(NW);
-    const entra = new Float64Array(NW / 2 + 1);
-    const sale = new Float64Array(NW / 2 + 1);
-    let cuantas = 0;
-    for (let i = 0; i + NW <= x.length; i += NW) {
-      const be = binsDft(x.subarray(i, i + NW), w);
-      const bs = binsDft(y.subarray(i, i + NW), w);
-      for (let k = 0; k < be.length; k++) {
-        entra[k] += be[k] * be[k];
-        sale[k] += bs[k] * bs[k];
-      }
-      cuantas++;
-    }
-    for (let k = 0; k < entra.length; k++) {
-      entra[k] = Math.sqrt(entra[k] / cuantas);
-      sale[k] = Math.sqrt(sale[k] / cuantas);
-    }
-    return { entra, sale };
-  }
+  const welch = (x: Float32Array, y: Float32Array) => ({ entra: espectroPromedio(x, NW), sale: espectroPromedio(y, NW) });
 
   // ── Pantallas ─────────────────────────────────────────────────────────
   const W = 384;

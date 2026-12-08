@@ -484,6 +484,24 @@ export interface EstadoMuestreo {
   libre?: boolean;
 }
 
+export interface EstadoCuantizador {
+  fuente: 'tono' | 'cancion';
+  /** Bits por muestra, de 1 a 16. */
+  bits: number;
+  /** El nivel de la señal respecto de la escala completa, en dB (0 a −40). */
+  nivel: number;
+  tipo: 'uniforme' | 'ley-mu';
+  /** El tono de prueba, en Hz. */
+  f: number;
+  /** Escuchar solo el error. */
+  soloError: boolean;
+  /** Sin cuantizar: para comparar. */
+  puente: boolean;
+  controles: Record<string, number>;
+  pedido?: string | null;
+  libre?: boolean;
+}
+
 export type FormaMezclador = 'cuadrada' | 'triangular' | 'sierra' | 'pulso' | 'libre';
 
 export interface EstadoMezclador {

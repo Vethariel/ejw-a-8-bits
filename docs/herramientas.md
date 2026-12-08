@@ -184,6 +184,13 @@ Están desde el módulo 0 y se usan en todo el recorrido.
 - **Retar:** *marcar* dónde quedará el piso de ruido con un bit menos; *comparar A/B* entre 8 y 4 bits; *reconocer* si es cuantización o aliasing.
 - **Explorar:** bajar los bits de la canción o de la voz y escuchar solo el error.
 - **Construir el chip:** fija los **bits por muestra** del canal de muestras, para que el sonido grabado quepa en el cartucho con una calidad aceptable.
+- **En el prototipo (2026-12-08, solo en el taller libre; M6 todavía no tiene escenas):** [`Cuantizador.svelte`](../web/src/lib/prototipo/Cuantizador.svelte), en la séptima mesa, con la matemática en [`cuantizacion.ts`](../web/src/lib/dsp/cuantizacion.ts), probada contra la verificación de [modulos.md](modulos.md).
+  - **Qué se cuantiza:** un tono (100 Hz a 5 kHz) o la canción, con 1 a 16 bits, a un nivel de 0 a −40 dB respecto de la escala completa, con escalones parejos o con la ley μ (μ = 255).
+  - **Arriba:** la señal, sus escalones (con los niveles a la vista hasta 32) y, aparte, el error, agrandado lo necesario para verlo.
+  - **Abajo:** la curva del cuantizador con la franja donde vive la señal (una señal débil usa pocos escalones), y el espectro de entrada y salida con la línea del piso de ruido (potencia promedio por bin, sin el tono).
+  - **La pizarra:** L, Δv, la SQNR medida y, para el tono con escalones parejos, la teoría 6,02n + 1,76 dB menos lo que se bajó el nivel.
+  - **Se oye** la señal cuantizada o solo el error; «sin cuantizar» compara con el original.
+  - **Nota:** el tono cierra en un bucle de 1 s, así que su error es periódico y su espectro son rayas finas cada 40 Hz, no un ruido liso. La línea del piso usa la potencia promedio, que no depende de eso.
 
 ### Módulo 7 — Modulador delta
 

@@ -10,12 +10,13 @@ import Mezclador from './Mezclador.svelte';
 import MesaDft from './MesaDft.svelte';
 import BancoFiltros from './BancoFiltros.svelte';
 import Muestreador from './Muestreador.svelte';
+import Cuantizador from './Cuantizador.svelte';
 import type { Escenario } from './escenario';
 import MesasInstrumentos from './MesasInstrumentos.svelte';
 import OsciloscopioInstrumentos from './OsciloscopioInstrumentos.svelte';
 import PrimeraMesaInstrumentos from './PrimeraMesaInstrumentos.svelte';
 import TelevisorInstrumentos from './TelevisorInstrumentos.svelte';
-import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, dibujarTerceraMesa, dibujarCuartaMesa, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoMezclador, type EstadoDft, type EstadoFiltros, type EstadoMuestreo, type EstadoOsciloscopio } from './taller';
+import { dibujarBanco, dibujarFilaDeMesas, dibujarMesa, dibujarSegundaMesa, dibujarTelevisorCerca, dibujarTerceraMesa, dibujarCuartaMesa, mesasDeLaFila, type EstadoBanco, type EstadoFasorscopio, type EstadoMesas, type EstadoMezclador, type EstadoDft, type EstadoFiltros, type EstadoMuestreo, type EstadoCuantizador, type EstadoOsciloscopio } from './taller';
 
 /** El banco de trabajo, con la EJW-8 bajo su tela (M0-E01). */
 export const BANCO: Escenario<EstadoBanco & Record<string, unknown>> = {
@@ -361,6 +362,20 @@ export const SEXTA_MESA: Escenario<EstadoMuestreo & Record<string, unknown>> = {
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
   instrumentos: Muestreador as unknown as Escenario['instrumentos'],
+};
+
+/** La séptima mesa: el cuantizador, con su pizarra y el parlante al lado (M6). */
+export const SEPTIMA_MESA: Escenario<EstadoCuantizador & Record<string, unknown>> = {
+  stereo: { x: 2, y: 117 },
+  estadoInicial: () => ({ fuente: 'tono', bits: 4, nivel: 0, tipo: 'uniforme', f: 440, soloError: false, puente: false, controles: {} }),
+  dibujar: (p) => dibujarCuartaMesa(p),
+  cosas: [
+    { nombre: 'El cuantizador: arriba los escalones y el error, abajo la curva y el espectro', x: 136, y: 48, w: 816, h: 552 },
+    { nombre: 'El tablero de perillas del cuantizador', x: 960, y: 48, w: 256, h: 552 },
+    { nombre: 'La pizarra y el parlante del televisor de pruebas', x: 1224, y: 112, w: 312, h: 488 },
+    { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
+  ],
+  instrumentos: Cuantizador as unknown as Escenario['instrumentos'],
 };
 
 /** El mismo lugar, con el estado en que lo dejó la escena anterior. */

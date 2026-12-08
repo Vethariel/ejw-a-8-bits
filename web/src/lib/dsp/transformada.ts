@@ -66,3 +66,23 @@ export function muestrasTonos(tonos: readonly { f: number; A: number }[], fs: nu
   for (let n = 0; n < N; n++) for (const { f, A } of tonos) x[n] += A * Math.cos((2 * Math.PI * f * n) / fs);
   return x;
 }
+
+/**
+ * El espectro promedio de una señal larga (método de Welch): la DFT de muchos
+ * trozos de N muestras con ventana de Hann, promediada en potencia. Devuelve
+ * amplitudes por bin, de 0 a N/2.
+ */
+export function espectroPromedio(x: ArrayLike<number>, N = 4096): Float64Array {
+  const w = hann(N);
+  const suma = new Float64Array(N / 2 + 1);
+  let cuantas = 0;
+  const trozo = new Float64Array(N);
+  for (let i = 0; i + N <= x.length; i += N) {
+    for (let n = 0; n < N; n++) trozo[n] = x[i + n];
+    const b = binsDft(trozo, w);
+    for (let k = 0; k < b.length; k++) suma[k] += b[k] * b[k];
+    cuantas++;
+  }
+  for (let k = 0; k < suma.length; k++) suma[k] = Math.sqrt(suma[k] / Math.max(1, cuantas));
+  return suma;
+}
