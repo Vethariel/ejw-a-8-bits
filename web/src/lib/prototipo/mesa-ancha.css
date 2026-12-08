@@ -2,21 +2,21 @@
 /* Lo que comparten las tres vistas: dónde va cada cosa en la mesa. */
 .mesa-ancha .dft-arriba {
   position: absolute;
-  left: 220px;
+  left: 156px;
   top: 92px;
   width: 768px;
   height: 196px;
 }
 .mesa-ancha .dft-abajo {
   position: absolute;
-  left: 220px;
+  left: 156px;
   top: 300px;
   width: 768px;
   height: 280px;
 }
 .mesa-ancha .dft-todo {
   position: absolute;
-  left: 220px;
+  left: 156px;
   top: 92px;
   width: 768px;
   height: 488px;
@@ -30,7 +30,7 @@
 }
 .mesa-ancha .dft-barra {
   position: absolute;
-  left: 216px;
+  left: 152px;
   top: 290px;
   width: 776px;
   height: 8px;
@@ -45,16 +45,16 @@
 }
 .mesa-ancha .dft-tablero {
   position: absolute;
-  left: 1036px;
+  left: 976px;
   top: 72px;
-  width: 168px;
+  width: 224px;
   display: grid;
   gap: 12px;
   justify-items: center;
 }
 .mesa-ancha .dft-par {
   display: flex;
-  width: 176px;
+  width: 224px;
   justify-content: space-between;
 }
 .mesa-ancha .dft-pizarra {
@@ -75,7 +75,7 @@
   white-space: nowrap;
 }
 .mesa-ancha .dft-boton {
-  width: 168px;
+  width: 224px;
   justify-content: center;
   font-size: 9px;
 }
@@ -137,7 +137,7 @@
 .mesa-ancha .dft-fuentes {
   display: grid;
   gap: 8px;
-  width: 168px;
+  width: 224px;
 }
 .mesa-ancha .dft-fuente {
   padding: 6px 8px;
@@ -158,7 +158,7 @@
 }
 .mesa-ancha .dft-aviso {
   margin: 0;
-  width: 168px;
+  width: 224px;
   font-size: 13px;
   font-weight: 700;
   color: var(--t-contorno);

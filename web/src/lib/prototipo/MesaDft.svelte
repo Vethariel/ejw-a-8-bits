@@ -52,7 +52,7 @@
 <style>
   .vistas {
     position: absolute;
-    left: 220px;
+    left: 156px;
     top: 58px;
     display: flex;
     gap: 10px;

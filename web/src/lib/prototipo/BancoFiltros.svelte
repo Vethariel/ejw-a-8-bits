@@ -491,10 +491,10 @@
     height: 280px;
   }
   .panel.izq {
-    left: 220px;
+    left: 156px;
   }
   .panel.der {
-    left: 616px;
+    left: 552px;
   }
   .panel canvas {
     width: 100%;
@@ -503,7 +503,7 @@
   }
   .separador {
     position: absolute;
-    left: 596px;
+    left: 532px;
     top: 296px;
     width: 16px;
     height: 288px;
@@ -540,14 +540,14 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    width: 168px;
+    width: 224px;
   }
   .tipos :global(.dft-fuente) {
     font-size: 7px;
     padding: 6px 2px;
   }
   .botones .boton-laton {
-    width: 82px;
+    width: 106px;
     justify-content: center;
     padding: 8px 4px;
     font-size: 8px;

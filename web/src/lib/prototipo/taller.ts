@@ -412,7 +412,7 @@ export function dibujarTerceraMesa(p: Pincel): void {
  * (las vistas las pone el HTML: arriba el tiempo y abajo la frecuencia, o el
  * espectrograma entero), un tablero angosto de perillas y el televisor de
  * pruebas con una pizarra arriba y el parlante abajo.
- * Pantalla en píxeles 55–249 × 22–145.
+ * Pantalla en píxeles 39–233 × 22–145.
  */
 export function dibujarCuartaMesa(p: Pincel): void {
   pared(p);
@@ -420,13 +420,14 @@ export function dibujarCuartaMesa(p: Pincel): void {
   piso(p);
   bancoDeTrabajo(p, 44, 384, 150);
 
-  p.caja(50, 12, 204, 138, T.laton, T.latonClaro, T.latonOscuro);
-  p.caja(53, 15, 198, 132, T.latonOscuro, T.laton);
-  for (let x = 56; x < 250; x += 12) p.px(x, 147, T.latonClaro);
-  p.rect(55, 22, 194, 123, T.contorno);
+  // El marco llega hasta el hombro de Stereo, para dejarle sitio al tablero.
+  p.caja(34, 12, 204, 138, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(37, 15, 198, 132, T.latonOscuro, T.laton);
+  for (let x = 40; x < 234; x += 12) p.px(x, 147, T.latonClaro);
+  p.rect(39, 22, 194, 123, T.contorno);
 
-  p.caja(256, 12, 48, 138, T.madera, T.maderaClara, T.maderaOscura);
-  p.caja(258, 15, 44, 132, T.laton, T.latonClaro, T.latonOscuro);
+  p.caja(240, 12, 64, 138, T.madera, T.maderaClara, T.maderaOscura);
+  p.caja(242, 15, 60, 132, T.laton, T.latonClaro, T.latonOscuro);
 
   p.caja(306, 28, 78, 122, T.madera, T.maderaClara, T.maderaOscura);
   p.rect(309, 31, 72, 38, T.contorno);

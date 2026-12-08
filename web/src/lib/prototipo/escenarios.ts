@@ -314,8 +314,8 @@ export const CUARTA_MESA: Escenario<EstadoDft & Record<string, unknown>> = {
   }),
   dibujar: (p) => dibujarCuartaMesa(p),
   cosas: [
-    { nombre: 'La mesa de la DFT: arriba el tiempo, abajo la frecuencia', x: 200, y: 48, w: 816, h: 552 },
-    { nombre: 'El tablero de perillas de la mesa', x: 1024, y: 48, w: 192, h: 552 },
+    { nombre: 'La mesa de la DFT: arriba el tiempo, abajo la frecuencia', x: 136, y: 48, w: 816, h: 552 },
+    { nombre: 'El tablero de perillas de la mesa', x: 960, y: 48, w: 256, h: 552 },
     { nombre: 'La pizarra y el parlante del televisor de pruebas', x: 1224, y: 112, w: 312, h: 488 },
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
@@ -340,8 +340,8 @@ export const QUINTA_MESA: Escenario<EstadoFiltros & Record<string, unknown>> = {
   // La misma disposición que la mesa de la DFT: pantalla grande, tablero angosto y televisor.
   dibujar: (p) => dibujarCuartaMesa(p),
   cosas: [
-    { nombre: 'El banco de filtros: arriba la frecuencia, abajo el tiempo', x: 200, y: 48, w: 816, h: 552 },
-    { nombre: 'El tablero de perillas del banco', x: 1024, y: 48, w: 192, h: 552 },
+    { nombre: 'El banco de filtros: arriba la frecuencia, abajo el tiempo', x: 136, y: 48, w: 816, h: 552 },
+    { nombre: 'El tablero de perillas del banco', x: 960, y: 48, w: 256, h: 552 },
     { nombre: 'La pizarra y el parlante del televisor de pruebas', x: 1224, y: 112, w: 312, h: 488 },
     { nombre: 'Stereo, el robot del taller', x: 8, y: 468, w: 160, h: 252 },
   ],
