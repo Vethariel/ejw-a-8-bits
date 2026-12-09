@@ -21,6 +21,8 @@ class: text-center
   <p class="pixel parpadeo" style="color: var(--t-cobre); font-size: 14px; margin: 36px 0 0;">▶ Pulsa para empezar</p>
 </div>
 
+<StereoDibujo pose="saludo" :escala="4" style="position: absolute; left: 36px; bottom: 210px;" />
+
 <p style="margin-top: 34px; font-size: 20px; color: var(--t-papel-sombra);">Teoría de la Información y Sistemas de Comunicación · Ingeniería de Sistemas y Computación · Universidad Nacional de Colombia · 2026-II</p>
 
 ---
@@ -51,9 +53,12 @@ class: text-center
 
 <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start;">
   <div>
-    <Stereo voz="P-consola">
-      Esa del banco es la EJW-8. Está casi terminada, pero muda: le falta el chip de sonido.
-    </Stereo>
+    <div style="display: flex; gap: 18px; align-items: flex-end;">
+      <StereoDibujo pose="senala" :escala="3" style="flex: none;" />
+      <Stereo voz="P-consola" style="flex: 1; font-size: 24px;">
+        Esa del banco es la EJW-8. Está casi terminada, pero muda: le falta el chip de sonido.
+      </Stereo>
+    </div>
     <ul class="lista" style="margin-top: 34px;">
       <li>Eres aprendiz en un taller. Con <strong>Stereo</strong>, el robot, construyes el chip de sonido pieza por pieza.</li>
       <li>La consola tocará <strong>una canción que escribes tú</strong>.</li>
@@ -205,10 +210,13 @@ class: text-center
       El cartucho no guarda la onda entera: guarda muestras, o sea, fotos de su altura tomadas cada cierto tiempo fijo. ¡Clic, clic, clic!
       <span class="cuenta">132 caracteres · un cuadro</span>
     </Stereo>
-    <ul class="lista" style="margin-top: 26px; font-size: 22px;">
-      <li><strong>Una idea por cuadro</strong>; si necesita más, <strong>es otro paso</strong>.</li>
-      <li>Pregunta <strong>antes</strong> de explicar.</li>
-    </ul>
+    <div style="display: flex; gap: 24px; align-items: flex-end; margin-top: 22px;">
+      <ul class="lista" style="flex: 1; font-size: 22px; margin: 0;">
+        <li><strong>Una idea por cuadro</strong>; si necesita más, <strong>es otro paso</strong>.</li>
+        <li>Pregunta <strong>antes</strong> de explicar.</li>
+      </ul>
+      <StereoDibujo pose="pecho" :escala="3" style="flex: none;" />
+    </div>
   </div>
 </div>
 
@@ -256,6 +264,8 @@ class: text-center
 
 <p style="margin-top: 30px; font-size: 22px;">La <strong>escaleta</strong> es la lista de toda la historia, del módulo 0 al 8: cada escena con su objetivo, su cambio emocional y lo que anuncia o cumple. Fija el rumbo antes de escribir una sola línea de diálogo.</p>
 
+<StereoDibujo pose="dedo" :escala="3" style="position: absolute; right: 72px; bottom: 24px;" />
+
 ---
 
 # Quien escribe no revisa
@@ -298,3 +308,5 @@ class: text-center
 <a href="../" class="papel escalon pixel" style="display: inline-block; padding: 26px 40px; text-decoration: none; font-size: 18px; color: var(--t-cobre);">▶ Entrar al taller</a>
 
 <p style="margin-top: 28px; font-size: 20px; color: var(--t-papel-sombra);">Con audífonos o parlantes, por favor.</p>
+
+<StereoDibujo pose="brazos" :escala="4" style="position: absolute; left: 90px; bottom: 60px;" />

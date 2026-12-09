@@ -5,11 +5,14 @@
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export"
+    "export": "slidev export",
+    "stereo": "tsx scripts/dibujar-stereo.ts"
   },
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
-    "@slidev/cli": "^53.2.1"
+    "@slidev/cli": "^53.2.1",
+    "playwright-chromium": "^1.65.2",
+    "tsx": "^4.23.15"
   }
 }
