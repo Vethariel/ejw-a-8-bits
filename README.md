@@ -75,6 +75,19 @@ npm run guion     # valida el guion, su puesta en escena y su voz
 npm run build     # sitio estático en web/build
 ```
 
+### Presentación
+
+La presentación de la sustentación está en [`presentacion/`](presentacion/slides.md), hecha con [Slidev](https://sli.dev) y la misma estética del taller. Se abre desde el botón «Presentación» de la barra superior del taller.
+
+```bash
+cd presentacion
+npm install
+npm run dev       # http://localhost:3030 (el botón del taller apunta aquí en desarrollo)
+npm run export    # PDF, si hace falta
+```
+
+Al publicar, el flujo de despliegue la compila en `<base>/presentacion/`.
+
 ### Llevar una escena al taller
 
 El aplicativo es el taller: `/` abre el inicio y juega las escenas del guion en orden. `/?pantalla=M0-E05` salta a una escena, y la barra de revisión de arriba a la derecha permite moverse entre ellas. `/voz/` es la escucha de revisión de la voz de Stereo.
@@ -84,7 +97,7 @@ El aplicativo es el taller: `/` abre el inicio y juega las escenas del guion en 
 3. La escena se registra con su escenario en `web/src/lib/prototipo/escenarios.ts`.
 4. `npm run guion` comprueba que guion, puesta y voz concuerden.
 
-El flujo `.github/workflows/desplegar.yml` prueba, revisa tipos, compila y publica el sitio en cada push a `main` que toque `web/`. Requiere activar GitHub Pages con la fuente «GitHub Actions».
+El flujo `.github/workflows/desplegar.yml` prueba, revisa tipos, compila y publica el sitio y la presentación en cada push a `main` que toque `web/` o `presentacion/`. Requiere activar GitHub Pages con la fuente «GitHub Actions».
 
 ## Estructura del repositorio
 
@@ -93,6 +106,7 @@ propuesta/
   propuesta.tex       Propuesta (plantilla IEEE, referencias APA)
   propuesta.pdf       Versión compilada
   referencias.md      Referencias comentadas y decisiones de diseño
+presentacion/         Presentación de la sustentación (Slidev)
 web/                  Aplicativo (SvelteKit + Svelte + TypeScript)
   src/routes/           El taller (/), la escucha de la voz (/voz/) y el layout
   src/lib/prototipo/    Motor de escenas, taller, Stereo, instrumentos y audio

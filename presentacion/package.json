@@ -1,0 +1,15 @@
+{
+  "name": "ejw-a-8-bits-presentacion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@slidev/cli": "^53.2.1"
+  }
+}

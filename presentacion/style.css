@@ -1,0 +1,333 @@
+/*
+ * La presentación usa el mismo taller que el aplicativo (web/src/lib/prototipo/taller.css
+ * y web/src/lib/estilos/global.css): madera y latón en el marco, papel para el texto
+ * y pantallas de fósforo para lo técnico. Fuente pixel en títulos y rótulos;
+ * Atkinson Hyperlegible en el texto corrido.
+ */
+@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+:root {
+  /* Taller */
+  --t-sombra: #1a0f0a;
+  --t-contorno: #2a1a10;
+  --t-madera: #6e4026;
+  --t-madera-oscura: #4a2a18;
+  --t-laton-oscuro: #8a6420;
+  --t-laton: #c9a03a;
+  --t-laton-claro: #f0d27a;
+  --t-cobre: #b5582c;
+  --t-papel: #e8d9b0;
+  --t-papel-sombra: #c4b088;
+  --t-tinta: #3a2e28;
+  --t-ambar: #ffb347;
+  --t-ambar-claro: #ffe1a0;
+
+  /* Fósforo */
+  --f-fondo: #12101f;
+  --f-panel: #1d1a33;
+  --f-rejilla: #3a3560;
+  --f-tenue: #8f8ab0;
+  --f-texto: #e8e6f5;
+  --f-cian: #3ee0d0;
+  --f-rosa: #ff5ca8;
+  --f-amarillo: #ffd23f;
+  --f-verde: #7be35a;
+
+  --fuente-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* ---------- El banco: fondo de cada diapositiva ---------- */
+.slidev-layout {
+  font-family: var(--fuente-texto);
+  color: var(--t-papel);
+  font-size: 26px;
+  line-height: 1.45;
+  height: 100%;
+  padding: 56px 72px;
+  background:
+    linear-gradient(rgb(26 15 10 / 0.82), rgb(26 15 10 / 0.9)),
+    repeating-linear-gradient(
+      0deg,
+      var(--t-madera-oscura) 0 4px,
+      var(--t-madera) 4px 52px,
+      var(--t-madera-oscura) 52px 56px,
+      #5c351f 56px 120px
+    );
+  image-rendering: pixelated;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: var(--fuente-pixel);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.slidev-layout h1 {
+  font-size: 30px;
+  color: var(--t-laton-claro);
+  margin: 0 0 32px;
+  text-shadow: 4px 4px 0 var(--t-contorno);
+}
+.slidev-layout h2 {
+  font-size: 18px;
+  color: var(--t-ambar);
+  margin: 0 0 16px;
+}
+.slidev-layout h3 {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.slidev-layout p {
+  margin: 0 0 12px;
+}
+.slidev-layout strong {
+  color: var(--t-ambar-claro);
+}
+.slidev-layout a {
+  color: inherit;
+}
+
+/* ---------- Piezas del taller ---------- */
+
+.slidev-layout code {
+  font-family: var(--fuente-pixel);
+  font-size: 0.7em;
+  color: var(--t-ambar);
+}
+
+
+/* Esquinas en escalón de 4 px: un píxel del taller. */
+.escalon {
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* Papel dentro de un marco de latón. */
+.papel {
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  padding: 30px 34px;
+  box-shadow:
+    inset 0 0 0 4px var(--t-contorno),
+    inset 0 0 0 8px var(--t-laton),
+    inset 0 -4px 0 8px var(--t-laton-oscuro),
+    inset 0 0 0 12px var(--t-contorno);
+}
+.papel strong {
+  color: var(--t-cobre);
+}
+.papel h2 {
+  color: var(--t-cobre);
+}
+.papel h3 {
+  color: var(--t-laton-oscuro);
+}
+
+/* Plaquita de latón con rótulo en letra pixel. */
+.placa {
+  display: inline-block;
+  padding: 8px 12px 7px;
+  background: var(--t-laton);
+  color: var(--t-contorno);
+  font-family: var(--fuente-pixel);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 1px;
+  box-shadow:
+    inset 0 2px 0 var(--t-laton-claro),
+    inset 0 -2px 0 var(--t-laton-oscuro),
+    0 0 0 2px var(--t-contorno);
+}
+
+/* Pantalla de fósforo dentro de su marco de latón. */
+.fosforo {
+  background: var(--f-fondo);
+  color: var(--f-texto);
+  padding: 30px 34px;
+  box-shadow:
+    inset 0 0 0 4px var(--t-contorno),
+    inset 0 0 0 10px var(--t-laton),
+    inset 0 -4px 0 10px var(--t-laton-oscuro),
+    inset 0 0 0 14px var(--t-contorno),
+    inset 0 0 60px 14px rgb(62 224 208 / 0.08);
+}
+.fosforo strong {
+  color: var(--f-amarillo);
+}
+.fosforo h2 {
+  color: var(--f-cian);
+}
+.cian { color: var(--f-cian); }
+.rosa { color: var(--f-rosa); }
+.amarillo { color: var(--f-amarillo); }
+.verde { color: var(--f-verde); }
+.tenue { color: var(--f-tenue); }
+.cobre { color: var(--t-cobre); }
+.laton { color: var(--t-laton-claro); }
+.ambar { color: var(--t-ambar); }
+
+/* Cuadro de diálogo de Stereo, como en el taller. */
+.dialogo {
+  position: relative;
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  padding: 40px 36px 24px;
+  font-size: 28px;
+  line-height: 1.42;
+  box-shadow:
+    inset 0 0 0 4px var(--t-contorno),
+    inset 0 0 0 8px var(--t-laton),
+    inset 0 -4px 0 8px var(--t-laton-oscuro),
+    inset 0 0 0 12px var(--t-contorno);
+}
+.dialogo .placa {
+  position: absolute;
+  left: 28px;
+  top: -2px;
+}
+.dialogo .seguir {
+  position: absolute;
+  right: 28px;
+  bottom: 14px;
+  font-size: 18px;
+  color: var(--t-laton-oscuro);
+  animation: latido 0.9s steps(2) infinite;
+}
+.dialogo .cuenta {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--fuente-pixel);
+  font-size: 10px;
+  color: var(--t-laton-oscuro);
+}
+
+/* Bloques del chip y flechas del recorrido. */
+.bloque {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 120px;
+  padding: 18px 12px;
+  background: var(--t-contorno);
+  color: var(--t-papel);
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.25;
+  box-shadow:
+    inset 0 0 0 3px var(--t-laton-oscuro),
+    inset 0 0 0 6px var(--t-contorno);
+}
+.bloque .num {
+  font-family: var(--fuente-pixel);
+  font-size: 12px;
+  color: var(--t-laton);
+}
+.bloque.central {
+  box-shadow:
+    inset 0 0 0 3px var(--t-ambar),
+    inset 0 0 0 6px var(--t-contorno),
+    0 0 18px rgb(255 179 71 / 0.45);
+}
+.bloque.central .num {
+  color: var(--t-ambar);
+}
+.flecha {
+  font-family: var(--fuente-pixel);
+  color: var(--t-laton);
+  align-self: center;
+  text-align: center;
+  font-size: 20px;
+}
+
+/* Lista con viñeta de flecha pixel. */
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lista li {
+  position: relative;
+  padding-left: 34px;
+  margin: 0 0 14px;
+}
+.lista li::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 18px;
+  color: var(--t-cobre);
+}
+.fosforo .lista li::before {
+  color: var(--f-cian);
+}
+
+.pixel {
+  font-family: var(--fuente-pixel);
+}
+.parpadeo {
+  animation: parpadeo 1.1s steps(2) infinite;
+}
+
+@keyframes latido {
+  50% { transform: translateY(3px); }
+}
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parpadeo,
+  .dialogo .seguir {
+    animation: none;
+  }
+}
+
+/* Captura de otra herramienta, en un marco de latón. */
+.marco-captura {
+  padding: 8px;
+  background: var(--t-contorno);
+  box-shadow:
+    inset 0 0 0 3px var(--t-laton),
+    0 0 0 3px var(--t-contorno);
+}
+.marco-captura img {
+  display: block;
+  width: 100%;
+}
+.credito {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--t-papel-sombra);
+}
+.cita {
+  margin: 18px 0 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--f-cian);
+  font-size: 22px;
+}
+.tabla-papel {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla-papel td {
+  padding: 6px 10px;
+  border-top: 2px solid var(--t-papel-sombra);
+  vertical-align: top;
+}
+.tabla-papel td:first-child {
+  font-family: var(--fuente-pixel);
+  font-size: 12px;
+  color: var(--t-cobre);
+  padding-top: 10px;
+  white-space: nowrap;
+}

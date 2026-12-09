@@ -1,6 +1,7 @@
 <script lang="ts">
   import '#lib/prototipo/taller.css';
   import { onMount } from 'svelte';
+  import { resolve } from '$app/paths';
   import Ajustes from '#lib/prototipo/Ajustes.svelte';
   import { audioTaller } from '#lib/prototipo/audio.ts';
   import Escena from '#lib/prototipo/Escena.svelte';
@@ -45,6 +46,10 @@
     ['mesa-e11', 'Mesa · M0-E11'],
     ['ojos', 'Ojos de Stereo'],
   ];
+
+  // La presentación (presentacion/, en Slidev) se publica junto al taller en
+  // <base>/presentacion/. En desarrollo la sirve su propio `npm run dev`.
+  const PRESENTACION = import.meta.env.DEV ? 'http://localhost:3030/' : `${resolve('/')}presentacion/`;
 
   // Enlace directo para revisar: /?pantalla=M0-E02 (o mesa-e05, mesa-e11, ojos).
   // Sin el gesto de «Pulsa para empezar», la voz no suena hasta el primer clic.
@@ -103,6 +108,8 @@
     {#each OPCIONES as [id, nombre] (id)}
       <button type="button" aria-current={pantalla === id ? 'page' : undefined} onclick={() => ir(id)}>{nombre}</button>
     {/each}
+    <!-- rel="external": sale del router y el prerender no la busca (se compila aparte). -->
+    <a href={PRESENTACION} rel="external">Presentación</a>
   </nav>
 </div>
 
@@ -148,13 +155,20 @@
     text-transform: uppercase;
     letter-spacing: 1px;
   }
-  .revision button {
+  .revision button,
+  .revision a {
     border: 0;
     padding: 3px 8px;
     background: none;
     color: #e8e6f5;
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
+  }
+  .revision a {
+    margin-left: 4px;
+    border-left: 1px solid #3a3560;
+    color: #ffd23f;
   }
   .revision button[aria-current='page'] {
     background: #3a3560;
