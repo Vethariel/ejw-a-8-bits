@@ -17,6 +17,7 @@ Texto para generar la voz de Stereo con ElevenLabs, escena por escena. El guion 
 - **Líneas suaves:** `[nostalgic]` baja un poco la voz sin el tono íntimo, y se usa solo si la línea cumple al menos una de estas condiciones: Stereo confiesa algo de sí mismo (su sueño, su pasado, un límite suyo); habla para sí, sin pedir ni explicar nada al estudiante; o el guion la deja caer en un silencio (una pausa, un gesto quieto, los ojos que se apagan). Nunca en instrucciones, explicaciones, retroalimentaciones ni pedidos. El filtro reduce a la mitad la diferencia de volumen con las vecinas. Hoy: M0-E01-38 y 47, M0-E11-83 y 84, M0-E15-20. Una sola etiqueta de volumen por línea, y nunca se pasa de `[softly]` o `[whispers]` a `[excited]` dentro de la misma línea: cada línea se genera por separado y el salto se nota.
 - **Velocidad:** `eleven_v4` no tiene control de velocidad. El ritmo se da con `[pause]`, puntos suspensivos y comas.
 - **Pronunciación:** si la voz lee mal una palabra, se reemplaza aquí por su IPA entre barras (por ejemplo, `/ˈesteɾeo/`), nunca en el guion.
+  Probado en `eleven_v4` (2026-12-09): Matheus leía «cartucho» como «cartujo», y con `/kaɾˈtut͡ʃo/` lo dice bien (`presentacion/voz.md`).
 - **Líneas con variables** (`{oido_agudo}`…): no se pueden generar de antemano. Por eso el guion no pone el valor de una variable en lo que dice Stereo (regla 16 de [guion.md](../../guion.md)); si alguna se cuela, queda solo como texto.
 
 ## Filtro de robot
